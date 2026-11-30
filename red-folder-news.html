@@ -251,7 +251,7 @@ document.addEventListener('keydown', function(e){
       <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
     </div>
   </div>
-  <div class="session">Rebuilt daily — last rebuilt 28 Nov 2026, 4:52AM Sydney time.</div>
+  <div class="session">Rebuilt daily — last rebuilt 1 Dec 2026, 7:49AM Sydney time.</div>
 
   <div class="notice">⚠ "Red folder" is ForexFactory's own term for its highest ("High") impact tier — the events most likely to move price on release. This page shows the full Sunday-Saturday calendar week, sourced from the same feed ForexFactory's own site exports — no month-ahead feed exists (checked directly against forexfactory.com). Already-released events this week are shown dimmed for context — this feed has no "actual" outcome field, so only forecast/previous are ever shown either way. All times are Sydney local (AEST/AEDT), computed at build time — not your browser's timezone.</div>
 
@@ -291,11 +291,16 @@ document.addEventListener('keydown', function(e){
 
 <script>
 const DATA = [
-[1795566600,"Wed 25 Nov","11:30am","AUD","CPI m/m","0.4%","0.8%",false,true],
-[1795566600,"Wed 25 Nov","11:30am","AUD","CPI y/y","4.7%","4.3%",false,true],
-[1795566600,"Wed 25 Nov","11:30am","AUD","Trimmed Mean CPI m/m","0.3%","0.3%",false,true],
-[1795613400,"Thu 26 Nov","12:30am","USD","Core PCE Price Index m/m","0.3%","0.3%",false,true],
-[1795613400,"Thu 26 Nov","12:30am","USD","Prelim GDP q/q","3.5%","3.4%",false,true]
+[1796000700,"Mon 30 Nov","12:05pm","JPY","BOJ Gov Ueda Speaks","","",false,true],
+[1796045400,"Today","12:30am","CAD","GDP m/m","-0.1%","0.0%",false,true],
+[1796112900,"Today","7:15pm","AUD","RBA Gov Bullock Speaks","","",false,false],
+[1796171400,"Tomorrow","11:30am","AUD","GDP q/q","0.5%","0.4%",false,false],
+[1796196600,"Tomorrow","6:30pm","CHF","CPI m/m","-0.2%","0.2%",false,false],
+[1796391000,"Sat 5 Dec","12:30am","CAD","Employment Change","19.2K","-4.7K",false,false],
+[1796391000,"Sat 5 Dec","12:30am","CAD","Unemployment Rate","6.7%","6.7%",false,false],
+[1796391000,"Sat 5 Dec","12:30am","USD","Average Hourly Earnings m/m","0.3%","0.4%",false,false],
+[1796391000,"Sat 5 Dec","12:30am","USD","Non-Farm Employment Change","94K","165K",true,false],
+[1796391000,"Sat 5 Dec","12:30am","USD","Unemployment Rate","4.1%","4.1%",false,false]
 ];
 
 // [unixTs, dateLabel, timeLabel, country, title, forecast, previous, isBigUS, isPast]
