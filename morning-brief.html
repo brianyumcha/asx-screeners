@@ -117,7 +117,7 @@ body{background:var(--ink); color:var(--cream); font-family:"IBM Plex Sans",-app
   <div class="topbar">
     <h1>Morning <em>Brief</em></h1>
     <div class="meta">
-      <div class="d">Saturday 5 December 2026</div>
+      <div class="d">Monday 7 December 2026</div>
       Snapshot &middot; Overnight US close + ASX pre-market
     </div>
     <button class="themebtn" id="themeBtn" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
@@ -139,8 +139,8 @@ body{background:var(--ink); color:var(--cream); font-family:"IBM Plex Sans",-app
       <div class="tickrow"><div class="nm"><span class="sym">DOW</span></div><div class="vals"><span class="px">50,760.79</span><span class="chg down">&minus;0.77%</span></div></div>
       <div class="tickrow"><div class="nm"><span class="sym">VIX</span></div><div class="vals"><span class="px">21.67</span><span class="chg up">+17.39%</span></div></div>
       <div class="tickrow"><div class="nm"><span class="sym">US10Y</span></div><div class="vals"><span class="px">5.02%</span><span class="chg down">&minus;5.4bp</span></div></div>
-      <div class="tickrow"><div class="nm"><span class="sym">DXY</span></div><div class="vals"><span class="px">104.95</span><span class="chg down">&minus;0.09%</span></div></div>
-      <div class="tickrow"><div class="nm"><span class="sym">WTI</span></div><div class="vals"><span class="px">$83.07</span><span class="chg down">&minus;1.53%</span></div></div>
+      <div class="tickrow"><div class="nm"><span class="sym">DXY</span></div><div class="vals"><span class="px">104.90</span><span class="chg down">&minus;0.13%</span></div></div>
+      <div class="tickrow"><div class="nm"><span class="sym">WTI</span></div><div class="vals"><span class="px">$83.15</span><span class="chg down">&minus;1.43%</span></div></div>
       <div class="subhd">Miners &amp; materials ETFs</div>
       <div class="tickrow"><div class="nm"><span class="sym">GDX</span><span class="full">Gold Miners</span></div><div class="vals"><span class="px">$82.86</span><span class="chg up">+2.21%</span></div></div>
       <div class="tickrow"><div class="nm"><span class="sym">SIL</span><span class="full">Silver Miners</span></div><div class="vals"><span class="px">$73.43</span><span class="chg up">+1.45%</span></div></div>
@@ -148,40 +148,42 @@ body{background:var(--ink); color:var(--cream); font-family:"IBM Plex Sans",-app
       <div class="tickrow"><div class="nm"><span class="sym">URA</span><span class="full">Uranium</span></div><div class="vals"><span class="px">$30.13</span><span class="chg down">&minus;3.71%</span></div></div>
       <div class="tickrow"><div class="nm"><span class="sym">LIT</span><span class="full">Lithium &amp; Battery</span></div><div class="vals"><span class="px">$55.74</span><span class="chg down">&minus;2.93%</span></div></div>
       <div class="tickrow"><div class="nm"><span class="sym">REMX</span><span class="full">Rare Earth &amp; Strategic</span></div><div class="vals"><span class="px">$46.78</span><span class="chg down">&minus;4.78%</span></div></div>
-      <div class="headline"><b>The AI trade cracked.</b> The WSJ reported OpenAI ended November at a ~$50B annualised revenue run rate, flat on two months ago and ~20% below its internal guidance. <b>Nvidia fell 7.8%</b>, the Philly semis index fell ~6.4%, and the <b>Nasdaq lost 2.4%</b>, wiping out the week's gains. November payrolls also <b>fell 6,000</b> against an expected +90k (unemployment 4.0%), so yields eased ~5bp. Gold (+1.3%) and the gold/silver miners held up. Uranium, lithium and rare-earth ETFs fell 3&ndash;5%.</div>
-      <div class="src">yfinance (^GSPC, ^IXIC, ^DJI, ^VIX, ^TNX, DX-Y.NYB, CL=F, ETFs: Fri 4 Dec close vs Thu 3 Dec close) &middot; AP via WTOP / Seattle Times 4 Dec (index closes, OpenAI/WSJ report, Nvidia) &middot; Swingfolio US close 4 Dec (payrolls, SOX, yields)</div>
+      <div class="headline"><b>The AI trade cracked.</b> The WSJ reported OpenAI ended November at a ~$50B annualised revenue run rate, flat on two months ago and ~20% below its internal guidance. <b>Nvidia fell 7.8%</b> (the ABC also pointed to CEO Jensen Huang's congressional testimony), the Philly semis index fell ~6.4%, and the <b>Nasdaq lost 2.4%</b>, wiping out the week's gains. November payrolls also <b>fell 6,000</b> against an expected +90k (unemployment 4.0%), so yields eased ~5bp. Gold (+0.3%) and the gold/silver miners (GDX +2.2%) held up. Uranium, lithium and rare-earth ETFs fell 3&ndash;5%. There's no new US session since then: Monday's ASX open trades off this Friday close.</div>
+      <div class="src">yfinance (^GSPC, ^IXIC, ^DJI, ^VIX, ^TNX, DX-Y.NYB, CL=F, ETFs: Fri 4 Dec close vs Thu 3 Dec close, re-pulled Mon 7 Dec) &middot; AP via WTOP / Seattle Times 4 Dec (index closes, OpenAI/WSJ report, Nvidia) &middot; ABC Markets Live 7 Dec (Huang testimony) &middot; Swingfolio US close 4 Dec (payrolls, SOX, yields)</div>
     </div>
 
     <!-- ASX PRE-MARKET -->
     <div class="card">
       <div class="hd">
         <div><div class="lbl">Section 02</div><h2>ASX Pre-Market</h2></div>
-        <div class="asof">ASX close Fri 4 Dec (next session Mon 7 Dec) &middot; metals/FX Fri US close vs Thu</div>
+        <div class="asof">SPI as of Mon 7 Dec pre-open &middot; ASX close Fri 4 Dec &middot; metals/FX Fri US close vs Thu</div>
       </div>
+      <div class="tickrow"><div class="nm"><span class="sym">SPI 200</span><span class="full">implied open</span></div><div class="vals"><span class="px">+23 pts</span><span class="chg up">+0.25%</span></div></div>
       <div class="tickrow"><div class="nm"><span class="sym">ASX 200</span><span class="full">Fri close</span></div><div class="vals"><span class="px">9,161.9</span><span class="chg up">+0.44%</span></div></div>
-      <div class="tickrow"><div class="nm"><span class="sym">GOLD</span><span class="full">futures</span></div><div class="vals"><span class="px">$3,820.10</span><span class="chg up">+1.30%</span></div></div>
-      <div class="tickrow"><div class="nm"><span class="sym">SILVER</span><span class="full">futures</span></div><div class="vals"><span class="px">$46.50</span><span class="chg up">+1.25%</span></div></div>
-      <div class="tickrow"><div class="nm"><span class="sym">COPPER</span><span class="full">futures</span></div><div class="vals"><span class="px">$5.68/lb</span><span class="chg up">+1.04%</span></div></div>
+      <div class="tickrow"><div class="nm"><span class="sym">GOLD</span><span class="full">futures</span></div><div class="vals"><span class="px">$3,783.30</span><span class="chg up">+0.33%</span></div></div>
+      <div class="tickrow"><div class="nm"><span class="sym">SILVER</span><span class="full">futures</span></div><div class="vals"><span class="px">$46.12</span><span class="chg up">+0.43%</span></div></div>
+      <div class="tickrow"><div class="nm"><span class="sym">COPPER</span><span class="full">futures</span></div><div class="vals"><span class="px">$5.66/lb</span><span class="chg up">+0.67%</span></div></div>
       <div class="subhd">Macro inputs</div>
-      <div class="tickrow"><div class="nm"><span class="sym">AUD/USD</span></div><div class="vals"><span class="px">0.6586</span><span class="chg down">&minus;0.52%</span></div></div>
-      <div class="catrow" style="margin-top:10px;"><div class="when">Close</div><div class="what"><span class="desc">The ASX 200 rose <b>40.3 pts (+0.44%) to 9,161.9</b>, a seventh straight gain, and finished the week <b>up 3.72%</b>. Breadth was 131 advancers to 81 decliners.</span></div></div>
-      <div class="catrow"><div class="when">Sectors</div><div class="what"><span class="desc"><b>Health Care</b> (XHJ <b>+1.79%</b>) bounced back after Thursday's CSL-led drop. Consumer Discretionary (+0.98%), Industrials (+0.80%) and Financials (+0.66%) also rose. <b>Energy fell 1.17%</b> and Materials slipped 0.25%.</span></div></div>
-      <div class="catrow"><div class="when">Stocks</div><div class="what"><span class="desc"><b>ZIP rose 8.02%</b> after Citi raised its US transaction-volume forecast, and <b>TPG rose 7.18%</b> on lower depreciation guidance. <b>PMV fell 12.68%</b> at its AGM after first-half sales came in 7.5% lower.</span></div></div>
-      <div class="catrow"><div class="when">Monday</div><div class="what"><span class="desc">Friday's ASX close came before the Wall St sell-off. <b>Tech (XIJ)</b> faces a weak lead after the Nasdaq fell 2.4% and semis fell 6.4%. <b>Lithium, uranium and rare-earth names</b> face a weak lead after LIT, URA and REMX fell 3&ndash;5%. <b>Gold miners</b> have a firmer lead with gold up 1.3% and GDX up 2.2%. Crypto-linked names face BTC's fall below $45k.</span></div></div>
-      <div class="headline"><b>Monday sets up softer for tech and battery metals</b>, after the Nasdaq's 2.4% drop and the AI-trade wobble. Gold miners are the relative bright spot. No overnight SPI reading was found, so there's no implied-open number here.</div>
-      <div class="src">yfinance (^AXJO, sector indices ^AX*J, GC=F/SI=F/HG=F, AUDUSD=X) &middot; Swingfolio ASX close 4 Dec (close, sectors, breadth, ZIP/TPG/PMV) &middot; ShareTrader 4 Dec (weekly +3.72%) &middot; SPI and AU10Y rows dropped: no post-Wall-St reading found (Saturday, no "things to watch" wrap yet)</div>
+      <div class="tickrow"><div class="nm"><span class="sym">AUD/USD</span></div><div class="vals"><span class="px">0.6581</span><span class="chg down">&minus;0.59%</span></div></div>
+      <div class="catrow" style="margin-top:10px;"><div class="when">Open</div><div class="what"><span class="desc">SPI futures point to a <b>23-pt (+0.25%) gain</b> at the open despite Wall St's sell-off. That would be an <b>eighth straight gain</b> after Friday's close of 9,161.9 (+0.44%), which capped a week <b>up 3.72%</b>.</span></div></div>
+      <div class="catrow"><div class="when">RBA Tue</div><div class="what"><span class="desc">The RBA rate decision is due <b>2:30pm AEDT Tuesday 8 Dec</b>. All four major banks expect a hold, and NAB says the RBA is "done".</span></div></div>
+      <div class="catrow"><div class="when">Brokers</div><div class="what"><span class="desc"><b>Fairmont Equities</b> says to buy the dip in <b>BHP</b> ($56.24, down from $67.67 to a $51.40 low on weaker copper and deleveraging). <b>Shaw and Partners</b> named <b>WTC</b> a buy, citing high switching costs.</span></div></div>
+      <div class="catrow"><div class="when">Energy</div><div class="what"><span class="desc">WTI fell 1.45% to US$83.15 and Brent fell 1.4% to US$91.63 on inventory builds, which puts <b>STO</b> and <b>WDS</b> in focus.</span></div></div>
+      <div class="catrow"><div class="when">Leads</div><div class="what"><span class="desc">Friday's ASX close came before the Wall St sell-off. <b>Tech (XIJ)</b> faces a weak lead after the Nasdaq fell 2.4% and semis fell 6.4%. <b>Lithium, uranium and rare-earth names</b> face a weak lead after LIT, URA and REMX fell 3&ndash;5%. <b>Gold miners</b> have a firmer lead (GDX +2.2%).</span></div></div>
+      <div class="headline"><b>A small positive open is expected despite Wall St.</b> The index is on an eight-day streak with the RBA due tomorrow. Tech and battery metals carry the weakest overnight lead, and gold miners the firmest.</div>
+      <div class="src">Motley Fool "5 things to watch" 7 Dec (SPI +23 pts, oil, BHP/WTC calls) &middot; ABC Markets Live 7 Dec (eighth-gain streak, RBA timing, bank calls) &middot; yfinance (^AXJO, GC=F/SI=F/HG=F, AUDUSD=X) &middot; ShareTrader 4 Dec (weekly +3.72%) &middot; AU10Y row dropped: no reading found</div>
     </div>
 
     <!-- CRYPTO -->
     <div class="card">
       <div class="hd">
         <div><div class="lbl">Section 03</div><h2>Crypto Overnight</h2></div>
-        <div class="asof">24h to 00:00 UTC Sat 5 Dec (11am AEDT)</div>
+        <div class="asof">24h to 20:00 UTC Sun 6 Dec (7am AEDT Mon)</div>
       </div>
-      <div class="tickrow"><div class="nm"><span class="sym">BTC</span></div><div class="vals"><span class="px">$44,777</span><span class="chg down">&minus;15.2%</span></div></div>
-      <div class="tickrow"><div class="nm"><span class="sym">ETH</span></div><div class="vals"><span class="px">$1,408</span><span class="chg down">&minus;12.5%</span></div></div>
-      <div class="headline"><b>Another leveraged long flush.</b> BTC fell below $50k for the first time since early 2024 and hit a low of <b>$41,666</b> on Bitstamp. <b>$3.62B was liquidated in 24h, $3.15B of it longs</b>, and $2.36B of that came in a single hour. Spot demand isn't absorbing the selling either: US spot BTC ETFs saw $715.6M of net outflows on 3 Dec. The drivers were the same AI-cracks-encryption fears plus the weak payrolls print. The Fear &amp; Greed index fell to 6. No fresh funding-rate reading was found today.</div>
-      <div class="src">yfinance BTC-USD/ETH-USD (hourly, 24h change) &middot; Bitcoin.com 4 Dec (low, liquidations, ETF outflows, Fear &amp; Greed) &middot; The Block / CNBC 4 Dec (break below $50k)</div>
+      <div class="tickrow"><div class="nm"><span class="sym">BTC</span></div><div class="vals"><span class="px">$46,645</span><span class="chg up">+8.1%</span></div></div>
+      <div class="tickrow"><div class="nm"><span class="sym">ETH</span></div><div class="vals"><span class="px">$1,454</span><span class="chg up">+10.3%</span></div></div>
+      <div class="headline"><b>A leveraged short squeeze, not spot buying.</b> BTC fell to a Saturday low near <b>$41k</b>, then bounced back above $46k on Sunday. The trigger was Anthropic and OpenAI saying the AI-found encryption weaknesses pose no immediate threat. The bounce was driven by squeezed shorts: <b>~$174M of shorts were liquidated in 4 hours</b>, $115M of it in one 15-minute burst. Funding rates have compressed toward zero and turned negative on several venues, so shorts were crowded. Spot demand is still missing: US spot BTC ETFs lost <b>$1.8B</b> over the week to 4 Dec.</div>
+      <div class="src">yfinance BTC-USD/ETH-USD (hourly, 24h change) &middot; MLQ / Coinbase 6 Dec (Sunday rebound, Anthropic/OpenAI clarification) &middot; Bitcoin Sistemi / KuCoin 6 Dec (CoinGlass short liquidations, funding) &middot; TokenPost (weekly ETF outflows) &middot; Saturday low per CryptoRank/NexVani (~$40.9k&ndash;41k)</div>
     </div>
 
     <!-- CATALYSTS DUE -->
@@ -190,11 +192,13 @@ body{background:var(--ink); color:var(--cream); font-family:"IBM Plex Sans",-app
         <div><div class="lbl">Section 04</div><h2>Catalysts This Week</h2></div>
         <div class="asof">From the bull map</div>
       </div>
-      <div class="catrow"><div class="when">By 6 Dec</div><div class="what"><span class="sym">A8G</span><span class="desc">C&ocirc;te d&rsquo;Ivoire lithium: decision on exercising the acquisition option after due diligence. The option "expires 6 Dec 2026".</span></div></div>
-      <div class="catrow"><div class="when">8 Dec</div><div class="what"><span class="sym">INA</span><span class="desc">AVID / Warburg Pincus: <b>binding offers due by 5pm 8 Dec</b>, and exclusivity ends 14 Dec. AVID's $5.55 cash proposal (up to $5.60 including a permitted distribution) is matched by Warburg. The bull map's "by 27 November" no-withdraw confirmation is past.</span></div></div>
-      <div class="catrow"><div class="when">Past due</div><div class="what"><span class="sym">BKT</span><span class="desc">Mahenge graphite: Financial Close on the US$204M debt facility, then a fully funded FID. The "Financial Close deadline 30 November 2026" has passed. A search on 5 Dec still found no close or further extension announced.</span></div></div>
+      <div class="catrow"><div class="when">8 Dec</div><div class="what"><span class="sym">INA</span><span class="desc">AVID / Warburg Pincus: <b>binding offers due by 5pm Tue 8 Dec</b>, and they must stay open for acceptance until 5pm 14 Dec. AVID matched Warburg at $5.55 cash (plus up to $0.05 for the December half). Ingenia isn't obliged to accept either offer.</span></div></div>
+      <div class="catrow"><div class="when">14 Dec</div><div class="what"><span class="sym">INA</span><span class="desc">The bull map lists "Exclusivity ends 14 December 2026", with a binding scheme implementation deed expected.</span></div></div>
+      <div class="catrow"><div class="when">~Mid-Dec</div><div class="what"><span class="sym">PNN</span><span class="desc">Morro do Ferro REE (Brazil): completion of the current 2-rig drilling program, "~six weeks from 30 Oct 2026", toward a potential maiden resource.</span></div></div>
+      <div class="catrow"><div class="when">Past due</div><div class="what"><span class="sym">A8G</span><span class="desc">C&ocirc;te d&rsquo;Ivoire lithium: decision on exercising the acquisition option, "by 6 December 2026" (the option expired 6 Dec). A search on 7 Dec found no announcement yet, so watch for it at the open.</span></div></div>
+      <div class="catrow"><div class="when">Past due</div><div class="what"><span class="sym">BKT</span><span class="desc">Mahenge graphite: Financial Close on the US$204M debt facility, then a fully funded FID. The "Financial Close deadline 30 November 2026" has passed. A search on 7 Dec still found no close or further extension announced.</span></div></div>
       <div class="catrow"><div class="when">Overdue</div><div class="what"><span class="sym">AGR</span><span class="desc">Tr&ecirc;s Estradas phosphate: court resolution confirming validity of the environmental licence (TRF4 appeal), "anticipated by mid-November 2026".</span></div></div>
-      <div class="src">Pulled from the CATALYSTS data in craig-bullish-map.html: dated items landing 5&ndash;12 Dec, nearest first, plus past-due items. INA's 8 Dec and 14 Dec dates are from Stockwirex. BKT status is from Kalkine/Stocks Down Under (re-searched 5 Dec). A search on 5 Dec found no A8G option decision yet. AGR status was not re-searched today. Not a full corporate calendar, only what's been flagged.</div>
+      <div class="src">Pulled from the CATALYSTS data in craig-bullish-map.html: dated items landing 7&ndash;14 Dec, nearest first, plus past-due items. INA's 8 Dec deadline and offer terms are from Stockwirex. BKT status is from Kalkine/Stocks Down Under (re-searched 7 Dec). AGR status was not re-searched today. Vaguer "December 2026" items (KNI, L1M, TGN, MLX, PGO, 14D) are left off. Not a full corporate calendar, only what's been flagged.</div>
     </div>
 
     <!-- TODAY'S GAME PLAN -->
@@ -203,16 +207,16 @@ body{background:var(--ink); color:var(--cream); font-family:"IBM Plex Sans",-app
         <div><div class="lbl">Section 05</div><h2>Today's Game Plan</h2></div>
         <div class="asof">Into Mon 7 Dec</div>
       </div>
-      <div class="catrow"><div class="when">Catalyst</div><div class="what"><span class="desc">Watch <b>A8G</b>: C&ocirc;te d&rsquo;Ivoire lithium, the decision on exercising the acquisition option after due diligence (the option expires 6 Dec 2026). It's due "By 6 December 2026", which falls on Sunday, so any announcement will likely land before Monday's open.</span></div></div>
-      <div class="catrow"><div class="when">20d high</div><div class="what"><span class="desc"><b>XFJ</b> (Financials) rose to 10,032.7, a <b>fresh 20-day closing high</b> above the prior top of 9,967.3. <b>XNJ</b> (Industrials, 8,819.0 vs 8,749.1) and <b>XUJ</b> (Utilities, 11,121.9 vs 11,068.8) also made fresh 20-day closing highs.</span></div></div>
-      <div class="catrow"><div class="when">Fib</div><div class="what"><span class="desc"><b>Gold</b> closed at $3,806.60 on the script's read, <b>right at its 0.5 retrace</b> ($3,814.95) of the 9 Nov high ($4,114.50) to 20 Nov low ($3,515.40) swing. <b>Silver</b> ($46.28) is still sitting on its 0.5 level ($46.31) for a second day.</span></div></div>
-      <div class="catrow"><div class="when">Fib</div><div class="what"><span class="desc"><b>GDX</b> ($82.86) is now 0.3% above its <b>0.618 retrace</b> of $82.65 (9 Nov high $91.46 to 20 Nov low $68.40). That's the level to watch for the gold miners' lead.</span></div></div>
-      <div class="src">A8G is from the bull map CATALYSTS data (due within 2 days). INA (8 Dec) is on the weekly card only. Technicals come from morning_brief_technicals.py (daily yfinance closes for the 11 ASX GICS sector indices plus GDX/SIL/COPX/URA/LIT/REMX and gold/silver/copper futures), run on Friday's ASX and US closes. Sector-index lines are from Friday's ASX close, before the Wall St sell-off. The script also flagged XMJ, XPJ, XSJ, XDJ, XTJ, XHJ, SIL and URA within ~2% of Fib levels. Those are left off as less clean: most sit 0.8&ndash;1.6% away, and XDJ/XTJ have been hugging their levels for days.</div>
+      <div class="catrow"><div class="when">20d high</div><div class="what"><span class="desc"><b>XFJ</b> (Financials) closed at 10,032.7, a <b>fresh 20-day closing high</b> above the prior top of 9,967.3. <b>XNJ</b> (Industrials, 8,819.0 vs 8,749.1) and <b>XUJ</b> (Utilities, 11,121.9 vs 11,068.8) also made fresh 20-day closing highs. These are the leaders going into an expected eighth up day.</span></div></div>
+      <div class="catrow"><div class="when">Fib</div><div class="what"><span class="desc"><b>GDX</b> ($82.86) sits 0.3% above its <b>0.618 retrace</b> at $82.65 (9 Nov high $91.46 to 20 Nov low $68.40). It's the tightest level on the board and the one to watch for the gold miners' lead.</span></div></div>
+      <div class="catrow"><div class="when">Fib</div><div class="what"><span class="desc"><b>Silver</b> ($46.12) is 0.4% under its <b>0.5 retrace</b> at $46.31 (9 Nov high $52.56 to 25 Nov low $40.05). <b>Gold</b> ($3,783.30) is 0.8% under its own 0.5 level at $3,814.95 (9 Nov high $4,114.50 to 20 Nov low $3,515.40).</span></div></div>
+      <div class="catrow"><div class="when">Fib</div><div class="what"><span class="desc"><b>XSJ</b> (Consumer Staples, 13,529.3) is 0.4% under its <b>0.5 retrace</b> at 13,584.75 (6 Nov high 13,813.6 to 23 Nov low 13,355.9).</span></div></div>
+      <div class="src">No bull map CATALYSTS item falls due 7&ndash;9 Dec. A8G is past due and INA's 8 Dec deadline comes from Stockwirex, not the bull map, so both stay on the weekly card only. Technicals come from morning_brief_technicals.py (daily yfinance closes for the 11 ASX GICS sector indices plus GDX/SIL/COPX/URA/LIT/REMX and gold/silver/copper futures), re-run Mon 7 Dec on Friday's ASX and US closes (no new session since then). Sector-index lines are from Friday's ASX close, before the Wall St sell-off. The script also flagged XMJ, XPJ, XDJ, XTJ, XHJ, SIL and URA within ~2% of Fib levels. Those are left off as less clean: they sit 0.8&ndash;1.6% away.</div>
     </div>
 
   </div>
 
-  <div class="foot">Built from yfinance data + live search on Sat 5 Dec 2026 (after Friday's ASX and US closes) &middot; static snapshot, not auto-refreshing yet</div>
+  <div class="foot">Built from yfinance data + live search on Mon 7 Dec 2026 (pre-open, after the weekend) &middot; static snapshot, not auto-refreshing yet</div>
 
   <div class="foot" style="margin-top:6px;"><a href="index.html">&larr; ASX Trading Hub</a></div>
 
