@@ -117,7 +117,7 @@ footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);fon
   <div class="topbar">
     <div>
       <h1>Craig's Bear Map</h1>
-      <p class="subtitle">62 tickers Craig is currently bearish on, grouped by sector and, within Materials, by primary commodity.</p>
+      <p class="subtitle">61 tickers Craig is currently bearish on, grouped by sector and, within Materials, by primary commodity.</p>
     </div>
     <div class="topbar-right">
       <button class="copybtn" id="copyBtn">📋 Copy TradingView list</button>
@@ -125,23 +125,23 @@ footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);fon
     </div>
   </div>
   <div class="statrow">
-    <div class="statchip"><div class="n">62</div><div class="l">Bearish tickers</div></div>
-    <div class="statchip"><div class="n">38</div><div class="l">Materials</div></div>
+    <div class="statchip"><div class="n">61</div><div class="l">Bearish tickers</div></div>
+    <div class="statchip"><div class="n">37</div><div class="l">Materials</div></div>
     <div class="statchip"><div class="n">12</div><div class="l">Gold, the biggest cluster</div></div>
     <div class="statchip"><div class="n">24</div><div class="l">Non-Materials names</div></div>
   </div>
 
   <div class="stackbar">
-    <span style="width:61.29%;background:var(--materials)" title="Materials 38"></span>
-    <span style="width:9.68%;background:var(--energy)" title="Energy 6"></span>
-    <span style="width:8.06%;background:var(--health)" title="Health Care 5"></span>
-    <span style="width:3.23%;background:var(--industrials)" title="Industrials 2"></span>
-    <span style="width:8.06%;background:var(--it)" title="Information Technology 5"></span>
-    <span style="width:1.61%;background:var(--consumer)" title="Consumer Discretionary 1"></span>
-    <span style="width:8.06%;background:var(--unresolved)" title="Other 5"></span>
+    <span style="width:60.66%;background:var(--materials)" title="Materials 37"></span>
+    <span style="width:9.84%;background:var(--energy)" title="Energy 6"></span>
+    <span style="width:8.20%;background:var(--health)" title="Health Care 5"></span>
+    <span style="width:3.28%;background:var(--industrials)" title="Industrials 2"></span>
+    <span style="width:8.20%;background:var(--it)" title="Information Technology 5"></span>
+    <span style="width:1.64%;background:var(--consumer)" title="Consumer Discretionary 1"></span>
+    <span style="width:8.20%;background:var(--unresolved)" title="Other 5"></span>
   </div>
   <div class="sectorfilter" id="sectorFilter">
-    <button class="sectorchip" data-sector="materials"><i style="background:var(--materials)"></i>Materials<span class="cnt">38</span></button>
+    <button class="sectorchip" data-sector="materials"><i style="background:var(--materials)"></i>Materials<span class="cnt">37</span></button>
     <button class="sectorchip" data-sector="energy"><i style="background:var(--energy)"></i>Energy<span class="cnt">6</span></button>
     <button class="sectorchip" data-sector="health"><i style="background:var(--health)"></i>Health Care<span class="cnt">5</span></button>
     <button class="sectorchip" data-sector="industrials"><i style="background:var(--industrials)"></i>Industrials<span class="cnt">2</span></button>
@@ -151,7 +151,7 @@ footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);fon
   </div>
 
   <div class="sector" data-sector="materials">
-    <div class="sechead"><span class="swatch" style="background:var(--materials)"></span><h2>Materials — 38</h2></div>
+    <div class="sechead"><span class="swatch" style="background:var(--materials)"></span><h2>Materials — 37</h2></div>
     <p style="margin-top:.3rem">Grouped by the commodity Craig is actually discussing right now, derived straight from his own call notes.</p>
 
     <div class="sectorfilter commodityfilter" id="commodityFilter">
@@ -170,7 +170,6 @@ footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);fon
       <button class="sectorchip" data-commodity="rare-earths">Rare Earths<span class="cnt">1</span></button>
       <button class="sectorchip" data-commodity="scandium">Scandium<span class="cnt">1</span></button>
       <button class="sectorchip" data-commodity="uranium">Uranium<span class="cnt">1</span></button>
-      <button class="sectorchip" data-commodity="zinc-lead">Zinc / Lead<span class="cnt">1</span></button>
     </div>
 
     <div class="commgroup" data-commodity="gold"><div class="clabel"><span class="cname">Gold</span><span class="ccount">12</span></div><div class="grouptablewrap" id="g-gold"></div></div>
@@ -188,7 +187,6 @@ footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);fon
     <div class="commgroup" data-commodity="rare-earths"><div class="clabel"><span class="cname">Rare Earths</span><span class="ccount">1</span></div><div class="grouptablewrap" id="g-rare-earths"></div></div>
     <div class="commgroup" data-commodity="scandium"><div class="clabel"><span class="cname">Scandium</span><span class="ccount">1</span></div><div class="grouptablewrap" id="g-scandium"></div></div>
     <div class="commgroup" data-commodity="uranium"><div class="clabel"><span class="cname">Uranium</span><span class="ccount">1</span></div><div class="grouptablewrap" id="g-uranium"></div></div>
-    <div class="commgroup" data-commodity="zinc-lead"><div class="clabel"><span class="cname">Zinc / Lead</span><span class="ccount">1</span></div><div class="grouptablewrap" id="g-zinc-lead"></div></div>
   </div>
 
   <div class="sector" data-sector="energy">
@@ -228,7 +226,7 @@ footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);fon
   </div>
 
   <footer>
-    Rebuilt 8 Dec 2026 from Craig's own call log (974 calls, 489 tickers across his FA Scan / Market Mornings / FAQ Fridays shows) via build_craig_bear_map.py - current stance = latest call across those 3 shows (same-day ties favouring FA Scan), kept only if Bearish. A ticker's commodity grouping reflects how Craig is actually discussing it right now, not necessarily its full historical business.
+    Rebuilt 9 Dec 2026 from Craig's own call log (986 calls, 493 tickers across his FA Scan / Market Mornings / FAQ Fridays shows) via build_craig_bear_map.py - current stance = latest call across those 3 shows (same-day ties favouring FA Scan), kept only if Bearish. A ticker's commodity grouping reflects how Craig is actually discussing it right now, not necessarily its full historical business.
   </footer>
 </div>
 
@@ -249,7 +247,6 @@ const DATA = {
   'g-rare-earths': [ ['MRZ','Mont Royal Resources Limited','Old study (~15 years) found explaining why the Mont Royal project went nowhere · Used as an example of research method: dig up historical studies before trusting a new narrative · No current catalyst cited that changes the historical red flags','2026-07-17',''] ],
   'g-scandium': [ ['SRL','Sunrise Energy Metals Limited','Called \'hundred percent overvalued\', compared directly to the earlier IPT overvaluation pattern · Possible US government loan funding likely forces a move further downstream into scandium processing, raising technical/execution risk · Proposed 60-180t production would be a huge share of the tiny (~US$1B) global scandium market','2026-08-11',''] ],
   'g-uranium': [ ['1AE','Aurora Energy Metals Limited','Corrects misconception: being chased as a uranium breakout play, but the company sold its actual project back in Nov 2024 and owns no operating deposit · Sale transaction still not complete (expected to run to ~mid-2026); company is doing no exploration/development while it waits · Would receive shares in the acquirer (not cash) if/when the deal completes; gets the deposit back with ~1.5 wasted years if it fails · Explicit warning: no fundamental reason for the share price to re-rate beyond uranium-sector sentiment/pump trading - be super cautious, don\'t invest on the chart alone','2026-02-03',''] ],
-  'g-zinc-lead': [ ['MMA','Maronan Metals Limited','Fairly overvalued versus peers, a repeated view · Scoping study was really underwhelming for the valuation attached · Partly explained by being unable to use a large portion of its resource','2026-07-14',''] ],
   'g-energy': [ ['DEV','Devex Resources Limited','Years after launch still in \'pretty much the same position\' - more land, more cap raises, still early exploration · No drilling until ~April 2027 dry season; priority targets only announced May 2027 - expect nothing for 4-6 months · ~$100M mcap; only one ~10-11km (40-hole) program in 2026 · If uranium runs and TA rules trigger, fine - but nothing underneath, so breakouts may fail quickly','2026-12-01',''],['TER','Terracom Limited','\'An absolute basket case\' for at least a year · \'About to go under from everything we can see\' · ~2Bt exploration package but producing Blair Athol only ~25Mt · Still ~$50M market cap; \'probably stuffed\'','2026-11-03',''],['DYL','Deep Yellow Limited','Used as a worked example of broker/short-interest data (20 Sep-20 Oct) · Short interest climbing throughout; investment banks net selling, retail buying on the way down · Big brokers show matched buy/sell values, i.e. cycling and covering/taking shorts · No fresh business view; prior FA call Bearish (16 Oct) stands','2026-10-27',''],['CXU','Cauldron Energy Limited','Overvalued relative to AGE despite being far less advanced · Earlier exploration stage, in a jurisdiction that doesn\'t yet permit uranium mining · Part of a broader pattern of ASX uranium stocks trading overinflated relative to stage','2026-07-31',''],['KAR','Karoon Energy LTD','Significant production downgrade and guidance cut · Craig thinks market underestimating how long issues will last · Investment outlook materially changed vs prior expectations','2026-06-16',''],['VSR','Voltaic Strategic Resources LTD','~$25-30M cap; holds ~4.5% of Geopacific worth ~$6-7M · Last 3 quarterlies show only early-stage exploration (mapping/soil sampling), no drilling · Cash draining ~$200-500k/qtr; one \'income\' quarter was from selling Geopacific shares, not ops · Craig suspects quiet acquisition hunt (mentioned then dropped across quarterlies) · No clear catalyst to justify ~$30M cap - \'I don\'t think it should be [valued] the way it is\'','2026-03-03',''] ],
   'g-health': [ ['ACW','Actinogen Medical Limited','Phase 3 Alzheimer\'s missed primary endpoints, not statistically significant vs placebo · Headline spin (trend to benefit, safety) = red flag · 30% slowing in older patients means effectively starting again; long hole to climb out of · Catalyst lessons: size small, trim into pre-result rally, compare Ph2 vs Ph3 endpoints','2026-11-20','the Phase 3 failed to show a statistically significant benefit over placebo - for a catalyst play that resolves the thesis: \\"You sell if it doesn\'t work\\", no hanging around hoping for a bounce'],['SPL','Starpharma Holdings Limited','Down ~20-30% after a retail pump-up into the trading halt · Took control of the Italian therapeutics JV; partner gave ~40% for ~$3M cash + ~$2M R&D despite >$20M spent = vote of no confidence · Science very early (no lead candidate, no trials); sell-down well justified','2026-10-20',''],['MX1','Micro-x Limited','Pump has no fundamental driver: no revenue turnaround, no commercial conversions, Rover still lacks traction · Perennial (was 10-12%) sold on market for months winding up its fund - no block trade taken is a red flag · Likes CEO reset (Brian) and external Rover review; ~$8m convertible notes at ~8c easier to close at higher price · Without the run would expect ~4c; "table without legs" - be very cautious, tight risk management','2026-10-09',''],['IMU','Imugene Limited','Held up as a textbook example of ignoring fundamentals before buying a story · Not a point in time Craig would suggest entering per the FA stages framework · No longer overvalued post-decline but still cautions against entry','2026-07-07',''],['DXB','Dimerix Limited','Down 30-40% despite phase 3 trial data still tracking well (safety, efficacy, statistical power all fine) · Drop caused by company confirming it will NOT pursue accelerated FDA approval - pushes readout to ~March 2028 plus assessment · Reason: the trial\'s endpoint has become the new industry gold-standard after another drug was approved on it, making a secondary-marker AA pathway unlikely to succeed · Positive context: already has multiple signed commercial deals (US, Europe) pre-phase-3-completion - rare vote of big pharma confidence · Craig draws a direct comparison to NAU\'s phase 3 re-rate as the long-term analog, but that\'s now a 2028 story','2026-04-28',''] ],
   'g-industrials': [ ['EOS','Electro Optic Systems Holdings Limited','~$1.6-1.7B cap rests on hope and war-driven sector focus, not earnings · Good pipeline and a first Middle East armed-forces sale, but recent contracts small · Needs a very big contract to justify the valuation; remains cautious · Trade war stocks with tight stops; a quick end to the conflicts would hit the sector','2026-11-10',''],['KTK','Ktek Aerosystems LTD','Newly listed drone-components vehicle (bringing an existing Israeli company, operating since 2019, onto the ASX) - ran from 20c listing to 46c intraday (100%+) within 2 trading days · Makes drone parts/airframes/mechanical components, not full drones; limited public info - Craig recommends reading the prospectus (Section 3, page 11+) not the hype · Growth-stage story running on potential/excitement, not established financials - expects a future capital raise once IPO proceeds are spent · Craig draws direct comparisons to DroneShield, Nanosonics and BrainChip as prior examples of share price disconnecting from business reality · Craig\'s personal view: doesn\'t agree with the current hype level, requires significant caution','2026-05-19',''] ],
@@ -273,7 +270,6 @@ const COLOR_BY_GROUP = {
   'g-rare-earths':'var(--materials)',
   'g-scandium':'var(--materials)',
   'g-uranium':'var(--materials)',
-  'g-zinc-lead':'var(--materials)',
   'g-energy':'var(--energy)',
   'g-health':'var(--health)',
   'g-industrials':'var(--industrials)',
