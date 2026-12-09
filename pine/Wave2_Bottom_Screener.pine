@@ -1,0 +1,153 @@
+//@version=6
+// Wave 2 Bottom Screener: a reverse-engineered version of Jake's Discord screener.
+// Rules fitted to his 1 Dec 2026 watchlist (44 tickers) against the whole ASX:
+//   1. Big run within ~24 months: bottom -> top close gain of 100%+
+//   2. Deep pullback since the top: 50-95% of that run, top made 30+ bars ago
+//   3. RSI went below 30 at some point since the top
+//   4. Price at least 10% below its 200-day SMA
+//   5. Daily bullish divergence on one of the last 5 bars: the last 10 bars made an
+//      equal/lower low than the 30 bars before them, while RSI's low was higher
+// Same rules as the "Divergence bottom" state in asx-screeners/WAVE2 SCANNER.py.
+// Run on the DAILY timeframe. In the Pine Screener, filter on "Signal" = 1 and set
+// market cap >= $100m in the screener's own columns (Pine can't see market cap).
+indicator("Wave 2 Bottom Screener", shorttitle = "W2 Bottom", overlay = true, max_bars_back = 1000, max_labels_count = 100)
+
+// ─── Inputs ───────────────────────────────────────────────────────────────────
+grpM = "1. The prior run"
+lookback        = input.int(504, "Lookback in daily bars (504 ≈ 24 months)", minval = 100, maxval = 950, group = grpM)
+minGainPct      = input.float(100.0, "Min gain bottom to top (%)", minval = 10, group = grpM)
+strictCount     = input.bool(false, "Also require a strict 5-wave count", group = grpM, tooltip = "Off by default: a strict count matched only ~20% of Jake's list, so his '5 waves' is really enforced by the gain and retrace rules.")
+impLen          = input.int(10, "Swing strength for the strict count (bars each side)", minval = 3, group = grpM)
+
+grpR = "2. The pullback"
+minRetr         = input.float(50.0, "Min retrace of the run (%)", group = grpR)
+maxRetr         = input.float(95.0, "Max retrace of the run (%)", group = grpR)
+minBarsSinceTop = input.int(30, "Min bars since the top", minval = 1, group = grpR)
+rsiLen          = input.int(14, "RSI length", group = grpR)
+oversold        = input.float(30.0, "RSI must have gone below this since the top", group = grpR)
+maxVsSma200     = input.float(-10.0, "Price vs 200-day SMA at most (%)", group = grpR)
+
+grpD = "3. Daily bullish divergence"
+recentLen       = input.int(10, "Recent low window (bars)", minval = 3, group = grpD)
+priorLen        = input.int(30, "Prior low window (bars)", minval = 5, group = grpD)
+eqTolPct        = input.float(1.0, "Recent low may be this % above the prior low", minval = 0, group = grpD)
+recentBars      = input.int(5, "Divergence on one of the last N bars", minval = 1, group = grpD)
+
+// ─── Divergence (window version) ─────────────────────────────────────────────
+rsi        = ta.rsi(close, rsiLen)
+recentLow  = ta.lowest(low, recentLen)
+priorLow   = ta.lowest(low, priorLen)[recentLen]
+recentRsi  = ta.lowest(rsi, recentLen)
+priorRsi   = ta.lowest(rsi, priorLen)[recentLen]
+divNow     = recentLow <= priorLow * (1 + eqTolPct / 100) and recentRsi > priorRsi
+barsSinceDiv = ta.barssince(divNow)
+recentDiv  = not na(barsSinceDiv) and barsSinceDiv < recentBars
+sma200     = ta.sma(close, 200)
+
+// ─── Swing pivots for the optional strict count ──────────────────────────────
+var array<float> phP = array.new<float>()
+var array<int>   phB = array.new<int>()
+var array<float> plP = array.new<float>()
+var array<int>   plB = array.new<int>()
+ph = ta.pivothigh(high, impLen, impLen)
+pl = ta.pivotlow(low, impLen, impLen)
+if not na(ph)
+    phP.push(ph)
+    phB.push(bar_index - impLen)
+if not na(pl)
+    plP.push(pl)
+    plB.push(bar_index - impLen)
+while phB.size() > 0 and phB.get(0) < bar_index - lookback
+    phB.shift()
+    phP.shift()
+while plB.size() > 0 and plB.get(0) < bar_index - lookback
+    plB.shift()
+    plP.shift()
+
+f_highestPivot(array<float> p, array<int> b, int fromB, int toB) =>
+    float best = na
+    int bestB = na
+    if p.size() > 0 and not na(fromB) and not na(toB)
+        for k = 0 to p.size() - 1
+            int bk = b.get(k)
+            if bk > fromB and bk < toB
+                float pk = p.get(k)
+                if na(best) or pk > best
+                    best := pk
+                    bestB := bk
+    [best, bestB]
+
+f_lowestPivot(array<float> p, array<int> b, int fromB, int toB) =>
+    float best = na
+    int bestB = na
+    if p.size() > 0 and not na(fromB) and not na(toB)
+        for k = 0 to p.size() - 1
+            int bk = b.get(k)
+            if bk > fromB and bk < toB
+                float pk = p.get(k)
+                if na(best) or pk < best
+                    best := pk
+                    bestB := bk
+    [best, bestB]
+
+// Waves 1-4 between the bottom and the top: 3 = highest swing before the top,
+// 4 = lowest swing after 3, 2 = lowest swing before 3, 1 = highest swing before 2.
+f_strictCount(float botP, int botB, float topP, int topB) =>
+    [w3, w3B] = f_highestPivot(phP, phB, botB, topB)
+    [w4, w4B] = f_lowestPivot(plP, plB, w3B, topB)
+    [w2, w2B] = f_lowestPivot(plP, plB, botB, w3B)
+    [w1, w1B] = f_highestPivot(phP, phB, botB, w2B)
+    bool ok = not na(w1) and not na(w2) and not na(w3) and not na(w4)
+    ok := ok and w1 > botP and w2 > botP and w3 > w1 and w4 > w2 and w4 > w1 and topP > w3
+    ok := ok and (w3 - w2) >= math.min(w1 - botP, topP - w4)
+    ok
+
+// ─── The run and the pullback (close basis) ──────────────────────────────────
+f_structure() =>
+    float topP   = close
+    int   topOff = 0
+    for i = 0 to lookback - 1
+        if close[i] > topP
+            topP   := close[i]
+            topOff := i
+    float botP   = close[topOff]
+    int   botOff = topOff
+    for i = topOff to lookback - 1
+        if close[i] < botP
+            botP   := close[i]
+            botOff := i
+    float lowSince = close
+    float rsiMin   = rsi
+    for i = 0 to topOff
+        lowSince := math.min(lowSince, close[i])
+        rsiMin   := math.min(rsiMin, rsi[i])
+    float gainPct = botP > 0 ? (topP / botP - 1) * 100 : na
+    float retrPct = topP > botP ? (topP - lowSince) / (topP - botP) * 100 : na
+    [topP, bar_index - topOff, botP, bar_index - botOff, topOff, gainPct, retrPct, rsiMin]
+
+bool  signal = false
+float gain   = na
+float retr   = na
+
+if recentDiv and bar_index >= lookback
+    [topP, topB, botP, botB, barsSinceTop, g, r, rsiMin] = f_structure()
+    gain := g
+    retr := r
+    float vsSma = (close / sma200 - 1) * 100
+    bool ok = g >= minGainPct and r >= minRetr and r <= maxRetr and barsSinceTop >= minBarsSinceTop and rsiMin < oversold and vsSma <= maxVsSma200
+    if ok and strictCount
+        ok := f_strictCount(botP, botB, topP, topB)
+    signal := ok
+    if signal and barstate.islast
+        label.new(botB, botP, "Bottom", style = label.style_label_up, color = color.new(color.gray, 20), textcolor = color.white, size = size.tiny)
+        label.new(topB, topP, "Top +" + str.tostring(g, "#") + "%", style = label.style_label_down, color = color.new(color.teal, 20), textcolor = color.white, size = size.tiny)
+        label.new(bar_index, low, "Wave 2?\nRetrace " + str.tostring(r, "#.#") + "%", style = label.style_label_up, color = color.new(color.orange, 10), textcolor = color.white, size = size.small)
+
+// ─── Output ──────────────────────────────────────────────────────────────────
+plotshape(signal and not signal[1], "Wave 2 bottom", shape.triangleup, location.belowbar, color.new(color.teal, 0), size = size.small)
+plot(signal ? 1 : 0, "Signal", display = display.data_window)
+plot(recentDiv ? 1 : 0, "Recent bullish divergence", display = display.data_window)
+plot(gain, "Gain bottom to top %", display = display.data_window)
+plot(retr, "Retrace of run %", display = display.data_window)
+
+alertcondition(signal and not signal[1], "Wave 2 bottom", "{{ticker}}: possible wave 2 bottom with daily bullish divergence")
