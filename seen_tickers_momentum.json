@@ -109,7 +109,7 @@
   },
   "AMI": {
     "first_seen": "2026-12-09",
-    "last_seen": "2026-12-09"
+    "last_seen": "2026-12-11"
   },
   "ANN": {
     "first_seen": "2026-11-10",
@@ -217,7 +217,7 @@
   },
   "BH6": {
     "first_seen": "2026-12-07",
-    "last_seen": "2026-12-07"
+    "last_seen": "2026-12-11"
   },
   "BKT": {
     "first_seen": "2026-11-30",
@@ -244,8 +244,8 @@
     "last_seen": "2026-11-30"
   },
   "BPT": {
-    "first_seen": "2026-11-02",
-    "last_seen": "2026-11-02"
+    "first_seen": "2026-12-11",
+    "last_seen": "2026-12-11"
   },
   "BRU": {
     "first_seen": "2026-12-02",
@@ -272,16 +272,16 @@
     "last_seen": "2026-09-22"
   },
   "BVS": {
-    "first_seen": "2026-12-02",
-    "last_seen": "2026-12-03"
+    "first_seen": "2026-12-11",
+    "last_seen": "2026-12-11"
   },
   "BWP": {
     "first_seen": "2026-11-30",
     "last_seen": "2026-11-30"
   },
   "CAR": {
-    "first_seen": "2026-11-27",
-    "last_seen": "2026-12-03"
+    "first_seen": "2026-12-11",
+    "last_seen": "2026-12-11"
   },
   "CAT": {
     "first_seen": "2026-10-30",
@@ -321,7 +321,7 @@
   },
   "CMW": {
     "first_seen": "2026-12-04",
-    "last_seen": "2026-12-10"
+    "last_seen": "2026-12-11"
   },
   "CNI": {
     "first_seen": "2026-12-10",
@@ -473,7 +473,7 @@
   },
   "EMR": {
     "first_seen": "2026-12-04",
-    "last_seen": "2026-12-04"
+    "last_seen": "2026-12-11"
   },
   "ENP": {
     "first_seen": "2026-09-18",
@@ -575,6 +575,10 @@
     "first_seen": "2026-12-02",
     "last_seen": "2026-12-07"
   },
+  "GMD": {
+    "first_seen": "2026-12-11",
+    "last_seen": "2026-12-11"
+  },
   "GMG": {
     "first_seen": "2026-11-27",
     "last_seen": "2026-12-03"
@@ -621,7 +625,7 @@
   },
   "HLS": {
     "first_seen": "2026-12-09",
-    "last_seen": "2026-12-10"
+    "last_seen": "2026-12-11"
   },
   "HMC": {
     "first_seen": "2026-11-27",
@@ -827,6 +831,10 @@
     "first_seen": "2026-10-21",
     "last_seen": "2026-10-29"
   },
+  "NAN": {
+    "first_seen": "2026-12-11",
+    "last_seen": "2026-12-11"
+  },
   "NEC": {
     "first_seen": "2026-11-26",
     "last_seen": "2026-11-30"
@@ -908,8 +916,8 @@
     "last_seen": "2026-09-22"
   },
   "PDI": {
-    "first_seen": "2026-10-01",
-    "last_seen": "2026-10-05"
+    "first_seen": "2026-12-11",
+    "last_seen": "2026-12-11"
   },
   "PGF": {
     "first_seen": "2026-11-30",
@@ -929,7 +937,7 @@
   },
   "PNR": {
     "first_seen": "2026-11-30",
-    "last_seen": "2026-12-10"
+    "last_seen": "2026-12-11"
   },
   "PPC": {
     "first_seen": "2026-12-08",
