@@ -7,7 +7,8 @@ resistance (the "pivot") on real volume:
           uptrend: trend template (close > SMA50 > SMA150 > SMA200, SMA200
           rising, well off the 52w low, near the 52w high), then 2+
           pullbacks inside the base, each shallower than the last, the
-          final one tight, with volume drying up.
+          final one tight, with volume drying up (required: last 10
+          sessions <= 0.8x the 50-day average).
   Range - a sideways accumulation range, no prior uptrend needed (catches
           bases after a decline that the VCP trend template rejects):
           flat, height-capped range of 6 weeks-6 months, price pressing
@@ -36,8 +37,14 @@ VCP_REVERSAL_ATR = 1.5      # ...or this many ATR(20)s, whichever is larger - a
                             # (calibration 2026-12-13: depth sequences like
                             # [9,5,9,8,23,10,5,...] - no base ever looked shrinking)
 VCP_MIN_CONTRACTIONS = 2
-VCP_RETEST = 0.03          # a new low within 3% of an earlier one is a retest of
-                            # flat support (range), not a deeper contraction
+VCP_RETEST = 0.05          # a new low within 5% of an earlier one is a retest of
+                            # flat support (range), not a deeper contraction - was
+                            # 3%, raised 2026-12-13 so a marginal undercut (SHV:
+                            # 3.84 vs 3.99, 3.8%) can't turn into a merged "VCP" leg
+VCP_MAX_DRYUP = 0.8        # last 10 sessions' avg volume vs the 50-day avg - a VCP's
+                            # supply dries up into the final contraction. Required,
+                            # not just scored (2026-12-13: KGN 1.02x / SHV 1.42x had
+                            # VCP shapes on rising volume and were labelled VCP)
 VCP_TOLERANCE = 1.0         # pct points - a contraction may match the previous one
                             # this closely and still count as "not expanding"
 VCP_MAX_FIRST = 40.0        # % - a deeper first pullback isn't a VCP base
@@ -176,6 +183,10 @@ def detect_vcp(closes, highs, lows, volumes):
         return None
     if depths[-1] > depths[0] * 0.75:
         return None   # no real contraction from first to last
+
+    v10, v50 = sma(volumes, 10, n - 1), sma(volumes, 50, n - 1)
+    if not v50 or v10 / v50 > VCP_MAX_DRYUP:
+        return None
 
     status, gap, vol_mult = _status(closes, volumes, pivot)
     if not status:

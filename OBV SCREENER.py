@@ -9,8 +9,9 @@ and their calibration notes). A ticker qualifies as one of two setups:
 
   VCP   - trend template (close > SMA50 > SMA150 > SMA200, SMA200 rising,
           30%+ off the 52w low, within 25% of the 52w high) and 2+
-          contractions inside the base, each no deeper than the last, the
-          final one <= 12%; OBV rising over the base's right side.
+          contractions inside the base, each no deeper than the last, with
+          rising lows, the final one <= 12%; volume drying up (10d avg <=
+          0.8x 50d); OBV rising over the base's right side.
   Range - flat, height-capped sideways range of 30-120 sessions (no prior
           uptrend needed), price in its top third, more volume on up days
           than down days, OBV rising through the range.
@@ -992,7 +993,8 @@ def build_html_report(results, total_scanned, out_path, rs_leaders=None):
         footer_note=(
             'ASX Pre-Breakout Screener · Data via Yahoo Finance (yfinance), ticker universe via SeaBee/Market Index<br>'
             'VCP: close &gt; SMA50 &gt; SMA150 &gt; SMA200 (200 rising), 30%+ off the 52w low, within 25% of the 52w high; '
-            '2+ contractions in the base, none deeper than the one before, first ≤ 40%, last ≤ 12%; OBV rising over the last 30 sessions. '
+            '2+ contractions in the base, none deeper than the one before, lows rising (a low within 5% of an earlier one is a range retest, not a VCP), '
+            'first ≤ 40%, last ≤ 12%; volume drying up (last 10 sessions ≤ 0.8× the 50-day average); OBV rising over the last 30 sessions. '
             'Range: 30-120 sessions, 6%+ tall and no taller than 30% (or 8 ATRs for volatile names), &lt; 10% drift, '
             'top third of the range, up-day volume ≥ 1.1× down-day volume, OBV rising. '
             'Dry-up = last 10 sessions\' volume vs the 50-day average (lower = quieter base). '
