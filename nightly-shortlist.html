@@ -1,0 +1,850 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nightly Shortlist</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<script>
+try {
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#f6f2e4; --surface:#efe6d0; --surface2:#e7dab8; --border:#b9a173;
+  --ink:#2a1f14; --ink-soft:#4a3c28; --ink-faint:#7a6b4f;
+  --accent:#9c2f47; --accent-ink:#fdf0f3;
+  --nav-accent:#9c6b1f;
+  --accent2:#2f6b63; --accent2-ink:#eaf5f2;
+  --good:#3f7a2f; --good-bg:#dfe8cf;
+  --warn:#8a6a1f; --warn-bg:#ecdfc0;
+  --bad:#9c3b2b; --bad-bg:#ecd3cb;
+  --shadow: 0 1px 2px rgba(20,18,9,.06), 0 4px 16px rgba(20,18,9,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#1a1510; --surface:#221f1a; --surface2:#2b2721; --border:#4a443a;
+  --ink:#f3ecd8; --ink-soft:#cdc2a3; --ink-faint:#8f8468;
+  --accent:#e8748f; --accent-ink:#2a0a11;
+  --nav-accent:#e0a63f;
+  --accent2:#6fc9ba; --accent2-ink:#0a1f1c;
+  --good:#8fc97a; --good-bg:#263019;
+  --warn:#e0b86a; --warn-bg:#332a1a;
+  --bad:#e2816a; --bad-bg:#3d2420;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.55}
+html,body{overflow-x:clip}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 1.5rem 4rem}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;text-wrap:balance;color:var(--ink)}
+h1{font-size:2.2rem;letter-spacing:-.01em;margin:0 0 .2rem}
+h2{font-size:1.15rem;margin:0 0 .5rem}
+p{color:var(--ink-soft)}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem;flex-wrap:wrap;gap:1rem}
+@media (min-width:641px){
+  .topbar{position:sticky;top:65px;z-index:400;background:var(--bg);padding:.9rem 0 .7rem;border-bottom:1px solid var(--border)}
+}
+.topbar-right{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;flex:none;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.5rem .6rem}
+.themebtn{border:1px solid var(--border);background:var(--surface);color:var(--ink);width:2.3rem;height:2.3rem;border-radius:50%;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex:none}
+.copybtn{background:var(--surface);border:1px solid var(--border);color:var(--ink);font-size:.72rem;padding:.5rem .9rem;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:.4rem;white-space:nowrap;height:fit-content}
+.copybtn:hover{border-color:var(--accent)}
+.copybtn.copied{border-color:var(--accent);color:var(--accent)}
+.subtitle{color:var(--ink-faint);font-size:.92rem;margin:.3rem 0 0;max-width:60rem}
+.session{font-size:.78rem;color:var(--ink-faint);margin:.6rem 0 1.1rem;letter-spacing:.03em}
+.notice{background:var(--warn-bg);border:1px solid var(--border);border-radius:4px;
+  padding:.7rem .9rem;font-size:.78rem;color:var(--ink-soft);margin-bottom:1rem;line-height:1.6}
+
+.chipsection{margin-top:1.3rem}
+.chipsection h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);font-weight:700;margin-bottom:.6rem}
+.chipgrid{display:flex;flex-wrap:wrap;gap:1.1rem 2.2rem;margin-top:1.3rem}
+.chipgrid .chipsection{margin-top:0;flex:1 1 200px;min-width:180px}
+.divider{border:none;border-top:1px solid var(--border);margin:1.4rem 0}
+.commchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.commchip{font-size:.78rem;border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:.35rem .75rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.commchip:hover{border-color:var(--accent);color:var(--accent)}
+.commchip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.commchip .cnt{opacity:.7;font-size:.85em}
+
+.controls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .7rem}
+.controls input{background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:.5rem .7rem;font-size:.85rem;width:20rem}
+.controls input:focus{outline:none;border-color:var(--accent2)}
+.controls .hint{font-size:.78rem;color:var(--ink-faint);margin-left:auto}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);max-height:calc(100vh - 2rem);position:sticky;top:var(--thead-top, 65px);z-index:3}
+table{width:100%;border-collapse:collapse;font-size:.8rem;background:var(--surface)}
+thead th{position:sticky;top:0;background:var(--surface2);text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);padding:.55rem .7rem;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--border);user-select:none;z-index:2}
+thead th:hover{color:var(--accent)}
+thead th.active{color:var(--accent2)}
+thead th .arrow{font-size:.65rem;margin-left:.15rem}
+th[data-tip]{cursor:help;border-bottom:1px dotted var(--ink-faint)}
+th[data-tip]::after{
+  content:attr(data-tip);position:absolute;top:100%;margin-top:.4rem;left:0;
+  background:var(--ink);color:var(--bg);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:.7rem;font-weight:400;text-transform:none;letter-spacing:normal;
+  padding:.45rem .65rem;border-radius:6px;line-height:1.4;
+  white-space:normal;width:max-content;max-width:240px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .05s ease;z-index:10;
+  box-shadow:0 4px 14px rgba(0,0,0,.35)}
+th[data-tip]:hover::after{opacity:1;visibility:visible}
+tbody td{padding:.4rem .7rem;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+.tk{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.tk a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--ink-faint)}
+.tk a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.cname{color:var(--ink-soft);max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.countbadge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;
+  padding:.15rem .55rem;border-radius:99px;background:var(--accent);color:var(--accent-ink)}
+.sigicons{font-size:.95rem;letter-spacing:.15em;cursor:help}
+.sigs{display:flex;flex-wrap:wrap;gap:.3rem}
+.sig{display:inline-block;text-decoration:none;font-size:.74rem;font-weight:600;padding:.12rem .5rem;border-radius:99px;border:1px solid var(--border);background:var(--surface2);color:var(--ink);cursor:help;white-space:nowrap}
+.sig.s-hh{background:var(--good-bg);color:var(--good);border-color:transparent}
+.sig.s-rsi_d,.sig.s-rsi_w{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.sig.s-volume{background:var(--surface);}
+.sig.down{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.up{color:var(--good)}
+.down{color:var(--bad)}
+.colname-mobile{display:none}
+
+footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--ink-faint)}
+
+@media (max-width:900px){
+  .cname, .colname-desktop{display:none}
+}
+@media (max-width:640px){h1{font-size:1.8rem}}
+.sitenav{position:sticky;top:0;z-index:500;display:flex;align-items:center;gap:1.4rem;
+  background:var(--card, var(--surface2, var(--surface)));border-bottom:1px solid var(--border);
+  padding:.7rem 1.1rem;margin-bottom:1.5rem;font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.navicon{display:block;flex:none;width:42px;height:42px;border-radius:8px}
+.sitenav-brand{display:flex;flex-direction:column;gap:.05rem}
+.sitenav-brand .brand-main{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:700;
+  letter-spacing:.02em;color:var(--nav-accent);white-space:nowrap;text-decoration:none}
+.sitenav-brand .brand-tag{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.62rem;
+  color:var(--ink-faint, var(--muted, #8b95a3));white-space:nowrap;text-decoration:none}
+.sitenav-brand:hover{opacity:.8}
+.sitenav-divider{width:1px;height:1.3rem;background:var(--border);flex:none}
+.sitenav-links{display:flex;gap:.2rem}
+.sitenav-drop{position:relative}
+.sitenav-toggle{background:transparent;border:none;color:var(--text, var(--ink));
+  font-family:inherit;font-size:.8rem;padding:.5rem .65rem;border-radius:6px;cursor:pointer;
+  display:flex;align-items:center;gap:.3rem}
+.sitenav-toggle:hover,.sitenav-drop.open .sitenav-toggle{background:var(--bg);color:var(--nav-accent)}
+.sitenav-caret{font-size:.85rem;opacity:1;color:var(--nav-accent);display:inline-block;
+  transition:transform .15s ease}
+.sitenav-drop:hover .sitenav-caret,.sitenav-drop.open .sitenav-caret{transform:rotate(180deg)}
+.sitenav-menu{position:absolute;top:100%;left:0;margin-top:.3rem;min-width:190px;
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);padding:.3rem;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .12s ease,transform .12s ease,visibility .12s}
+.sitenav-drop:hover .sitenav-menu,.sitenav-drop.open .sitenav-menu{
+  opacity:1;visibility:visible;transform:translateY(0)}
+.sitenav-menu a{display:block;padding:.5rem .6rem;border-radius:6px;font-size:.78rem;
+  color:var(--text, var(--ink));text-decoration:none;white-space:nowrap}
+.sitenav-menu a:hover{background:var(--bg);color:var(--nav-accent)}
+.sitenav-menu a.active{color:var(--nav-accent);font-weight:600}
+.sitenav-toggle.active{background:var(--bg);color:var(--nav-accent)}
+.navburger{display:none;background:transparent;border:1px solid var(--border);color:var(--text, var(--ink));
+  width:2.1rem;height:2.1rem;border-radius:6px;cursor:pointer;font-size:1rem;
+  align-items:center;justify-content:center;flex:none;margin-left:auto}
+.navburger:hover{border-color:var(--nav-accent);color:var(--nav-accent)}
+.cart-egg{font-size:1.15rem;display:flex;align-items:center;padding:0 .3rem;text-decoration:none;opacity:.75;filter:grayscale(.3)}
+.cart-egg:hover{opacity:1;filter:none;transform:scale(1.15)}
+@media (max-width:640px){
+  .sitenav{padding:.5rem .7rem;gap:.5rem .7rem;flex-wrap:wrap}
+  .sitenav-brand{font-size:.7rem}
+  .sitenav-toggle{font-size:.74rem;padding:.45rem .5rem}
+  .sitenav-menu{min-width:170px}
+  .navburger{display:flex}
+  .sitenav-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:.15rem;margin-top:.4rem}
+  .sitenav.menu-open .sitenav-links{display:flex}
+  .sitenav-drop{width:100%}
+  .sitenav-toggle{width:100%}
+  .sitenav-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;
+    border:none;background:transparent;margin-top:0;padding:0 0 0 .8rem;
+    max-height:0;overflow:hidden;transition:max-height .15s ease}
+  .sitenav-drop.open .sitenav-menu{max-height:220px;padding-top:.2rem;padding-bottom:.2rem}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<nav class="sitenav">
+<a href="index.html" aria-label="Home"><img class="navicon" src="data:image/png;base64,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" alt=""></a>
+<div class="sitenav-brand">
+<a class="brand-main" href="index.html">Brian Yum Cha &mdash; ASX Trading</a>
+<a class="brand-tag" href="index.html">Reading the charts. Timing the carts.</a>
+</div>
+<span class="sitenav-divider"></span>
+<button class="navburger" type="button" aria-label="Toggle menu">&#9776;</button>
+<div class="sitenav-links">
+<div class="sitenav-drop"><button class="sitenav-toggle" type="button">Screeners <span class="sitenav-caret">&#9662;</span></button><div class="sitenav-menu">
+<a href="nightly-shortlist.html" class="active">Nightly Shortlist</a>
+<a href="higher-high.html">Higher-High</a>
+<a href="lower-low.html">Lower-Low</a>
+<a href="momentum.html">Momentum</a>
+<a href="pre-breakout.html">Pre-Breakout (OBV)</a>
+<a href="volume-anomaly.html">Volume Anomaly</a>
+<a href="reversal-rsi.html">RSI Divergence</a>
+<a href="darvas-box.html">Darvas Box</a>
+</div></div>
+<div class="sitenav-drop"><button class="sitenav-toggle" type="button">ASX Sector Indexes <span class="sitenav-caret">&#9662;</span></button><div class="sitenav-menu">
+<a href="comms-index.html">Communication Services</a>
+<a href="discretionary-index.html">Consumer Discretionary</a>
+<a href="staples-index.html">Consumer Staples</a>
+<a href="energy-index.html">Energy</a>
+<a href="financials-index.html">Financials</a>
+<a href="healthcare-index.html">Healthcare</a>
+<a href="industrials-index.html">Industrials</a>
+<a href="materials-index.html">Materials</a>
+<a href="real-estate-index.html">Real Estate</a>
+<a href="tech-index.html">Tech</a>
+<a href="utilities-index.html">Utilities</a>
+</div></div>
+<div class="sitenav-drop"><button class="sitenav-toggle" type="button">Options <span class="sitenav-caret">&#9662;</span></button><div class="sitenav-menu">
+<a href="options-us-csp.html">CSP Screener (Stocks)</a>
+<a href="options-us-etf.html">CSP Screener (ETFs)</a>
+</div></div>
+<div class="sitenav-drop"><button class="sitenav-toggle" type="button">Trading Tools <span class="sitenav-caret">&#9662;</span></button><div class="sitenav-menu">
+<a href="insider-index.html">Insider Buying</a>
+<a href="red-folder-news.html">Red Folder News</a>
+<a href="sector-rotation.html">Sector Rotation</a>
+<a href="earnings-calendar.html">Earnings Calendar</a>
+<a href="fa-catalyst-calendar.html">FA Catalyst Calendar</a>
+<a href="morning-brief.html">ASX Morning Brief</a>
+</div></div>
+<a class="cart-egg" href="timing-the-carts.html" title="Timing the Carts">🥟</a>
+</div>
+</nav>
+<script>
+document.querySelectorAll('.sitenav-drop').forEach(function(drop){
+  var toggle = drop.querySelector('.sitenav-toggle');
+  toggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var willOpen = !drop.classList.contains('open');
+    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+    if (willOpen) drop.classList.add('open');
+  });
+});
+var sitenavEl = document.querySelector('.sitenav');
+var navburgerEl = document.querySelector('.navburger');
+if (navburgerEl && sitenavEl) {
+  navburgerEl.addEventListener('click', function(e){
+    e.stopPropagation();
+    sitenavEl.classList.toggle('menu-open');
+  });
+}
+document.addEventListener('click', function(){
+  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+  if (sitenavEl) sitenavEl.classList.remove('menu-open');
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+    if (sitenavEl) sitenavEl.classList.remove('menu-open');
+  }
+});
+</script>
+
+<script>
+document.querySelectorAll('.sitenav-drop').forEach(function(drop){
+  var toggle = drop.querySelector('.sitenav-toggle');
+  toggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var willOpen = !drop.classList.contains('open');
+    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+    if (willOpen) drop.classList.add('open');
+  });
+});
+var sitenavEl = document.querySelector('.sitenav');
+var navburgerEl = document.querySelector('.navburger');
+if (navburgerEl && sitenavEl) {
+  navburgerEl.addEventListener('click', function(e){
+    e.stopPropagation();
+    sitenavEl.classList.toggle('menu-open');
+  });
+}
+document.addEventListener('click', function(){
+  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+  if (sitenavEl) sitenavEl.classList.remove('menu-open');
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+    if (sitenavEl) sitenavEl.classList.remove('menu-open');
+  }
+});
+</script>
+
+<script>
+document.querySelectorAll('.sitenav-drop').forEach(function(drop){
+  var toggle = drop.querySelector('.sitenav-toggle');
+  toggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var willOpen = !drop.classList.contains('open');
+    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+    if (willOpen) drop.classList.add('open');
+  });
+});
+var sitenavEl = document.querySelector('.sitenav');
+var navburgerEl = document.querySelector('.navburger');
+if (navburgerEl && sitenavEl) {
+  navburgerEl.addEventListener('click', function(e){
+    e.stopPropagation();
+    sitenavEl.classList.toggle('menu-open');
+  });
+}
+document.addEventListener('click', function(){
+  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+  if (sitenavEl) sitenavEl.classList.remove('menu-open');
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
+    if (sitenavEl) sitenavEl.classList.remove('menu-open');
+  }
+});
+</script>
+
+
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>🌙 Nightly Shortlist</h1>
+      <div class="subtitle">Every ticker that gave a <b>new</b> signal today on the after-close screeners — Higher-High, Pre-Breakout (OBV), Pullback, Volume Anomaly and bullish RSI divergence (daily / weekly). Ranked by how many fired at once.</div>
+    </div>
+    <div class="topbar-right">
+      <button class="copybtn" id="copyBtn">📋 Copy TradingView list</button>
+      <button class="copybtn" id="downloadCsvBtn">⬇ Download CSV</button>
+      <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
+    </div>
+  </div>
+  <div class="session">Built after the close on Sun 13 Dec 2026 — for the next session.</div>
+
+  <div class="notice">"New" means the ticker's streak on that screener started today; names that have been sitting on a list for days are left out. Each signal keeps its own definition — hover a pill for its numbers. Not financial advice.</div>
+
+  <div class="chipgrid">
+    <div class="chipsection">
+      <h2>📡 Signal</h2>
+      <div class="commchips" id="sigchips"></div>
+    </div>
+    <div class="chipsection">
+      <h2>💰 Market cap</h2>
+      <div class="commchips" id="mcapchips"></div>
+    </div>
+  </div>
+
+  <div class="chipsection">
+    <h2>🏷️ Sector</h2>
+    <div class="commchips" id="sectorchips"></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="controls">
+    <input type="text" id="filterInput" placeholder="Search ticker, name or sector…">
+    <button class="commchip" id="clearFiltersBtn">✕ Clear all filters</button>
+    <span class="hint" id="countLabel"></span>
+  </div>
+
+  <div class="tablewrap">
+    <table id="matTable">
+      <thead>
+        <tr>
+          <th data-key="ticker">Ticker</th>
+          <th data-key="name" class="colname-desktop">Company</th>
+          <th data-key="sector" class="colname-desktop">Sector</th>
+          <th data-key="count" style="text-align:center">#</th>
+          <th data-key="which">New signals today</th>
+          <th data-key="mcap" class="colname-desktop" style="text-align:right">Market Cap</th>
+          <th data-key="price" class="colname-desktop" style="text-align:right">Price</th>
+          <th data-key="change1d" style="text-align:right">1D %</th>
+        </tr>
+      </thead>
+      <tbody id="matBody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    HH: a fresh daily Higher-High trigger this session (tier = how significant a high; "OBV confirms" = OBV also made a new high). Breakout: passed the OBV Pre-Breakout screener. Pullback: in the 38.2–61.8% retracement zone of a prior impulse. Volume: relative volume anomaly (direction shown). RSI Div D/W: a live bullish RSI divergence on the daily / weekly chart. Each comes straight from that screener's own page on this site.
+  </footer>
+</div>
+
+<script>
+const DATA = [
+["MCA","MURRAY COD AUSTRALIA LIMITED","Consumer Staples",3,["breakout", "hh", "pullback"],35941236,0.15,3.5,"Murray Cod Australia breeds, farms and markets freshwater fish, mainly Murray cod, for the table and exports to markets including Japan, the US and Singapore. It also sells Murray cod, Golden perch and Silver perch fingerlings for re-stocking, along with aquaculture equipment.",{"hh": "OBV confirms", "breakout": "RSI 52 · 16.7% below high · vol 0.1×", "pullback": "58.8% retrace · RSI 52"}],
+["EGR","ECOGRAF LIMITED","Materials",2,["breakout", "rsi_w"],115952146,0.235,-2.1,"EcoGraf makes graphite products for lithium-ion batteries and advanced manufacturing, with operations in Tanzania and Australia. It also recycles and manufactures battery anode material, the negative electrode in a battery, for EV, battery and anode makers.",{"breakout": "RSI 59 · 11.3% below high · vol 1.2×", "rsi_w": "RSI gap +3.0"}],
+["GL1","GLOBAL LITHIUM RESOURCES LIMITED","Materials",2,["hh", "volume"],270557468,1.085,11.3,"Global Lithium explores for and develops lithium deposits in Australia. Its flagship is the wholly owned Manna Lithium Project near Kalgoorlie, Western Australia.",{"hh": "12M high · OBV confirms", "volume": "7.3× rel vol · Spike Up"}],
+["HZR","HAZER GROUP LIMITED","Materials",2,["hh", "volume"],68412810,0.285,11.8,"Hazer is a clean-tech company commercialising the Hazer Process. The process turns natural gas and similar feedstocks into low-emission hydrogen and graphite, using iron ore as a catalyst. It targets industrial hydrogen, hydrogen mobility and synthetic graphite markets.",{"hh": "1M high · OBV confirms", "volume": "14.6× rel vol · Spike Up"}],
+["IMM","IMMUTEP LIMITED","Healthcare",2,["rsi_d", "volume"],32430424,0.022,0.0,"Immutep is a clinical-stage biotech developing LAG-3 immunotherapies, which act on an immune checkpoint, for cancer and autoimmune disease. Its lead candidate, eftilagimod alfa (efti), is in trials for breast cancer, head and neck cancer, lung cancer and soft tissue sarcoma. Its pipeline also includes LAG-3 antibodies for autoimmune conditions such as ulcerative colitis and psoriasis.",{"volume": "3.1× rel vol · Quiet Spike", "rsi_d": "RSI gap +0.4"}],
+["LNW","LNW","Other",2,["pullback", "volume"],9659655822,121.99,-2.7,"Light & Wonder is a cross-platform games company. It supplies slot machines, game content, casino-management systems and table products such as card shufflers to casino operators. It also runs SciPlay, a portfolio of social casino games, and an iGaming division that provides online gaming content and platforms to operators.",{"pullback": "40.5% retrace · RSI 50", "volume": "16.1× rel vol · Spike Down"}],
+["NAN","NANOSONICS LIMITED","Healthcare",2,["hh", "rsi_w"],862404270,3.01,4.5,"Nanosonics makes infection control and decontamination products. Its main product, trophon, is an automated device that disinfects ultrasound probes using hydrogen peroxide, and it also sells the related consumables. It is developing CORIS, an automated system for cleaning flexible endoscopes.",{"hh": "1M high · OBV confirms", "rsi_w": "RSI gap +1.0"}],
+["PME","PRO MEDICUS LIMITED","Healthcare",2,["breakout", "pullback"],null,213.85,-2.2,"Pro Medicus sells medical imaging software to hospitals, imaging centres and healthcare groups in Australia, Europe and North America. Its main product is the Visage 7 Enterprise Imaging Platform, which lets clinicians quickly view 2D, 3D and 4D scans. It also sells Visage RIS radiology information systems, PACS image-archive solutions and mobile viewing apps.",{"breakout": "RSI 61 · 3.7% below high · vol 0.6×", "pullback": "48.7% retrace · RSI 61"}],
+["RIC","RIDLEY CORPORATION LIMITED","Consumer Staples",2,["hh", "rsi_w"],963372400,2.62,1.9,"Ridley makes and distributes animal nutrition products, including aqua feeds, bulk stockfeeds for cattle, pigs and poultry, and animal proteins and oils. It also sells fertilisers and runs animal feed retail and specialty product distribution.",{"hh": "OBV confirms", "rsi_w": "RSI gap +0.1"}],
+["TMK","TMK ENERGY LIMITED","Energy",2,["rsi_d", "volume"],23736162,0.085,-3.4,"TMK explores and appraises coal seam gas (methane extracted from coal beds) in Mongolia. Its flagship is the 8,400 sq km Gurvantes XXXV Coal Seam Gas project in the South Gobi Desert.",{"volume": "4.3× rel vol · Spike Down", "rsi_d": "RSI gap +10.0"}],
+["1AE","AURORA ENERGY METALS LIMITED","Materials",1,["rsi_d"],5371912,0.027,-10.0,"Aurora Energy Metals is a uranium explorer with a portfolio of uranium exploration tenements in Western Australia.",{"rsi_d": "RSI gap +7.2"}],
+["88E","88 ENERGY LIMITED","Energy",1,["rsi_d"],23957154,0.019,5.6,"88 Energy explores for oil and gas in Alaska and Namibia. It also has oil and gas production in Texas.",{"rsi_d": "RSI gap +2.7"}],
+["AAL","ALFABS AUSTRALIA LIMITED","Industrials",1,["rsi_w"],68880492,0.245,2.1,"Alfabs makes, repairs, services and hires underground mining equipment and sells mining consumables and spare parts. Its engineering arm does heavy steel fabrication, site installation and maintenance. It also provides protective coatings, transport, labour hire, and industrial consumables through retail stores.",{"rsi_w": "RSI gap +0.3"}],
+["AAU","ANTILLES GOLD LIMITED","Materials",1,["rsi_w"],18884000,0.005,0.0,"Antilles Gold explores for and develops gold, silver, antimony and copper deposits in Cuba. It holds interests in the La Demajagua open-pit mine on the Isle of Youth and the Nueva Sabana open-pit mine in central Cuba.",{"rsi_w": "RSI gap +2.3"}],
+["ABB","AUSSIE BROADBAND LIMITED","Communication Services",1,["rsi_d"],1321987262,4.43,-0.9,"Aussie Broadband is an Australian telco. It sells NBN internet, mobile, voice and VoIP services to households, businesses, enterprise and government customers. It also offers managed network, security, hosting and wholesale services to other telcos and software companies.",{"rsi_d": "RSI gap +2.4"}],
+["ADH","ADAIRS LIMITED","Consumer Discretionary",1,["rsi_w"],225356199,1.25,0.0,"Adairs is a home furnishings retailer in Australia and New Zealand. It runs three brands: Adairs (bedlinen, bath, homewares and kids), Focus on Furniture and Mocka (furniture). It sells through stores and online.",{"rsi_w": "RSI gap +2.3"}],
+["AGD","AUSTRAL GOLD LIMITED","Materials",1,["volume"],66810368,0.096,-4.0,"Austral Gold mines and explores for gold and silver in Chile and Argentina. It owns the Guanaco/Amancaya mine complex in northern Chile and the Casposo/Manantiales complex in Argentina. It also has exploration projects in Chile's Paleocene Belt and Argentina's Triassic Choiyoi Belt.",{"volume": "3.2× rel vol · Spike Down"}],
+["AGN","ARGENICA THERAPEUTICS LIMITED","Healthcare",1,["rsi_w"],10661907,0.077,-7.2,"Argenica develops drugs that protect brain cells from damage. Its lead candidate, ARG-007, is a neuroprotective peptide in a Phase 2 trial. It aims to reduce brain tissue death after stroke and other brain injuries.",{"rsi_w": "RSI gap +8.5"}],
+["AHC","AUSTCO HEALTHCARE LIMITED","Healthcare",1,["volume"],95561577,0.245,-3.9,"Austco makes communications equipment and software for hospitals and aged care. Its products include the Tacera and Medicom nurse call systems, Pulse Mobile for handling calls on the move, built-in real-time location tracking, clinical workflow tools and enterprise reporting. It also installs these systems and provides integration services.",{"volume": "4.4× rel vol · Spike Down"}],
+["AI1","ADISYN LTD","Info Tech",1,["breakout"],null,0.075,4.2,"Adisyn is developing graphene-based interconnects, the tiny wiring that links components on a chip. Its 2D Generation business uses a low-temperature deposition process to grow graphene directly on semiconductor wafers. Its legacy business, Adisyn Services, provides managed IT, cybersecurity, cloud, data centre co-location and network services.",{"breakout": "RSI 55 · 10.7% below high · vol 0.4×"}],
+["AIH","AIH","Other",1,["pullback"],null,0.39,-4.9,"Advanced Innergy designs, makes and installs specialist insulation, buoyancy, cable protection and fire protection systems. Products include subsea buoyancy and insulation, offshore wind protection, marine fenders and battery protection. It serves oil and gas, offshore wind, defence, marine, power and industrial customers.",{"pullback": "52.0% retrace · RSI 46"}],
+["AIZ","AIR NEW ZEALAND LIMITED","Industrials",1,["rsi_w"],986236449,0.31,1.6,"Air New Zealand is New Zealand's national airline. It flies passengers and cargo across New Zealand, Australia, the Pacific, Asia, the UK, Europe and the Americas with a mixed Boeing, Airbus, ATR and Bombardier fleet. It also offers aircraft engineering and maintenance, leasing and financing services.",{"rsi_w": "RSI gap +2.9"}],
+["ALA","AROVELLA THERAPEUTICS LIMITED","Healthcare",1,["rsi_w"],54398333,0.045,0.0,"Arovella develops cancer cell therapies. Its lead program, ALA-101, is an off-the-shelf CAR-iNKT cell therapy targeting CD19+ B-cell lymphomas and leukaemias. It is also developing ALA-105, which targets Claudin 18.2 in gastric, pancreatic, lung and ovarian cancers, and IL-12-TM for solid tumours.",{"rsi_w": "RSI gap +3.0"}],
+["AMH","AMH","Other",1,["pullback"],null,0.885,-2.8,"",{"pullback": "40.7% retrace · RSI 44"}],
+["AMS","ATOMOS LIMITED","Consumer Discretionary",1,["rsi_w"],10424298,0.15,7.1,"Atomos makes video production equipment, mainly its Ninja, Shogun, Shinobi and Sumo monitor-recorders, which attach to cameras to monitor and record footage. It also sells broadcast and PTZ camera systems, audio gear, wireless sync, colour calibration tools and cloud workflow software. Its customers range from filmmakers and broadcasters to social media creators.",{"rsi_w": "RSI gap +2.5"}],
+["ANO","ADVANCE ZINCTEK LIMITED","Materials",1,["rsi_w"],37911937,0.605,0.0,"Advance ZincTek makes zinc oxide powders and dispersions, plus plate-like alumina powders, for the personal care industry. Its mineral-only UV filters go into sunscreens, skincare and pharmaceutical products, sold under names such as Zinclear and ecozinc through a network of distributors in Australia, North America and Europe.",{"rsi_w": "RSI gap +1.9"}],
+["APE","EAGERS AUTOMOTIVE LIMITED","Consumer Discretionary",1,["rsi_d"],4076293177,14.76,2.4,"Eagers Automotive is a car dealership group in Australia and New Zealand. It sells new and used vehicles, parts, servicing, protection products and finance arranged through third parties. It also runs vehicle auction and forklift rental businesses, and owns properties used as dealership sites.",{"rsi_d": "RSI gap +1.5"}],
+["AQD","AUSQUEST LIMITED","Materials",1,["rsi_d"],47517245,0.026,0.0,"AusQuest explores for minerals in Australia and Peru, targeting copper, gold, nickel, lead-zinc, iron oxide, magnetite (a magnetic iron ore) and rare earths.",{"rsi_d": "RSI gap +3.3"}],
+["AQZ","ALLIANCE AVIATION SERVICES LIMITED","Industrials",1,["rsi_w"],92816050,0.42,-1.2,"Alliance Aviation provides contract and charter flights, mainly flying workers to and from remote mining and energy sites. It also offers aviation services including aircraft dry leasing (aircraft only, without crew), engine leasing, parts sales, engineering and airport management.",{"rsi_w": "RSI gap +3.2"}],
+["AR1","AUSTRAL RESOURCES AUSTRALIA LTD","Materials",1,["volume"],179343320,0.045,-4.3,"Austral Resources explores for, develops and produces copper in Queensland, and sells copper cathode (refined copper sheets). Its assets include the Lady Annie, Rocklands and Anthill copper projects.",{"volume": "3.2× rel vol · Spike Down"}],
+["AR3","AUSTRALIAN RARE EARTHS LIMITED","Materials",1,["rsi_w"],22608060,0.084,-4.5,"Australian Rare Earths explores for and develops rare earths, and also uranium. Its flagship is the wholly owned Koppamurra project, which covers about 7,400 km² across south-eastern South Australia and western Victoria.",{"rsi_w": "RSI gap +2.2"}],
+["ARB","ARB CORPORATION LIMITED.","Consumer Discretionary",1,["rsi_w"],1525813840,17.7,-2.6,"ARB designs, makes and sells 4x4 vehicle accessories, including bull bars, suspension kits, air lockers, canopies, roof racks, compressors and recovery gear. It also sells camping equipment such as rooftop tents, awnings and portable fridges. Products reach customers through stockists, vehicle dealers, fleet operators and a network of ARB-branded stores worldwide.",{"rsi_w": "RSI gap +4.5"}],
+["ARX","AROA BIOSURGERY LIMITED","Healthcare",1,["rsi_w"],185057919,0.54,0.9,"Aroa makes medical devices that repair wounds and soft tissue using extracellular matrix, a natural tissue scaffold. Its products include Endoform for acute and chronic wounds and the Myriad range for complex wounds, ulcers and soft tissue reconstruction. It also develops products for hernia repair, abdominal wall reconstruction and breast reconstruction.",{"rsi_w": "RSI gap +3.2"}],
+["ASG","AUTOSPORTS GROUP LIMITED.","Consumer Discretionary",1,["rsi_d"],177140844,0.82,-1.2,"Autosports Group runs car and motorcycle dealerships in Australia and New Zealand. It sells new and used vehicles, parts and aftermarket products, and arranges finance and insurance. It also provides servicing and collision repair.",{"rsi_d": "RSI gap +1.5"}],
+["ATA","ATTURRA LIMITED","Info Tech",1,["volume"],88927058,0.225,-6.2,"Atturra is an IT advisory and services firm offering consulting, business applications, cloud, cybersecurity, data and AI, managed services, and network services. It also has its own products, including the Scholarion student information system and SignalAI automation. Clients include defence, government, financial services, education, manufacturing, utilities and resources.",{"volume": "3.6× rel vol · Spike Down"}],
+["ATP","ATLAS PEARLS LTD","Consumer Discretionary",1,["rsi_d"],31172023,0.071,0.0,"Atlas Pearls produces South Sea pearls in Indonesia and sells pearl jewellery in silver, gold and other precious materials, including custom pieces. It sells to trade and wholesale buyers through online and onsite auctions, and to the public through consultants, farm stores and online.",{"rsi_d": "RSI gap +3.0"}],
+["ATX","AMPLIA THERAPEUTICS LIMITED","Healthcare",1,["rsi_d"],43185409,0.082,-2.4,"Amplia develops drugs that block focal adhesion kinase (FAK), an enzyme involved in cancer and fibrosis. Its lead drug, narmafotinib (AMP945), is in a Phase 2b trial for pancreatic cancer and is also being studied in ovarian cancer. A second compound, AMP886, targets cancer and chronic fibrosis.",{"rsi_d": "RSI gap +1.0"}],
+["AXQ","AXQ","Other",1,["pullback"],null,2.44,-8.3,"",{"pullback": "61.1% retrace · RSI 34"}],
+["BCI","BCI MINERALS LIMITED","Materials",1,["volume"],1440648497,0.475,-3.1,"BCI Minerals is developing the wholly owned Mardie Salt and Potash project in WA's Pilbara. The project's main product is salt. It will also produce sulphate of potash (SOP) as a byproduct, which is a premium fertiliser for nutrient-poor soils.",{"volume": "3.5× rel vol · Spike Down"}],
+["BCN","BEACON MINERALS LIMITED","Materials",1,["hh"],291749315,2.59,3.6,"Beacon Minerals develops and produces minerals in Western Australia, mainly gold.",{"hh": "OBV confirms"}],
+["BFG","BELL FINANCIAL GROUP LIMITED","Financials",1,["hh"],428193171,1.385,3.8,"Bell Financial is a stockbroking and financial services group serving private, institutional and corporate clients. It offers full-service and online broking, equity capital markets, research, margin lending and third-party clearing. It also provides foreign exchange services and develops its own trading technology and platforms.",{"hh": "OBV confirms"}],
+["BIO","BIOME AUSTRALIA LIMITED","Consumer Staples",1,["rsi_d"],79230114,0.315,-6.0,"Biome develops and markets live biotherapeutics (probiotic-based treatments) and complementary medicines under the Activated Probiotics and Activated Therapeutics brands. Its products target low mood and sleep, bone health, iron malabsorption, mild eczema and IBS. It sells through pharmacies and health practitioners.",{"rsi_d": "RSI gap +4.4"}],
+["BMN","BANNERMAN ENERGY LTD","Energy",1,["rsi_w"],920499915,3.7,-3.9,"Bannerman is a uranium developer. Its flagship is the 95%-owned Etango Project in the Erongo Region of Namibia.",{"rsi_w": "RSI gap +0.0"}],
+["BOQ","BOQ","Other",1,["pullback"],null,7.04,-2.4,"Bank of Queensland is an Australian bank with retail and business banking arms. It offers home and business loans, deposits, cards, insurance, equipment finance and hedging services. It distributes through its BOQ branches, ME Bank and Virgin Money brands, digital platforms and brokers.",{"pullback": "41.0% retrace · RSI 46"}],
+["BPH","BPH ENERGY LTD","Financials",1,["rsi_w"],5415396,0.004,0.0,"BPH Energy invests in biotechnology and in oil, gas and hydrogen exploration and development in Australia. It also provides biomedical research services.",{"rsi_w": "RSI gap +0.7"}],
+["BPM","BPM MINERALS LIMITED","Materials",1,["rsi_d"],21941188,0.135,-3.6,"BPM Minerals explores for and develops gold and nickel projects in Australia.",{"rsi_d": "RSI gap +0.6"}],
+["BPT","BEACH ENERGY LIMITED","Energy",1,["rsi_w"],2269926988,0.97,-2.5,"Beach Energy is an oil and gas producer with onshore and offshore assets, both operated and non-operated, in Australia and New Zealand. It supplies domestic gas, LNG (liquefied natural gas), crude oil, condensate, LPG and carbon dioxide.",{"rsi_w": "RSI gap +2.3"}],
+["BSN","BASIN ENERGY LIMITED","Energy",1,["rsi_d"],4000253,0.017,0.0,"Basin Energy explores for uranium and rare earths, as well as metals used in green energy.",{"rsi_d": "RSI gap +1.8"}],
+["BTE","BOTALA ENERGY LTD","Energy",1,["rsi_d"],18000260,0.043,0.0,"Botala Energy explores for and develops coal bed methane, which is natural gas held in coal seams, in Botswana. It owns 100% of the Serowe CBM project, which covers about 420,000 hectares in the Karoo-Kalahari Basin.",{"rsi_d": "RSI gap +4.3"}],
+["BTL","BEETALOO ENERGY AUSTRALIA LIMITED","Energy",1,["rsi_d"],301606117,0.185,-7.5,"Beetaloo Energy, formerly Empire Energy, produces and sells oil and natural gas in Australia. It holds a 100% working interest in about 28 million acres of exploration tenements in the Beetaloo Sub-basin in the Northern Territory.",{"rsi_d": "RSI gap +0.9"}],
+["BWN","BHAGWAN MARINE LIMITED","Industrials",1,["rsi_w"],113411488,0.29,1.8,"Bhagwan Marine runs a fleet of about 95 vessels serving offshore energy and resources, subsea, port and defence customers in Australia. It provides port services, offshore support vessels, commercial diving, subsea inspection, maintenance and repair, ROV and survey work, and decommissioning services.",{"rsi_w": "RSI gap +2.3"}],
+["CAF","CENTREPOINT ALLIANCE LIMITED","Financials",1,["hh"],85298738,0.41,1.2,"Centrepoint Alliance provides licensing and support services to financial advisers, including compliance, research, education and technology. It also runs managed account portfolios and investment platforms, and offers financial advice, mortgage broking and lending solutions.",{"hh": "6M high · OBV confirms"}],
+["CAM","CLIME CAPITAL LIMITED","Other",1,["volume"],91187862,0.65,-2.3,"",{"volume": "3.6× rel vol · Spike Down"}],
+["CAY","CANYON RESOURCES LIMITED","Materials",1,["volume"],null,0.014,-26.3,"Canyon is developing bauxite, alumina and silica resources. Its flagship is the wholly owned Minim Martap Bauxite project in central Cameroon. The company is a subsidiary of A2MP Investments.",{"volume": "3.3× rel vol · Spike Down"}],
+["CCA","CHANGE FINANCIAL LIMITED","Financials",1,["rsi_w"],31760839,0.045,-2.2,"Change Financial sells payments technology to card issuers. Vertexon is its payments-as-a-service platform for issuing physical, digital and virtual cards and processing transactions. PaySim provides payment testing and certification. It operates in Southeast Asia, Oceania, Latin America and the US.",{"rsi_w": "RSI gap +0.2"}],
+["CCV","CCV","Other",1,["pullback"],null,0.255,2.0,"Cash Converters provides secured and unsecured personal loans and vehicle finance. It also runs pawnbroking and second-hand goods stores, both company-owned and franchised. It operates in Australia, New Zealand and the UK.",{"pullback": "60.0% retrace · RSI 48"}],
+["CEH","CEH","Other",1,["pullback"],null,0.43,0.0,"Coast Entertainment, formerly Ardent Leisure, owns and operates leisure attractions on Queensland's Gold Coast. These are the Dreamworld and WhiteWater World theme parks at Coomera, and the SkyPoint observation deck and climb in Surfers Paradise.",{"pullback": "59.5% retrace · RSI 43"}],
+["CHN","CHALICE MINING LIMITED","Materials",1,["rsi_w"],417473917,0.955,-10.8,"Chalice is an explorer whose key asset is the Gonneville Palladium-Nickel-Copper Project in Western Australia. It also explores for gold, copper, cobalt, platinum and nickel across WA, the Northern Territory and South Australia.",{"rsi_w": "RSI gap +0.8"}],
+["CHR","CHARGER METALS NL","Materials",1,["rsi_d"],4494789,0.051,2.0,"Charger explores for battery metals in Western Australia, including lithium, nickel and copper, as well as gold. Its flagship is the wholly owned Lake Johnston Lithium and Gold project in the Yilgarn region.",{"rsi_d": "RSI gap +7.2"}],
+["CNI","CENTURIA CAPITAL GROUP","Real Estate",1,["rsi_w"],1229229205,1.165,-4.9,"Centuria Capital is an investment manager that runs listed and unlisted property funds and co-invests in them. It also manages development projects, provides property-secured non-bank lending, and manages investment bonds and a reverse mortgage portfolio.",{"rsi_w": "RSI gap +5.9"}],
+["COG","COG FINANCIAL SERVICES LIMITED","Financials",1,["hh"],311378656,1.55,6.2,"COG is an Australian finance broker aggregator. It pools the volumes of finance brokers to gain scale, and arranges car, equipment and SME finance. It also offers novated leasing and salary packaging to government and private employers, and lends to businesses for essential assets.",{"hh": "OBV confirms"}],
+["CVB","CURVEBEAM AI LIMITED","Healthcare",1,["rsi_w"],17536357,0.017,-15.0,"CurveBeam AI makes point-of-care CT scanners that image patients while they stand and bear weight, mainly for orthopaedic practices. Its scanners (HiRise, LineUP, pedCAT and InReach) image the feet, ankles, knees and lower limbs. It also sells AI software that automates alignment measurements.",{"rsi_w": "RSI gap +8.7"}],
+["CVV","CARAVEL MINERALS LIMITED","Materials",1,["volume"],100577260,0.1725,-4.2,"Caravel explores for copper, gold, silver and molybdenum in Western Australia. Its main asset is the wholly owned Caravel Copper project.",{"volume": "4.7× rel vol · Spike Down"}],
+["CYL","CATALYST METALS LIMITED","Materials",1,["breakout"],null,4.7,-3.9,"Catalyst explores for and develops gold and silver deposits in Australia. Its flagship is the Plutonic Gold Belt in central Western Australia, which includes the Plutonic Main and Plutonic East mines.",{"breakout": "RSI 56 · 8.6% below high · vol 1.6×"}],
+["CYM","CYPRIUM METALS LIMITED","Materials",1,["volume"],182712042,0.24,-15.8,"Cyprium explores for and develops copper and gold deposits in Australia. Its flagship is the Nifty Copper Complex, on the western edge of the Great Sandy Desert in Western Australia's north-eastern Pilbara.",{"volume": "5.3× rel vol · Spike Down"}],
+["CZR","CZR RESOURCES LTD","Materials",1,["volume"],42428380,0.17,-2.9,"CZR is an Australian mineral explorer and developer. Its targets include iron ore and magnetite, gold, copper, zinc, vanadium, titanium, nickel, base metals and rare earths.",{"volume": "3.3× rel vol · Spike Down"}],
+["DAI","DECIDR AI INDUSTRIES LTD","Consumer Staples",1,["rsi_d"],46138233,0.125,-3.9,"",{"rsi_d": "RSI gap +1.8"}],
+["DBI","DALRYMPLE BAY INFRASTRUCTURE LIMITED","Industrials",1,["breakout"],null,5.66,0.7,"DBI holds the lease of, and the right to operate, the Dalrymple Bay terminal in Queensland, a facility that exports metallurgical (steelmaking) coal from the Bowen Basin. It provides terminal infrastructure and services to coal producers and buyers.",{"breakout": "RSI 59 · 1.6% below high · vol 0.6×"}],
+["DBO","DIABLO RESOURCES LIMITED","Materials",1,["rsi_d"],4328584,0.008,0.0,"Diablo explores for minerals in the United States. It primarily targets gold, silver, lead, zinc and copper.",{"rsi_d": "RSI gap +3.5"}],
+["DLI","DELTA LITHIUM LIMITED","Materials",1,["volume"],93569171,0.125,-3.9,"Delta Lithium explores for and develops lithium in Western Australia. Its projects are the Yinnetharra Lithium Project in the Gascoyne region (over 2,325 km²) and the Mt Ida Lithium Project, north-west of Menzies.",{"volume": "68.4× rel vol · Spike Down"}],
+["DN1","DOMINION INCOME TRUST 1","Other",1,["rsi_d"],336789000,97.45,-0.2,"",{"rsi_d": "RSI gap +0.4"}],
+["DTR","DATELINE RESOURCES LIMITED","Materials",1,["rsi_w"],365304520,0.085,-6.6,"Dateline explores in California for gold and rare earth elements, a group of metals used in magnets and electronics. Its main assets are the Colosseum Gold-REE Project and the Argos Strontium Deposit in the Cady Mountains, both 100% owned.",{"rsi_w": "RSI gap +2.3"}],
+["DUR","DUR","Other",1,["pullback"],null,2.17,-1.8,"Duratec assesses, protects, repairs and refurbishes steel and concrete infrastructure in Australia. It works through Defence, Mining & Industrial, Building & Façade, and Energy segments. Its services include facade and cladding remediation, waterproofing, durability engineering and maintenance programs.",{"pullback": "39.5% retrace · RSI 52"}],
+["ECP","ECP EMERGING GROWTH LIMITED","Other",1,["rsi_w"],12179016,0.65,0.0,"",{"rsi_w": "RSI gap +1.3"}],
+["ELS","ELSIGHT LIMITED","Info Tech",1,["rsi_d"],298641234,1.175,-11.0,"Elsight develops connectivity solutions for drones and uncrewed systems. Its Halo platform provides mission-critical connectivity for defence, homeland security and uncrewed systems. It also offers AllSight cloud software for managing unmanned vehicles and HeatSight cellular coverage mapping for planning flight paths.",{"rsi_d": "RSI gap +6.5"}],
+["EM2","EAGLE MOUNTAIN MINING LIMITED","Materials",1,["rsi_d"],6924418,0.0045,0.0,"Eagle Mountain explores and develops copper, gold and silver deposits in Arizona, USA. It owns 100% of the Oracle Ridge copper project and the Silver Mountain project.",{"rsi_d": "RSI gap +11.1"}],
+["EML","EML PAYMENTS LIMITED","Financials",1,["rsi_w"],101869475,0.26,0.0,"EML runs a payments platform across Australia, Europe, New Zealand and North America. It focuses on reloadable and single-load prepaid card programs. It also offers credit payments, open banking (bank data shared through secure APIs) and digital account payment solutions.",{"rsi_w": "RSI gap +0.9"}],
+["EMT","EMETALS LIMITED","Materials",1,["rsi_d"],2437503,0.025,0.0,"eMetals explores for gold and tungsten. It owns 100% of the Mineral Range Tungsten Project in Utah, USA, and holds the Busia and Mubende gold projects in Uganda.",{"rsi_d": "RSI gap +7.2"}],
+["EMU","EMU NL","Materials",1,["rsi_d"],2838484,0.007,0.0,"Emu explores for copper, gold, nickel, silver, rare earths, molybdenum and uranium in Australia. Its key asset is an 80% stake in the Georgetown project, covering 850 km² in North Queensland.",{"rsi_d": "RSI gap +7.0"}],
+["ENL","ENLITIC INC.","Healthcare",1,["rsi_d"],15262766,0.021,0.0,"Enlitic makes AI software that manages radiology imaging data such as MRI, CT, X-ray and ultrasound. ENDEX standardises how images are described, ENCOG removes identifying patient details, and Migratek moves imaging data between systems. Its customers include radiologists, hospital IT teams and researchers in the US, Europe and Japan.",{"rsi_d": "RSI gap +2.0"}],
+["EQR","EQ RESOURCES LIMITED","Materials",1,["breakout"],null,0.31,3.3,"EQ Resources mines, explores for and sells tungsten in Australia and Spain, and also explores for gold. Its flagship is the Mt Carbine tungsten project in Far North Queensland.",{"breakout": "RSI 58 · 4.6% below high · vol 1.2×"}],
+["ESK","ETHERSTACK PLC","Info Tech",1,["hh"],80848626,0.64,12.3,"Etherstack develops and licenses mission-critical radio technology for equipment makers and network operators. Its technology enables push-to-talk and digital land mobile radio (LMR) over radio, cellular and satellite networks, along with P25 encryption products. It serves carriers, defence, public safety, utilities and resources.",{"hh": "6M high · OBV confirms"}],
+["EV8","EVERLAST MINERALS LTD.","Materials",1,["rsi_d"],42020801,0.32,0.0,"Everlast Minerals explores and develops mineral sands in Bangladesh, targeting rutile, zircon, ilmenite, monazite, garnet and other heavy minerals. Its flagship is the Gaibandha Mineral Sands project on the Brahmaputra-Jamuna River in northern Bangladesh.",{"rsi_d": "RSI gap +7.4"}],
+["EWC","ENERGY WORLD CORPORATION LTD","Utilities",1,["volume"],292857618,0.077,1.3,"Energy World is an energy infrastructure company that produces and sells power and liquefied natural gas (LNG). It owns and operates a power plant in the Philippines and develops LNG projects and LNG hub terminals in the Asia-Pacific region.",{"volume": "5.0× rel vol · Quiet Spike"}],
+["EXR","ELIXIR ENERGY LIMITED","Energy",1,["rsi_w"],133824866,0.065,-3.0,"Elixir is a gas explorer and developer focused on Queensland's Taroom Trough. It holds the wholly owned Grandis gas project, a 50% Santos farm-in and the Diona Gas Project. It also operates in Mongolia and the US and has clean energy and solar project activities.",{"rsi_w": "RSI gap +0.5"}],
+["EYE","NOVA EYE MEDICAL LIMITED","Healthcare",1,["breakout"],null,0.155,3.3,"Nova Eye Medical makes surgical devices for glaucoma. These include the iTrack system, which lowers pressure inside the eye, and the Molteno3 drainage device for severe or complex cases. Its AlphaRET segment offers 2RT, a laser treatment for early and intermediate age-related macular degeneration, a retinal disease.",{"breakout": "RSI 59 · 6.1% below high · vol 0.4×"}],
+["FBR","FBR LTD","Industrials",1,["rsi_d"],7386161,0.038,0.0,"FBR develops construction robots. Its main product is Hadrian X, a robot that lays blocks to build structural walls, and it also makes Mantis, a long-reach robotic welder for heavy fabrication. Its Dynamic Stabilisation Technology lets robots work accurately outdoors in unstable conditions.",{"rsi_d": "RSI gap +0.5"}],
+["FHE","FRONTIER ENERGY LIMITED","Materials",1,["breakout"],null,0.195,2.6,"",{"breakout": "RSI 52 · 7.1% below high · vol 0.3×"}],
+["FLG","FLAGSHIP MINERALS LIMITED","Materials",1,["rsi_w"],52098172,0.15,0.0,"Flagship Minerals explores for gold, copper and lithium. It owns the Pantanillo Gold Project in Chile's Maricunga Gold Belt, the Rosario Copper Project in northern Chile and the RK Lithium Project in Thailand.",{"rsi_w": "RSI gap +3.8"}],
+["FRW","FREIGHTWAYS GROUP LIMITED","Industrials",1,["rsi_w"],1946224966,10.86,0.0,"Freightways is a New Zealand and Australian express parcel and business mail group. Its courier brands include NZ Couriers, Post Haste, Castle Parcels and Allied Express, and it also offers temperature-controlled transport. Its Information Management arm handles secure document destruction (Shred-X), clinical waste (Med-X), and storage and digitisation of records.",{"rsi_w": "RSI gap +2.9"}],
+["FXG","FELIX GOLD LIMITED","Materials",1,["rsi_d"],53012287,0.1,5.3,"Felix Gold explores for antimony and gold in Alaska. Its flagship is the wholly owned Treasure Creek project, made up of 227 Alaska State tenements.",{"rsi_d": "RSI gap +2.9"}],
+["GAL","GALILEO MINING LTD","Materials",1,["rsi_d"],19762493,0.098,-2.0,"Galileo Mining explores in Western Australia for palladium, platinum, rhodium, gold, cobalt, nickel, lithium and copper. It fully owns the 278 km² Norseman project and holds 67% of the 675 km² Fraser Range Project in the Albany-Fraser Orogen.",{"rsi_d": "RSI gap +1.7"}],
+["GCI","GRYPHON CAPITAL INCOME TRUST","Other",1,["breakout"],null,2.0,0.2,"",{"breakout": "RSI 55 · 0.5% below high · vol 0.6×"}],
+["GCM","GCM CORPORATION LIMITED","Materials",1,["rsi_d"],8306530,0.042,-2.3,"GCM makes thermal management and cooling products, including VHD heat sinks (parts that draw heat away from electronics) for data centres, computing and AI servers. It still explores for graphite and other minerals, and owns 80% of the McIntosh Graphite project in Western Australia. It was formerly Green Critical Minerals.",{"rsi_d": "RSI gap +6.0"}],
+["GMG","GOODMAN GROUP","Real Estate",1,["rsi_w"],57775794083,27.27,-2.8,"Goodman owns, develops and manages logistics properties and data centres in major cities across Australia, New Zealand, Asia, Europe, the UK and the Americas. Its portfolio includes warehouses, distribution centres, business parks and multi-storey industrial sites. It is the largest property group on the ASX and invests alongside capital partners through its investment management platform.",{"rsi_w": "RSI gap +2.6"}],
+["GPR","GEOPACIFIC RESOURCES LTD","Materials",1,["rsi_w"],77454288,0.024,0.0,"Geopacific explores for and develops gold in Papua New Guinea. It owns 100% of the Woodlark gold project, which covers about 529 km² on Woodlark Island.",{"rsi_w": "RSI gap +0.0"}],
+["GSN","GREAT SOUTHERN MINING LIMITED","Materials",1,["volume"],24557700,0.019,-9.5,"Great Southern Mining is an Australian explorer looking for gold, silver, nickel, copper and platinum-group elements.",{"volume": "9.5× rel vol · Spike Down"}],
+["GTN","GTN LIMITED","Communication Services",1,["volume"],34319843,0.18,0.0,"GTN runs a media platform that supplies traffic reports to radio stations in Australia, the UK, Canada and Brazil. It also supplies weather, news, fuel and entertainment content.",{"volume": "3.0× rel vol · Quiet Spike"}],
+["GUL","GULLEWA LIMITED","Materials",1,["rsi_w"],13743272,0.063,0.0,"Gullewa explores for gold and base metals in Australia. It also holds property, including land subdivision and investment properties, and invests in listed and unlisted shares and mineral royalties.",{"rsi_w": "RSI gap +0.6"}],
+["GW1","GREENWING RESOURCES LTD","Materials",1,["volume"],42167306,0.082,2.5,"Greenwing mainly explores for lithium and graphite. It has graphite mines in Madagascar and lithium assets in Argentina, plus polymetallic projects in Australia, including Tasmania.",{"volume": "3.3× rel vol · Spike Up"}],
+["HAR","HARANGA RESOURCES LIMITED.","Materials",1,["rsi_w"],35180440,0.06,-9.1,"Haranga explores for uranium and gold, mainly in Senegal. Its key project is the Saraya uranium project in eastern Senegal, covering about 1,650 km². It also holds the Ibel South Gold Project in Senegal and the Lincoln Comet Project in California.",{"rsi_w": "RSI gap +1.3"}],
+["HAV","HAVILAH RESOURCES LIMITED","Materials",1,["hh"],290257374,0.83,1.2,"Havilah explores in South Australia for copper, gold, cobalt, uranium, tungsten, molybdenum, iron ore and rare earths. Its flagship properties are the Kalkaroo and Mutooroo projects in the state's northeast.",{"hh": "3M high · OBV confirms"}],
+["HCL","HIGHCOM LIMITED","Industrials",1,["rsi_d"],12324000,0.088,1.1,"HighCom makes armour for defence customers, including body armour, ballistic helmets, shields and composite armour panels. Its Technology division supplies uncrewed aerial systems (drones), control systems and sensor payloads. It also provides systems integration, maintenance and logistics support.",{"rsi_d": "RSI gap +2.4"}],
+["HGO","HGO","Other",1,["pullback"],null,0.915,-5.7,"Kantra Copper (formerly Hillgrove Resources) is a South Australian copper company. It runs the Kanmantoo Copper mine, about 55 km from Adelaide, and owns 80% of the Mutooroo Copper Project in the Curnamona Province. It also explores for gold and silver.",{"pullback": "43.9% retrace · RSI 44"}],
+["HGODB","HGODB","Other",1,["pullback"],null,0.915,-5.7,"",{"pullback": "43.9% retrace · RSI 44"}],
+["HIO","HAWSONS IRON LTD","Materials",1,["rsi_w"],12403217,0.009,0.0,"Hawsons Iron is developing its 100%-owned Hawsons Iron project near Broken Hill, New South Wales.",{"rsi_w": "RSI gap +1.9"}],
+["HOR","HORSESHOE METALS LIMITED","Materials",1,["rsi_w"],11250136,0.014,-6.7,"Horseshoe Metals is a copper-gold explorer. It owns 100% of the Horseshoe Lights Copper-Gold Project, covering about 340 sq km in Western Australia's Bryah Basin.",{"rsi_w": "RSI gap +3.4"}],
+["HUM","HUMM GROUP LIMITED","Financials",1,["rsi_w"],255857703,0.485,-3.0,"Humm offers interest-free instalment plans for purchases like home renovations, medical and vet bills, and furniture, under the humm and humm90 brands. It also issues the Q Mastercard credit card and provides FlexiCommercial leasing and equipment finance to small businesses. It operates in Australia, New Zealand, Ireland, the UK and Canada.",{"rsi_w": "RSI gap +3.7"}],
+["INA","INGENIA COMMUNITIES GROUP","Real Estate",1,["volume"],1785214696,3.27,-25.3,"Ingenia owns, operates and develops communities that offer affordable rental and holiday accommodation, with a focus on Australia's growing seniors market. Its brands are Ingenia Lifestyle, Gardens, Holidays and Rental, covering 96 communities and development sites. It is growing through acquisitions and development.",{"volume": "6.6× rel vol · Spike Down"}],
+["INN","INNOVAERO TECHNOLOGIES LIMITED","Industrials",1,["volume"],77558552,0.22,-10.2,"Innovaero designs and builds aircraft products and drones for the defence and aerospace industries. Its uncrewed aerial systems include electric loitering munitions (drones that circle a target area before striking) and turbojet effectors. It also overhauls, maintains and repairs aircraft.",{"volume": "5.2× rel vol · Spike Down"}],
+["IPH","IPH LIMITED","Industrials",1,["rsi_w"],932054906,3.61,-0.6,"IPH is an intellectual property services group operating in Australia and New Zealand, Asia and Canada. It files, prosecutes, enforces and manages patents, designs and trademarks, and provides related legal services to multinationals, research bodies, SMEs and universities.",{"rsi_w": "RSI gap +0.6"}],
+["ITS","INFOTRUST LTD","Info Tech",1,["rsi_d"],45025791,0.23,0.0,"Infotrust, formerly Spirit Technology Solutions, is an Australian cybersecurity and technology services provider. It offers managed security, governance and compliance, offensive and defensive security, and incident response. It also provides managed IT such as identity management, cloud security and service desk support, with a focus on government and regulated sectors.",{"rsi_d": "RSI gap +0.1"}],
+["IVX","INVION LIMITED","Healthcare",1,["rsi_w"],4191346,0.033,-10.8,"Invion develops Photosoft, a light-activated (photodynamic) therapy for cancers, atherosclerosis and infectious diseases. Its photosensitising agent IVX-PDT targets cancers including skin, prostate, lung, ovarian and brain (GBM), as well as human papilloma virus. INV043 is in a Phase II trial for prostate cancer and a Phase I/II trial for non-melanoma skin cancer.",{"rsi_w": "RSI gap +1.5"}],
+["KKO","KINETIKO ENERGY LTD","Energy",1,["rsi_d"],43186519,0.025,-7.4,"Kinetiko explores for shallow conventional onshore gas in South Africa.",{"rsi_d": "RSI gap +10.6"}],
+["KOA","THE KOALA COMPANY LIMITED","Consumer Discretionary",1,["breakout"],null,5.89,-1.0,"Koala sells home furnishings, including mattresses, sofas, sofa beds, bed bases and outdoor furniture. It sells online and through physical stores in Australia, Japan, the US and the UK.",{"breakout": "RSI 57 · 4.8% below high · vol 0.2×"}],
+["KOB","KOBA RESOURCES LIMITED","Materials",1,["rsi_d"],4285074,0.015,0.0,"Koba is a uranium-focused explorer. Its flagship is the Yarramba uranium project, covering about 5,000 km² in South Australia. It also explores for cobalt, copper, gold and tin-tungsten in Australia and Canada.",{"rsi_d": "RSI gap +5.0"}],
+["KYN","KYRON CAPITAL GROUP","Consumer Discretionary",1,["rsi_w"],2242665,0.017,0.0,"Kyron Capital is a real estate investment firm that targets Australia's hospitality and accommodation sector, focusing on hotels and tourism.",{"rsi_w": "RSI gap +1.5"}],
+["LAM","LARAMIDE RESOURCES LTD","Energy",1,["rsi_w"],121493948,0.415,0.0,"Laramide explores for, develops and mines uranium in Australia and the United States. Its flagship is the 100%-owned Westmoreland Uranium Project, covering about 1,035 sq km in Queensland.",{"rsi_w": "RSI gap +4.2"}],
+["LAT","LATITUDE 66 LIMITED","Materials",1,["rsi_d"],17294367,0.099,4.2,"Latitude 66 explores for gold and critical minerals, including cobalt, in Finland and Australia. Its flagship is the 1,000 km² Kuusamo Schist Belt Project in Finland, and it is also advancing the Laverton Gold Project in Western Australia.",{"rsi_d": "RSI gap +2.3"}],
+["LF1","LA TROBE PRIVATE CREDIT FUND","Other",1,["hh"],259159837,1.935,0.8,"",{"hh": "3M high · OBV confirms"}],
+["LGP","LITTLE GREEN PHARMA LTD","Healthcare",1,["volume"],55474572,0.065,-3.0,"Little Green Pharma makes and sells medicinal cannabis products in Australia and Europe. It sells through wholesalers, pharmacies, clinics and GPs, and runs plant genetics programs to develop its range of cannabis flower.",{"volume": "3.2× rel vol · Spike Down"}],
+["LLC","LLC","Other",1,["pullback"],null,1.62,-5.8,"Lendlease is a real estate group working across Australia, Asia, the UK, Europe and the US, with Investments, Development and Construction segments. It manages property funds and co-investments, and develops mixed-use precincts including build-to-rent apartments, workplaces and retail. It also provides project management, design and construction for social infrastructure, defence and data centre projects.",{"pullback": "44.4% retrace · RSI 38"}],
+["LML","LINCOLN MINERALS LIMITED","Materials",1,["volume"],26220990,0.008,-11.1,"Lincoln Minerals is an Australian explorer focused mainly on graphite. It also explores for copper, silver, cobalt, iron ore (magnetite and hematite-goethite), uranium, manganese, zinc, lead and other base metals.",{"volume": "4.5× rel vol · Spike Down"}],
+["LOT","LOTUS RESOURCES LIMITED","Materials",1,["rsi_w"],95732935,0.17,-2.9,"Lotus Resources explores for and develops uranium in Africa. It owns 85% of the Kayelekera uranium project in Malawi and 100% of the Letlhakane uranium project in Botswana.",{"rsi_w": "RSI gap +0.4"}],
+["LRM","LION ROCK MINERALS LTD","Materials",1,["rsi_d"],34807213,0.011,15.8,"Lion Rock Minerals explores for minerals in Cameroon, Central Africa. It holds 80% of a flagship project covering 8,800 square kilometres, plus the Kitongo and Lolo Uranium Project. Its targets include gold, copper, uranium, kaolin, nickel, rare earths and the mineral sands zircon, rutile and titanium.",{"rsi_d": "RSI gap +2.4"}],
+["LTP","LTR PHARMA LIMITED","Healthcare",1,["rsi_d"],63939843,0.35,0.0,"LTR Pharma is a clinical-stage company developing SPONTAN, a nasal spray treatment for erectile dysfunction. SPONTAN delivers vardenafil, a PDE5 inhibitor normally taken as a pill, through the nose.",{"rsi_d": "RSI gap +3.7"}],
+["MAD","MADER GROUP LIMITED","Industrials",1,["rsi_w"],1297931589,6.09,-1.1,"Mader is a contractor that provides specialist maintenance technicians for mining, energy and industrial equipment in Australia, North America and other countries. Services include mobile and fixed plant maintenance, major overhauls, fabrication, line boring and electrical work. It also maintains rail, marine, road transport, defence and utilities assets.",{"rsi_w": "RSI gap +1.1"}],
+["MAQ","MACQUARIE TECHNOLOGY GROUP LIMITED","Info Tech",1,["rsi_w"],1415751099,51.51,-6.2,"Macquarie Technology provides data centre, cloud, cybersecurity and telecom services to Australian businesses and government. It operates through three segments: Cloud Services and Government, Data Centres, and Telecom. Services include hyperscale and liquid-cooled data centre facilities, colocation, hybrid and private cloud, managed security, and business voice, mobile and networking.",{"rsi_w": "RSI gap +3.7"}],
+["MBK","METAL BANK LIMITED","Materials",1,["rsi_w"],7883938,0.008,0.0,"Metal Bank explores for minerals in Australia, mainly gold, copper, graphite and cobalt.",{"rsi_w": "RSI gap +1.5"}],
+["MEK","MEEKA METALS LIMITED","Materials",1,["breakout"],null,0.087,-2.2,"Meeka mines and explores for gold in Western Australia. Its flagship is the Murchison gold project in the Murchison Gold Fields.",{"breakout": "RSI 61 · 3.3% below high · vol 1.2×"}],
+["MEX","MINERALS EXPLORATION LIMITED","Materials",1,["rsi_d"],6142672,0.032,0.0,"Minerals Exploration explores for uranium, vanadium and lithium. It owns 100% of the East Canyon project (231 claims over about 18.7 sq km) in south-eastern Utah, USA. It also holds the Frome Downs and Yankaninna projects in South Australia.",{"rsi_d": "RSI gap +1.5"}],
+["MLX","MLX","Other",1,["pullback"],null,1.435,-4.7,"Metals X produces tin through its 50% stake in the Renison tin project in north-west Tasmania, selling tin-in-concentrate. It also invests in companies exploring for and developing tin, gold and base metals projects.",{"pullback": "38.7% retrace · RSI 43"}],
+["MNB","MINBOS RESOURCES LIMITED","Materials",1,["rsi_w"],31570085,0.018,-10.0,"Minbos explores for and develops phosphate and ammonia projects in Africa. Its main projects are the Cabinda Phosphate Project and the Capanda Green Ammonia Project, both used to make fertiliser.",{"rsi_w": "RSI gap +1.8"}],
+["MPW","METAL POWDER WORKS LIMITED","Industrials",1,["rsi_d"],211317927,1.35,0.4,"Metal Powder Works makes metal powders for additive manufacturing (3D printing of metal parts) and other advanced uses. Its range includes aluminium and copper alloys, zirconium, titanium and specialty alloys such as CP-Ti and Zircaloy.",{"rsi_d": "RSI gap +2.4"}],
+["MRR","MINREX RESOURCES LIMITED","Materials",1,["rsi_d"],27860993,0.007,0.0,"",{"rsi_d": "RSI gap +0.6"}],
+["MSV","MITCHELL SERVICES LIMITED","Materials",1,["volume"],146590866,0.705,2.2,"Mitchell Services is an Australian drilling contractor serving the exploration, mining and energy industries. It runs surface and underground drilling, including diamond coring, directional, reverse circulation and geotechnical work, from greenfield exploration through to mine production. It also offers decarbonisation solutions.",{"volume": "3.8× rel vol · Spike Up"}],
+["MTO","MOTORCYCLE HOLDINGS LIMITED","Consumer Discretionary",1,["rsi_d"],175353006,2.35,-0.8,"MotorCycle Holdings runs motorcycle dealerships across Australia and New Zealand, selling new and used bikes, parts, servicing and protection plans. It also wholesales and distributes motorcycles, ATVs, scooters (including electric models), accessories and riding apparel.",{"rsi_d": "RSI gap +1.4"}],
+["NCK","NICK SCALI LIMITED","Consumer Discretionary",1,["rsi_d"],1081108035,12.57,-0.6,"Nick Scali sources and sells household furniture in Australia, New Zealand and the UK. Its range is led by sofas and recliners and also includes dining, bedroom and living-room furniture, mattresses, rugs and mirrors, sold through its showrooms and online.",{"rsi_d": "RSI gap +1.4"}],
+["NDO","NIDO EDUCATION LIMITED","Consumer Discretionary",1,["rsi_w"],59001510,0.26,0.0,"Nido Education owns and operates long day early childhood education and care centres in Australia under the Nido Early School brand. It also provides setup and management services to clients and third-party incubator partners.",{"rsi_w": "RSI gap +4.2"}],
+["NOX","NOXOPHARM LIMITED","Healthcare",1,["rsi_d"],13077942,0.04,2.6,"Noxopharm is a clinical-stage biotech developing therapies for chronic inflammation, autoimmune diseases and cancer. Its Sofra platform targets innate immune signalling, and its lead candidate SOF-SKN has completed a Phase I trial for cutaneous lupus. Its Chroma platform is developing cancer drugs, including CRO-67 for pancreatic cancer.",{"rsi_d": "RSI gap +0.0"}],
+["NST","NST","Other",1,["pullback"],null,23.66,-3.4,"Northern Star is a gold miner. It explores for, develops, mines and processes gold deposits in Western Australia and Alaska, and sells refined gold.",{"pullback": "40.2% retrace · RSI 46"}],
+["NVA","NOVA MINERALS LIMITED","Materials",1,["rsi_d"],null,0.33,-15.4,"Nova Minerals explores for gold, antimony and other critical minerals in the US. Its flagship is the Estelle Gold and Critical Minerals project, covering 514 km² in Alaska.",{"rsi_d": "RSI gap +2.3"}],
+["NVO","NOVO RESOURCES CORP.","Materials",1,["rsi_w"],29953074,0.069,0.0,"Novo Resources explores for gold and copper in Australia. Its flagship is the Becher Project, about 20 km² in the northern Egina Gold Camp in Western Australia.",{"rsi_w": "RSI gap +0.5"}],
+["NVX","NOVONIX LIMITED","Info Tech",1,["breakout"],null,0.083,1.2,"",{"breakout": "RSI 56 · 8.8% below high · vol 0.6×"}],
+["NX1","NEXALIS THERAPEUTICS LTD","Healthcare",1,["rsi_w"],2530373,0.01,0.0,"Nexalis (formerly InhaleRx) develops medicines delivered by a pressurised metered-dose inhaler. IRX-211 targets breakthrough cancer pain and IRX-616a targets panic disorder. It is also developing SRX-25 for treatment-resistant depression.",{"rsi_w": "RSI gap +0.3"}],
+["OBT","ORBIT RESOURCES LIMITED","Materials",1,["rsi_d"],7637239,0.009,0.0,"Orbit Resources explores for and develops critical minerals and metals in Australia. Its targets include gold, silver, copper, base metals and rare earths. It was previously Godolphin Resources.",{"rsi_d": "RSI gap +1.3"}],
+["ORD","ORDELL MINERALS LIMITED","Materials",1,["rsi_w"],36187582,0.47,-1.1,"Ordell is an Australian explorer searching for gold, lithium and nickel. Its flagship is the Barimaia Project in the Murchison region of Western Australia.",{"rsi_w": "RSI gap +0.7"}],
+["ORT","ORTUS MINERALS LTD","Materials",1,["volume"],31497839,0.031,-3.1,"Ortus Minerals (formerly VRX Silica) explores and develops silica sand in Western Australia. It owns 100% of the Arrowsmith and Muchea projects north of Perth and the Boyatup project near Esperance.",{"volume": "6.2× rel vol · Spike Down"}],
+["OSL","ONCOSIL MEDICAL LTD","Healthcare",1,["rsi_d"],23857562,0.7,7.7,"OncoSil makes a single-use brachytherapy device, which delivers radiation from inside the tumour. It is used with gemcitabine-based chemotherapy to treat locally advanced pancreatic cancer. The company is also targeting distal cholangiocarcinoma, a type of bile duct cancer.",{"rsi_d": "RSI gap +3.9"}],
+["OZZ","OZZ RESOURCES LIMITED","Materials",1,["rsi_w"],6036527,0.02,-9.1,"Ozz Resources explores for gold and base metals in Western Australia.",{"rsi_w": "RSI gap +2.3"}],
+["P1E","PURE ONE CORPORATION LIMITED","Energy",1,["rsi_d"],13438377,0.031,0.0,"Pure One (formerly Pure Hydrogen) develops and sells zero-emission vehicles and clean energy technology in Australia. Its vehicles include hydrogen fuel cell, battery electric and battery-swap prime movers, buses, vans and rigid trucks for concrete mixing and waste collection. It also offers AC and DC chargers for depots and public networks.",{"rsi_d": "RSI gap +0.4"}],
+["PCX","PENGANA GLOBAL PRIVATE CREDIT TRUST","Other",1,["volume"],247376642,1.945,0.3,"",{"volume": "3.6× rel vol · Quiet Spike"}],
+["PEN","PEN","Other",1,["pullback"],null,0.155,-6.1,"Peninsula is a uranium mining company in the United States. Its flagship is the Lance Project in Wyoming, made up of the Ross Production Area, Kendrick Mining Area and Barber Exploration Area.",{"pullback": "40.0% retrace · RSI 42"}],
+["PFG","PFG","Other",1,["pullback"],null,0.165,0.0,"Prime Financial is an Australian advisory group with Wealth and Business segments. Wealth covers financial planning, super and SMSF services, and private credit and alternative asset management. Business covers accounting, tax, virtual CFO, R&D incentive and M&A/capital raising advice.",{"pullback": "50.0% retrace · RSI 39"}],
+["PL3","PATAGONIA LITHIUM LTD","Materials",1,["hh"],21302593,0.076,16.9,"Patagonia Lithium explores in Argentina and Brazil for lithium, borates, niobium and rare earths. Its flagship is the Formentera project, covering about 1,752 hectares in Paso Salar, Jujuy Province.",{"hh": "1M high · OBV confirms"}],
+["PLT","PLENTI GROUP LIMITED","Financials",1,["rsi_w"],145756893,0.765,-3.2,"Plenti is an Australian digital lender to consumers and businesses. It offers car, personal, debt consolidation and renewable energy loans (including for EVs and green upgrades), plus car refinancing.",{"rsi_w": "RSI gap +3.0"}],
+["PNC","PIONEER CREDIT LIMITED","Financials",1,["rsi_d"],102721601,0.505,-5.6,"Pioneer Credit buys portfolios of consumer debt that other lenders have written off or sold, then manages collecting on those debts. It operates in Australia.",{"rsi_d": "RSI gap +0.9"}],
+["PPL","PUREPROFILE LTD","Communication Services",1,["volume"],41225563,0.032,-5.9,"Pureprofile is a data and insights company that runs online market research for agencies, marketers, researchers and brands in Australasia, Europe and the US. It works through a self-service platform and also offers Audience Builder, video surveys, brand health services and Datarubico, an AI-enabled self-serve data and insights platform with synthetic responses and social insights tools.",{"volume": "7.3× rel vol · Spike Down"}],
+["PTN","PATRONUS RESOURCES LIMITED","Materials",1,["rsi_w"],60650145,0.041,0.0,"Patronus is an Australian exploration and development company. It mainly explores for gold, uranium and base metals, including zinc, lead, copper and silver.",{"rsi_w": "RSI gap +0.6"}],
+["PTR","PTR MINERALS LTD","Materials",1,["rsi_w"],30040123,0.075,-1.3,"PTR Minerals is an Australian explorer whose flagship is the Rosewood Titanium Project, part of the Muckanippie mineral sands project in South Australia. It also explores for gold, copper, iron-oxide and rare earth deposits.",{"rsi_w": "RSI gap +3.1"}],
+["QAN","QANTAS AIRWAYS LIMITED","Industrials",1,["rsi_w"],14617505035,9.57,-0.9,"Qantas runs domestic and international passenger and freight flights under the Qantas and Jetstar brands. It also runs the Qantas Frequent Flyer loyalty program through its Qantas Loyalty segment.",{"rsi_w": "RSI gap +1.2"}],
+["QML","QMINES LIMITED","Materials",1,["rsi_d"],44784041,0.048,-4.0,"QMines explores for gold, copper, zinc and silver in Queensland. Its flagship is the 100%-owned Mount Chalmers project, five exploration permits covering 316 sq km north-east of Rockhampton.",{"rsi_d": "RSI gap +0.3"}],
+["REM","REMSENSE TECHNOLOGIES LIMITED","Industrials",1,["rsi_w"],4873421,0.02,0.0,"RemSense is a technology company that makes Virtualplant, a platform that builds digital visual models of industrial facilities. It is used for facility management, resources, oil and gas, and construction. RemSense also provides drone services to the industrial, infrastructure and resources sectors.",{"rsi_w": "RSI gap +0.7"}],
+["REZ","RESOURCES & ENERGY GROUP LIMITED","Materials",1,["rsi_w"],7434219,0.007,-12.5,"Resources & Energy Group explores for gold and silver in Western Australia. Its project is East Menzies Gold, 50 tenements covering 103 sq km north of Kalgoorlie.",{"rsi_w": "RSI gap +1.5"}],
+["RKB","ROKEBY RESOURCES LIMITED","Materials",1,["rsi_w"],7720460,0.002,0.0,"Rokeby Resources, formerly Inca Minerals, focuses on gold and critical minerals in Australia. It explores for gold, base metals, antimony, copper, lead, zinc and silver, and has acquired the Omeo Gold Project in north-east Victoria.",{"rsi_w": "RSI gap +1.8"}],
+["RMC","RESIMAC GROUP LTD","Financials",1,["volume"],340154950,0.865,0.6,"Resimac is a non-bank lender in Australia and New Zealand. It offers home loans, car loans, secured business loans and asset finance, sold mainly through brokers and wholesale channels. Its brands include Resimac and homeloans.com.au.",{"volume": "11.0× rel vol · Quiet Spike"}],
+["RPM","RPM AUTOMOTIVE GROUP LIMITED","Consumer Discretionary",1,["rsi_w"],3541496,0.013,0.0,"RPM Automotive makes, wholesales and retails tyres, auto parts and accessories in Australia for motorsport, passenger and commercial vehicles. It also provides mechanical repairs and roadside assistance for the transport industry. Its brands include RPM Racewear, Carline, Genie and Formula Offroad.",{"rsi_w": "RSI gap +1.5"}],
+["RWL","RWL","Other",1,["pullback"],null,0.25,-13.8,"Rubicon Water designs, manufactures, installs and maintains hardware and software that automates irrigation. Its products include channel and pipeline control systems, water flow and level measurement, and SCADA (remote monitoring and control) and scheduling software. Its customers are governments and water authorities.",{"pullback": "40.5% retrace · RSI 49"}],
+["SCG","SCG","Other",1,["pullback"],null,3.6,-1.6,"Scentre owns 42 Westfield shopping centres across Australia and New Zealand, which together have about 12,000 retail outlets.",{"pullback": "38.3% retrace · RSI 49"}],
+["SEC","SPHERIA EMERGING COMPANIES LIMITED","Other",1,["rsi_w"],140256130,2.33,-0.4,"",{"rsi_w": "RSI gap +1.3"}],
+["SFX","SFX","Other",1,["pullback"],null,0.05,-7.4,"Sheffield is developing mineral sands projects, which hold zircon and titanium minerals such as rutile and ilmenite. It holds interests in the Thunderbird Project in WA's Canning Basin and the South Atlantic Project on Brazil's Rio Grande do Sul coastal plain.",{"pullback": "47.4% retrace · RSI 57"}],
+["SGA","SARYTOGAN GRAPHITE LIMITED","Materials",1,["rsi_w"],15890697,0.054,-1.8,"Sarytogan Graphite owns 100% of the Sarytogan Graphite project in Kazakhstan's Karaganda region. It also holds interests in the Baynazar and Kopa copper projects in Kazakhstan.",{"rsi_w": "RSI gap +11.0"}],
+["SGP","SGP","Other",1,["pullback"],null,4.23,-3.6,"Stockland is one of Australia's largest diversified property groups. It owns, funds, develops and manages residential and land lease communities, retail town centres, and office and logistics assets.",{"pullback": "49.0% retrace · RSI 38"}],
+["SHO","SPORTSHERO LIMITED","Communication Services",1,["rsi_w"],42909285,0.042,-10.6,"SportsHero runs sport prediction, gaming and marketing platforms in Australia, Singapore and Indonesia. Its products are HeroPlay, a casual mobile gaming platform; GV Game Pass, a cloud-based family subscription to premium PC and console games; and Olahbola, an Indonesian football app with video from the English Premier League and La Liga.",{"rsi_w": "RSI gap +0.6"}],
+["SIQ","SMARTGROUP CORPORATION LTD","Industrials",1,["rsi_d"],1632928955,11.98,1.0,"Smartgroup provides employee benefits services in Australia, mainly outsourced salary packaging and novated car leasing. It also offers fleet management, salary packaging software and debit cards. Its clients include not-for-profits, healthcare and education providers, government and corporates.",{"rsi_d": "RSI gap +3.9"}],
+["SLB","STELAR METALS LIMITED","Materials",1,["volume"],26143893,0.27,-15.6,"Stelar Metals explores for tungsten, lithium, copper, gold and zinc in Australia. Its main focus is the Hill of Leaders Tungsten Project.",{"volume": "3.4× rel vol · Spike Down"}],
+["SLC","SUPERLOOP LIMITED","Communication Services",1,["rsi_d"],1142982019,2.22,0.5,"Superloop is an Australian telco and internet provider with Wholesale, Business and Consumer segments. It sells NBN access, fibre, fixed wireless, IP transit (paid internet connectivity) and subsea cable capacity to other telcos. Businesses get enterprise connectivity, managed cyber security and voice services, and households get internet and mobile plans. It also provides Wi-Fi for residential communities, hotels and student housing.",{"rsi_d": "RSI gap +2.5"}],
+["SNG","SIREN GOLD LIMITED","Materials",1,["rsi_d"],9933390,0.031,-6.1,"Siren Gold explores for gold and silver in Australia and New Zealand. Its flagship is the Sams Creek gold project in Golden Bay, at the top of New Zealand's South Island.",{"rsi_d": "RSI gap +0.2"}],
+["SPG","SPC GLOBAL HOLDINGS LTD","Consumer Staples",1,["rsi_w"],75178694,0.062,-1.6,"SPC Global is a food and beverage company with three segments. SPC sells canned fruit, baked beans and tomato products (SPC, Ardmona, Goulburn Valley). The Original Beverage Co sells juices and wellness shots. Nature One sells infant formula and milk powders. It also sells frozen meals and supplies fruit and vegetable ingredients to industry.",{"rsi_w": "RSI gap +2.6"}],
+["SPX","SPENDA LIMITED","Info Tech",1,["rsi_w"],3716703,0.003,0.0,"Spenda provides software-as-a-service and merchant payment services to Australian businesses. Its platform handles e-invoicing, ordering, payments and automated reconciliation, and connects the accounting systems of trading partners across supply chains.",{"rsi_w": "RSI gap +0.1"}],
+["SPZ","SMART PARKING LIMITED","Industrials",1,["rsi_d"],258045223,0.59,-4.1,"Smart Parking manages car parks using automatic number plate recognition (ANPR) cameras. It operates in Australia, New Zealand, the UK, Denmark and Germany. It also offers SmartCloud, a cloud parking-management platform, along with compliance software, pay machines and bay-occupancy vehicle sensors.",{"rsi_d": "RSI gap +0.1"}],
+["SRK","STRIKE RESOURCES LIMITED","Materials",1,["rsi_d"],4540000,0.017,6.2,"Strike Resources is a mineral explorer focused mainly on iron ore, and also looks for silica, alumina, phosphorus and sulphur. Its key asset is the Apurimac Iron Ore Project, about 72,800 hectares in Peru's Southern Highlands. It also has exploration interests in Australia and Argentina.",{"rsi_d": "RSI gap +7.9"}],
+["SRZ","STELLAR RESOURCES LIMITED","Materials",1,["rsi_d"],91806370,0.27,0.0,"Stellar explores for tin in Tasmania, along with lithium, gold and base metals. Its flagship is the Heemskirk Tin project in Western Tasmania. It also holds the NE Tasmania project, five licences covering 648 sq km, and the East Renison project, which also targets antimony.",{"rsi_d": "RSI gap +5.8"}],
+["SST","STEAMSHIPS TRADING COMPANY LIMITED","Industrials",1,["rsi_w"],null,9.01,0.0,"Steamships is a Papua New Guinea business in shipping, logistics, property and hospitality. It runs coastal liner, towage and trucking services with a fleet of vessels and tugs. It also develops and operates residential, commercial and industrial property, and manages hotels, apartments and food businesses. It is a subsidiary of John Swire & Sons (PNG).",{"rsi_w": "RSI gap +5.7"}],
+["SVL","SILVER MINES LIMITED","Materials",1,["rsi_w"],372236205,0.13,-3.7,"Silver Mines is developing silver projects in New South Wales. Its flagship is the Bowdens Silver Project near Mudgee in the Central Tablelands. It also explores for copper, gold, lead and zinc, and runs a small farming business selling livestock and wool.",{"rsi_w": "RSI gap +2.5"}],
+["SYR","SYRAH RESOURCES LIMITED","Materials",1,["rsi_d"],143959505,0.061,-1.6,"Syrah produces and sells natural graphite from its flagship Balama graphite and vanadium project in Mozambique. It also runs the Vidalia facility, which makes active anode material (the graphite used in battery anodes). It is building an initial expansion at Vidalia and evaluating a further one.",{"rsi_d": "RSI gap +1.2"}],
+["TAM","TANAMI GOLD NL","Materials",1,["rsi_w"],180964945,0.075,-2.6,"Tanami Gold is a gold explorer in the Northern Territory. It holds 50% of the Central Tanami project, about 2,108 sq km in the Tanami Region.",{"rsi_w": "RSI gap +1.7"}],
+["TCG","TURACO GOLD LIMITED","Materials",1,["breakout"],null,0.795,-3.0,"Turaco Gold explores for and develops gold in Côte d'Ivoire. Its main asset is the Afema gold project in the country's south-east, about 1,600 sq km made up of a mining permit and several exploration permits and applications.",{"breakout": "RSI 62 · 5.9% below high · vol 0.7×"}],
+["TR2","TALI RESOURCES LTD","Materials",1,["rsi_d"],16746701,0.13,0.0,"Tali Resources explores Western Australia for sediment-hosted copper, iron oxide copper-gold, rare earth-niobium carbonatites and orogenic gold. Its flagship is the 100%-owned West Arunta Project, about 4,000 km².",{"rsi_d": "RSI gap +4.4"}],
+["TRE","TOUBANI RESOURCES LIMITED","Materials",1,["rsi_w"],418786134,0.37,-5.1,"Toubani Resources is a West African gold explorer and developer focused on the Kobada Gold project in southern Mali.",{"rsi_w": "RSI gap +2.0"}],
+["TSR","TURNSTONE RESOURCES LTD","Materials",1,["rsi_w"],4270375,0.019,0.0,"Turnstone Resources explores for potash, copper and gold. It holds the Ohmgebirge potash project in Germany and the Glava-Klinten and Torsby West projects in Sweden.",{"rsi_w": "RSI gap +2.8"}],
+["TTM","TITAN MINERALS LIMITED","Materials",1,["rsi_w"],null,0.55,0.0,"Titan Minerals explores for gold, silver and copper in Ecuador. Its flagship is the 100%-held Dynasty Gold Project in Loja Province, southern Ecuador.",{"rsi_w": "RSI gap +2.2"}],
+["TUA","TUAS LIMITED","Communication Services",1,["rsi_w"],847272084,1.49,-3.6,"Tuas owns and operates a mobile network in Singapore. It sells mobile data, voice, SMS and roaming services, and broadband with equipment and on-site installation.",{"rsi_w": "RSI gap +1.7"}],
+["TYR","TYRO PAYMENTS LIMITED","Financials",1,["breakout"],null,0.82,0.6,"Tyro provides card payment processing and EFTPOS terminals for Australian merchants in retail, hospitality, health and other industries. It handles in-person, online and in-app payments. Its banking arm offers merchant cash advances and business loans, transaction accounts and term deposits.",{"breakout": "RSI 63 · 1.8% below high · vol 1.1×"}],
+["TZN","TERRAMIN AUSTRALIA LIMITED.","Materials",1,["volume"],67650468,0.015,-11.8,"Terramin explores for zinc, lead, gold and copper in Australia and Northern Africa. Its key asset is a 49% interest in the Tala Hamza zinc project on Algeria's Mediterranean coast.",{"volume": "7.3× rel vol · Spike Down"}],
+["VHM","VHM LIMITED","Materials",1,["rsi_w"],60795520,0.2,2.6,"VHM explores for rare earths and mineral sands, including zircon-titania heavy mineral concentrate. Its flagship is the Goschen project in Victoria's Loddon-Mallee region.",{"rsi_w": "RSI gap +1.7"}],
+["VIT","VITURA HEALTH LIMITED","Healthcare",1,["rsi_w"],11929353,0.019,5.6,"Vitura sells and distributes medicinal cannabis products in Australia. It runs CanView, an online platform for prescribing and dispensing, and owns telehealth and clinic businesses including Doctors on Demand, CDA Clinics and Cannadoc. It also supplies MDMA and synthetic psilocybin for therapeutic use, and offers psychedelics under its Cortexa brand.",{"rsi_w": "RSI gap +2.7"}],
+["VNL","VINYL GROUP LTD","Info Tech",1,["rsi_w"],57843867,0.039,0.0,"Vinyl is a media and music technology company. Its Vinyl Media arm publishes content and runs live events, holds licences for brands such as Rolling Stone, Variety, Time Out and LADbible, and owns titles including PEDESTRIAN.TV and Concrete Playground. It also runs the Vinyl.com online store, the Vampr musician network and the Serenade music platform.",{"rsi_w": "RSI gap +7.7"}],
+["VRS","VERIS LIMITED","Industrials",1,["rsi_w"],22142093,0.04,0.0,"Veris provides surveying and spatial data services in Australia. It collects, analyses, hosts and models location data, and does engineering and property surveys, mapping and reality capture (3D scanning of sites). Its clients are in transport, property, energy, defence, utilities and government.",{"rsi_w": "RSI gap +2.2"}],
+["VSR","VOLTAIC STRATEGIC RESOURCES LTD","Energy",1,["rsi_w"],10210809,0.016,-8.6,"Voltaic is a mineral explorer focused on battery and precious metals projects in Western Australia and Nevada. It explores for lithium, rare earths, uranium, gallium, nickel, copper, cobalt, gold and platinum group metals.",{"rsi_w": "RSI gap +0.4"}],
+["VTM","VICTORY METALS LIMITED","Materials",1,["rsi_d"],135496142,1.03,0.5,"Victory Metals explores for rare earths and gold in Western Australia. Its flagship is the North Stanmore Heavy Rare Earth project in the Cue region.",{"rsi_d": "RSI gap +0.6"}],
+["WCN","WCN","Other",1,["pullback"],null,0.455,-6.2,"White Cliff Minerals is a copper and silver explorer. Its flagship is the 100%-owned Rae Copper-Silver Project, which covers about 2,000 sq km on mainland Nunavut in Canada.",{"pullback": "40.5% retrace · RSI 45"}],
+["WCNDE","WCNDE","Other",1,["pullback"],null,0.455,-6.2,"",{"pullback": "40.5% retrace · RSI 45"}],
+["WGB","WAM GLOBAL LIMITED","Other",1,["rsi_d"],685305178,1.865,-1.8,"",{"rsi_d": "RSI gap +0.3"}],
+["WJL","WEBJET GROUP LIMITED","Consumer Discretionary",1,["volume"],88319330,0.215,-4.4,"Webjet is a consumer online travel agency where customers compare and book flights, hotels, holiday packages, travel insurance and car hire. It also runs Airport Rentals, Motorhome Republic, the Webjet Business Travel corporate travel service and Trip Ninja, software that automates selling multi-stop trips.",{"volume": "3.0× rel vol · Spike Down"}],
+["WMI","WAM MICROCAP LIMITED","Other",1,["rsi_d"],310956006,1.1,0.0,"",{"rsi_d": "RSI gap +4.4"}],
+["WWI","WEST WITS MINING LIMITED","Materials",1,["rsi_w"],141462429,0.3,-7.7,"West Wits is a gold developer whose flagship is the Qala Shallows gold project in the Central Rand, Gauteng Province, South Africa. It also explores for uranium and base metals in South Africa and Australia.",{"rsi_w": "RSI gap +0.5"}],
+["YAR","YARI RESOURCES LTD","Materials",1,["rsi_w"],4426932,0.003,0.0,"Yari Resources explores for lithium and base metals. It holds 100% of the South Wodgina and Marble Bar lithium projects in the Pilbara, plus an interest in the Plomosas zinc-lead-silver mine in Mexico. It also targets copper-lead-silver deposits.",{"rsi_w": "RSI gap +0.3"}],
+["ZIM","ZIMPLATS HOLDINGS LIMITED","Materials",1,["rsi_w"],1399289437,13.35,2.7,"Zimplats mines and sells platinum group metals in Zimbabwe, producing platinum, palladium, rhodium, iridium and ruthenium. It also produces associated nickel, gold, copper, cobalt and silver. It is a subsidiary of Impala Platinum.",{"rsi_w": "RSI gap +5.4"}],
+["ZIP","ZIP CO LIMITED..","Financials",1,["rsi_w"],2521822220,9.58,-5.3,"Zip provides digital retail finance and payments in Australia and the United States. It offers Buy Now Pay Later (BNPL) instalment plans, retail lines of credit and personal loans, giving shoppers access to point-of-sale credit online and in-store. It also offers unsecured loans through banking partners.",{"rsi_w": "RSI gap +0.9"}],
+["ZMI","ZINC OF IRELAND NL","Materials",1,["volume"],20560171,0.018,-5.3,"Zinc of Ireland explores mainly for zinc and lead, with some copper and gold. Its flagship is the 100%-owned Kildare project in Ireland, which covers about 240 sq km.",{"volume": "7.2× rel vol · Spike Down"}],
+["ZNC","ZENITH MINERALS LIMITED","Materials",1,["volume"],27586031,0.038,-7.3,"Zenith is an Australian mineral explorer searching for gold, lithium, manganese and base metals. Its targets also include caesium, tantalum, zinc, lead and silver. It is now a subsidiary of Forrestania Resources.",{"volume": "12.5× rel vol · Spike Down"}]
+];
+
+const SIG_ORDER = ['hh','breakout','pullback','volume','rsi_d','rsi_w'];
+const SIG_LABEL = {hh:'HH', breakout:'Breakout', pullback:'Pullback', volume:'Volume', rsi_d:'RSI Div D', rsi_w:'RSI Div W'};
+const SIG_PAGE = {hh:'higher-high.html', breakout:'pre-breakout.html', pullback:'pullback.html', volume:'volume-anomaly.html', rsi_d:'reversal-rsi.html', rsi_w:'reversal-rsi.html'};
+
+const sigCounts = {};
+DATA.forEach(r => r[4].forEach(s => { sigCounts[s] = (sigCounts[s] || 0) + 1; }));
+const sigchips = document.getElementById('sigchips');
+sigchips.innerHTML = SIG_ORDER.map(s => `<button class="commchip" data-sig="${s}"><span>${SIG_LABEL[s]}</span><span class="cnt">${sigCounts[s] || 0}</span></button>`).join('');
+const activeSigs = new Set();
+
+const sectorCounts = {};
+DATA.forEach(r => { sectorCounts[r[2]] = (sectorCounts[r[2]] || 0) + 1; });
+const sectorchips = document.getElementById('sectorchips');
+sectorchips.innerHTML = Object.entries(sectorCounts).sort((a,b) => a[0].localeCompare(b[0]))
+  .map(([label,count]) => `<button class="commchip" data-sector="${label}"><span>${label}</span><span class="cnt">${count}</span></button>`).join('');
+const activeSectors = new Set();
+
+const MCAP_TIERS = [
+  ['Micro (<$10M)', v => v != null && v < 10e6],
+  ['Small ($10-100M)', v => v != null && v >= 10e6 && v < 100e6],
+  ['Mid ($100M-1B)', v => v != null && v >= 100e6 && v < 1e9],
+  ['Large ($1B+)', v => v != null && v >= 1e9],
+];
+const mcapchips = document.getElementById('mcapchips');
+mcapchips.innerHTML = MCAP_TIERS.map(([label]) => `<button class="commchip" data-mcaptier="${label}"><span>${label}</span></button>`).join('');
+let activeMcapTier = '';
+
+function fmtMcap(n){
+  if(n===undefined || n===null) return '—';
+  if(n>=1e9) return '$'+(n/1e9).toFixed(2)+'B';
+  if(n>=1e6) return '$'+(n/1e6).toFixed(1)+'M';
+  if(n>=1e3) return '$'+(n/1e3).toFixed(0)+'K';
+  return '$'+n;
+}
+function fmtPrice(n){ return (n===undefined || n===null) ? '—' : '$' + n.toFixed(n < 1 ? 3 : 2); }
+function fmtPct(n){ return (n===undefined || n===null) ? '—' : (n>0 ? '+' : '') + n.toFixed(1) + '%'; }
+function pctClass(n){ return (n===undefined || n===null) ? '' : (n > 0 ? 'up' : (n < 0 ? 'down' : '')); }
+function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function sigPills(sigs, details){
+  return '<span class="sigs">' + SIG_ORDER.filter(s => sigs.includes(s)).map(s => {
+    const detail = details[s] || '';
+    const down = s === 'volume' && /Spike Down/.test(detail) ? ' down' : '';
+    const label = s === 'volume' && /Spike Down/.test(detail) ? 'Volume ▼' : (s === 'volume' && /Spike Up/.test(detail) ? 'Volume ▲' : SIG_LABEL[s]);
+    return `<a class="sig s-${s}${down}" href="${SIG_PAGE[s]}" title="${escAttr(SIG_LABEL[s] + (detail ? ' — ' + detail : ''))}">${label}</a>`;
+  }).join('') + '</span>';
+}
+
+let sortKey = 'count', sortDir = -1;
+let currentRows = [];
+function render(){
+  const q = document.getElementById('filterInput').value.trim().toUpperCase();
+  let rows = DATA.filter(([tk,name,sector,count,sigs,mcap]) => {
+    if(!(tk.toUpperCase().includes(q) || (name||'').toUpperCase().includes(q) || sector.toUpperCase().includes(q))) return false;
+    if(activeSigs.size && ![...activeSigs].every(s => sigs.includes(s))) return false;
+    if(activeSectors.size && !activeSectors.has(sector)) return false;
+    if(activeMcapTier){
+      const tier = MCAP_TIERS.find(([l]) => l===activeMcapTier);
+      if(!tier || !tier[1](mcap)) return false;
+    }
+    return true;
+  });
+  const keyIdx = {ticker:0, name:1, sector:2, count:3, mcap:5, price:6, change1d:7};
+  rows.sort((a,b) => {
+    const i = keyIdx[sortKey];
+    let av = a[i], bv = b[i];
+    if(av===null || av===undefined) av = typeof bv === 'string' ? '' : -1e18;
+    if(bv===null || bv===undefined) bv = typeof av === 'string' ? '' : -1e18;
+    if(av<bv) return -1*sortDir;
+    if(av>bv) return 1*sortDir;
+    return sortKey==='count' ? a[0].localeCompare(b[0]) : (b[3]-a[3]);
+  });
+  currentRows = rows;
+  document.getElementById('matBody').innerHTML = rows.map(([tk,name,sector,count,sigs,mcap,price,change1d,blurb,details]) => {
+    const tvUrl = `https://www.tradingview.com/chart/?symbol=ASX:${encodeURIComponent(tk)}`;
+    return `<tr>
+      <td class="tk"><a href="${tvUrl}" target="_blank" rel="noopener noreferrer">${tk}</a></td>
+      <td class="cname colname-desktop">${name || '—'}</td>
+      <td class="colname-desktop">${sector}</td>
+      <td style="text-align:center"><span class="countbadge">${count}</span></td>
+      <td>${sigPills(sigs, details)}</td>
+      <td class="mono colname-desktop" style="text-align:right">${fmtMcap(mcap)}</td>
+      <td class="mono colname-desktop" style="text-align:right">${fmtPrice(price)}</td>
+      <td class="mono ${pctClass(change1d)}" style="text-align:right">${fmtPct(change1d)}</td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--ink-faint);padding:2rem">No new signals ${DATA.length ? 'match these filters' : 'today'}.</td></tr>`;
+  document.getElementById('countLabel').textContent = `${rows.length} of ${DATA.length} tickers`;
+  document.querySelectorAll('#sigchips .commchip').forEach(c => c.classList.toggle('active', activeSigs.has(c.dataset.sig)));
+  document.querySelectorAll('#sectorchips .commchip').forEach(c => c.classList.toggle('active', activeSectors.has(c.dataset.sector)));
+  document.querySelectorAll('#mcapchips .commchip').forEach(c => c.classList.toggle('active', c.dataset.mcaptier===activeMcapTier));
+  document.querySelectorAll('thead th').forEach(th => {
+    th.classList.toggle('active', th.dataset.key===sortKey);
+    th.querySelector('.arrow')?.remove();
+    if(th.dataset.key===sortKey) th.insertAdjacentHTML('beforeend', `<span class="arrow">${sortDir>0?'▲':'▼'}</span>`);
+  });
+}
+document.querySelectorAll('thead th').forEach(th => {
+  th.addEventListener('click', () => {
+    if(!th.dataset.key || th.dataset.key === 'which') return;
+    if(sortKey===th.dataset.key){ sortDir*=-1; } else { sortKey=th.dataset.key; sortDir = ['mcap','count','change1d'].includes(sortKey) ? -1 : 1; }
+    render();
+  });
+});
+sigchips.addEventListener('click', e => {
+  const btn = e.target.closest('.commchip'); if(!btn) return;
+  const s = btn.dataset.sig;
+  if(activeSigs.has(s)) activeSigs.delete(s); else activeSigs.add(s);
+  render();
+});
+sectorchips.addEventListener('click', e => {
+  const btn = e.target.closest('.commchip'); if(!btn) return;
+  const s = btn.dataset.sector;
+  if(activeSectors.has(s)) activeSectors.delete(s); else activeSectors.add(s);
+  render();
+});
+mcapchips.addEventListener('click', e => {
+  const btn = e.target.closest('.commchip'); if(!btn) return;
+  activeMcapTier = (activeMcapTier === btn.dataset.mcaptier) ? '' : btn.dataset.mcaptier;
+  render();
+});
+document.getElementById('filterInput').addEventListener('input', render);
+document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+  activeSigs.clear(); activeSectors.clear(); activeMcapTier = '';
+  document.getElementById('filterInput').value = '';
+  render();
+});
+render();
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const text = currentRows.map(r => `ASX:${r[0]}`).join(',');
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.classList.add('copied');
+    btn.textContent = `✓ Copied ${currentRows.length} tickers`;
+    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = '📋 Copy TradingView list'; }, 1800);
+  });
+});
+document.getElementById('downloadCsvBtn').addEventListener('click', async () => {
+  const esc = v => /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v;
+  const rows = [['Ticker','Company','Sector','NewSignals', ...SIG_ORDER.map(s => SIG_LABEL[s]), 'MarketCap','Price','Change1D'],
+    ...currentRows.map(r => [r[0], r[1]||'', r[2], r[3], ...SIG_ORDER.map(s => r[9][s] !== undefined ? (r[9][s] || 'Y') : ''), r[5] ?? '', r[6] ?? '', r[7] ?? ''])];
+  const csv = rows.map(r => r.map(String).map(esc).join(',')).join('\n');
+  let usedCapability = false;
+  if(typeof window.claude !== 'undefined' && window.claude.use){
+    try{
+      const downloads = await window.claude.use('downloads');
+      if(downloads){ await downloads.save({filename:'nightly-shortlist.csv', data: csv}); usedCapability = true; }
+    }catch(e){}
+  }
+  if(!usedCapability){
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'nightly-shortlist.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+});
+
+const themeBtn = document.getElementById('themeBtn');
+function isLightTheme(){ return document.documentElement.getAttribute('data-theme') !== 'dark'; }
+function applyTheme(t){
+  if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); } else { document.documentElement.removeAttribute('data-theme'); }
+  themeBtn.textContent = isLightTheme() ? '☀️' : '🌙';
+}
+themeBtn.textContent = isLightTheme() ? '☀️' : '🌙';
+themeBtn.addEventListener('click', ()=>{
+  const next = isLightTheme() ? 'dark' : null;
+  applyTheme(next);
+  try{
+    if(next) localStorage.setItem('theme', next);
+    else localStorage.removeItem('theme');
+  }catch(e){}
+});
+
+// Same sticky-header sizing as conviction-stack.html - see the comment there.
+function updateTheadTop(){
+  const nav = document.querySelector('.sitenav');
+  const topbar = document.querySelector('.topbar');
+  let bottom = nav ? nav.getBoundingClientRect().bottom : 0;
+  if (topbar && getComputedStyle(topbar).position === 'sticky') {
+    bottom = Math.max(bottom, topbar.getBoundingClientRect().bottom);
+  }
+  const top = Math.max(0, bottom);
+  document.documentElement.style.setProperty('--thead-top', top + 'px');
+  const tw = document.querySelector('.tablewrap');
+  if (tw) {
+    let trailing = 0;
+    let sib = tw.nextElementSibling;
+    while (sib) { trailing += sib.offsetHeight; sib = sib.nextElementSibling; }
+    const wrap = tw.closest('.wrap') || tw.parentElement;
+    const wrapPadBottom = wrap ? (parseFloat(getComputedStyle(wrap).paddingBottom) || 0) : 0;
+    tw.style.maxHeight = Math.max(200, window.innerHeight - top - trailing - wrapPadBottom - 16) + 'px';
+  }
+}
+updateTheadTop();
+window.addEventListener('resize', updateTheadTop);
+window.addEventListener('load', updateTheadTop);
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(updateTheadTop); }
+</script>
+<style>
+.blurb-tip{position:fixed;z-index:1000;max-width:22rem;padding:.6rem .75rem;background:var(--surface);color:var(--ink);
+  border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:.85rem;line-height:1.45;
+  pointer-events:none;opacity:0;transition:opacity .12s}
+.blurb-tip.show{opacity:1}
+.blurb-tip b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-faint);margin-bottom:.2rem}
+#matBody td.cname{cursor:help}
+.blurb-hint{margin:-.35rem 0 .6rem;font-size:.78rem;color:var(--ink-faint)}
+@media (hover:none){.blurb-hint{display:none}}
+</style>
+<script>
+(function(){
+  const BLURBS = new Map(DATA.map(r => [r[0], r[8] || '']));
+  const NAMES = new Map(DATA.map(r => [r[0], r[1] || '']));
+  const tip = document.createElement('div');
+  tip.className = 'blurb-tip';
+  tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  let timer = null, cell = null;
+  function hide(){ clearTimeout(timer); timer = null; cell = null; tip.classList.remove('show'); }
+  function show(td, tk){
+    const text = BLURBS.get(tk);
+    if(!text) return;
+    tip.innerHTML = '';
+    const head = document.createElement('b');
+    head.textContent = 'ASX:' + tk + (NAMES.get(tk) ? ' · ' + NAMES.get(tk) : '');
+    tip.appendChild(head);
+    tip.appendChild(document.createTextNode(text));
+    const r = td.getBoundingClientRect(), pad = 8;
+    tip.style.left = '0px'; tip.style.top = '0px';
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let top = r.bottom + 6;
+    if(top + h > window.innerHeight - pad) top = Math.max(pad, r.top - h - 6);
+    tip.style.left = Math.min(Math.max(pad, r.left), window.innerWidth - w - pad) + 'px';
+    tip.style.top = top + 'px';
+    tip.classList.add('show');
+  }
+  const controls = document.querySelector('.controls');
+  if(controls){
+    const hint = document.createElement('p');
+    hint.className = 'blurb-hint';
+    hint.textContent = 'ⓘ Hover over a ticker or company name to see what the company does.';
+    controls.insertAdjacentElement('afterend', hint);
+  }
+  const body = document.getElementById('matBody');
+  body.addEventListener('mouseover', e => {
+    const td = e.target.closest('td.tk, td.cname');
+    if(!td || td === cell) return;
+    hide();
+    const a = td.closest('tr').querySelector('td.tk a');
+    if(!a) return;
+    cell = td;
+    timer = setTimeout(() => show(td, a.textContent.trim()), 150);
+  });
+  body.addEventListener('mouseout', e => {
+    if(cell && !cell.contains(e.relatedTarget)) hide();
+  });
+  window.addEventListener('scroll', hide, true);
+  document.addEventListener('click', hide);
+})();
+</script>
