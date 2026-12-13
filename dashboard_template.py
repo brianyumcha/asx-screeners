@@ -256,6 +256,8 @@ try {
   --accent:#9c6b1f; --accent-ink:#fdf8ef; --accent2:#2f6b63; --accent2-ink:#eaf5f2;
   --good:#3f7a2f; --bad:#9c3b2b; --warn:#8a6a1f;
   --text:#2a1f14; --muted:#4a3c28;
+  /* signal-pill hues: dataviz reference categorical slots 1-5, validated vs --card */
+  --sig-1:#2a78d6; --sig-2:#eb6834; --sig-3:#1baf7a; --sig-4:#eda100; --sig-5:#e87ba4;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -263,6 +265,7 @@ try {
     --accent:#e0a63f; --accent-ink:#1c1204; --accent2:#6fc9ba; --accent2-ink:#0a1f1c;
     --good:#8fc97a; --bad:#e2816a; --warn:#e0b86a;
     --text:#f3ecd8; --muted:#cdc2a3;
+    --sig-1:#3987e5; --sig-2:#d95926; --sig-3:#199e70; --sig-4:#c98500; --sig-5:#d55181;
   }
 }
 [data-theme="dark"] {
@@ -270,6 +273,7 @@ try {
   --accent:#e0a63f; --accent-ink:#1c1204; --accent2:#6fc9ba; --accent2-ink:#0a1f1c;
   --good:#8fc97a; --bad:#e2816a; --warn:#e0b86a;
   --text:#f3ecd8; --muted:#cdc2a3;
+  --sig-1:#3987e5; --sig-2:#d95926; --sig-3:#199e70; --sig-4:#c98500; --sig-5:#d55181;
 }
 .themebtn{background:var(--surface);border:1px solid var(--border);color:var(--text);
   width:2.3rem;height:2.3rem;border-radius:50%;cursor:pointer;font-size:1.05rem;
@@ -350,6 +354,17 @@ input[type=text]:focus{border-color:rgba(232,179,85,.4)}
   background:rgba(168,212,145,.12);border:1px solid var(--good);border-radius:999px;padding:.12rem .5rem;white-space:nowrap}
 .callbadge.ta{color:var(--accent2);background:rgba(143,196,219,.12);border-color:var(--accent2)}
 .ticker a{color:inherit;text-decoration:none}
+/* Optional per-card signal pills (card['pills'] = [{text, kind, title}]) -
+   used by the Nightly Shortlist. Colour carries identity; the label carries
+   meaning, so text stays in --text. */
+.sigpills{display:flex;flex-wrap:wrap;gap:.3rem;margin:-.1rem 0 .45rem}
+.sigpill{display:inline-flex;align-items:center;gap:.3rem;font-size:.66rem;font-weight:600;color:var(--text);
+  padding:.12rem .5rem .12rem .4rem;border-radius:999px;border:1px solid var(--pc);white-space:nowrap;cursor:help;
+  background:color-mix(in srgb, var(--pc) 16%, transparent)}
+.sigpill::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--pc)}
+.sigpill.k-hh{--pc:var(--sig-1)} .sigpill.k-breakout{--pc:var(--sig-2)} .sigpill.k-pullback{--pc:var(--sig-3)}
+.sigpill.k-volume{--pc:var(--sig-4)} .sigpill.k-rsi_d,.sigpill.k-rsi_w{--pc:var(--sig-5)}
+td .sigpills{margin:0}
 .ticker a:hover{color:var(--accent2)}
 .chg{font-size:.72rem;font-weight:600}
 .up{color:var(--good)} .dn{color:var(--bad)} .neutral{color:var(--muted)}
@@ -950,6 +965,12 @@ function callBadgesHtml(c) {
   return parts.length ? `<div class="callbadges">${parts.join('')}</div>` : '';
 }
 
+function sigPillsHtml(c) {
+  if (!c.pills || !c.pills.length) return '';
+  return `<div class="sigpills">${c.pills.map(p =>
+    `<span class="sigpill k-${esc(p.kind)}" title="${esc(p.title || '')}">${esc(p.text)}</span>`).join('')}</div>`;
+}
+
 function cardHtml(c) {
   const chgClass = c.change_1d > 0 ? 'up' : c.change_1d < 0 ? 'dn' : 'neutral';
   const chgSign = c.change_1d > 0 ? '+' : '';
@@ -965,6 +986,7 @@ function cardHtml(c) {
     </div>
     ${c.name ? `<div class="company-name">${esc(c.name)}</div>` : ''}
     ${callBadgesHtml(c)}
+    ${sigPillsHtml(c)}
     <div class="chartwrap${c.rsi ? ' withrsi' : ''}"><canvas></canvas></div>
     <div class="statrow">${statsHtml}</div>
     <div class="sectortag">${esc(c.sector)}</div>
@@ -1010,10 +1032,11 @@ function renderTable(visible) {
   const statLabels = visible[0].stats.map(s => s.label);
   const sorted = sortCards(visible, statLabels);
   const hasNames = visible.some(c => c.name);
+  const hasPills = visible.some(c => c.pills && c.pills.length);
 
   const headers = [
     ['ticker', 'Ticker'], ...(hasNames ? [['name', 'Company']] : []), ['sector', 'Sector'], ['price', 'Price'],
-    ['change_1d', '1D Chg'], ['score', 'Score'],
+    ['change_1d', '1D Chg'], ['score', 'Score'], ...(hasPills ? [['pills', 'Signals']] : []),
     ...statLabels.map((l, i) => ['stat' + i, l]),
   ];
   const thead = headers.map(([key, label]) =>
@@ -1032,6 +1055,7 @@ function renderTable(visible) {
       <td>$${c.price.toFixed(c.price < 1 ? 3 : 2)}</td>
       <td class="${chgClass}">${chgSign}${c.change_1d.toFixed(1)}%</td>
       <td>${c.score}</td>
+      ${hasPills ? `<td>${sigPillsHtml(c)}</td>` : ''}
       ${statCells}
     </tr>`;
   }).join('');
