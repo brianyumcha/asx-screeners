@@ -102,6 +102,8 @@ jobs:
         if: steps.gate.outputs.should_run == 'true' && steps.gate.outputs.full_run != 'true'
         run: |
           curl -sf -o asx_breakout_results.html https://brianyumcha.github.io/asx-screeners/pre-breakout.html
+          # || true: doesn't exist live until OBV SCREENER.py's first full run after 2026-12-13
+          curl -sf -o jake_pre_breakout.html https://brianyumcha.github.io/asx-screeners/jake-pre-breakout.html || true
           curl -sf -o asx_pullback_results.html https://brianyumcha.github.io/asx-screeners/pullback.html
           curl -sf -o asx_momentum_results.html https://brianyumcha.github.io/asx-screeners/momentum.html
           curl -sf -o asx_volume_anomaly_results.html https://brianyumcha.github.io/asx-screeners/volume-anomaly.html
@@ -173,6 +175,8 @@ jobs:
           # and every live divergence read as first seen "Today". Guarded
           # because it only exists once that step has run.
           [ -f seen_tickers_reversal.json ] && git add -f seen_tickers_reversal.json || true
+          # Pre-Breakout's base/breakout streaks (Jake keeps seen_tickers.json above).
+          [ -f seen_tickers_base.json ] && git add -f seen_tickers_base.json || true
           git diff --staged --quiet || git commit -m "Update cooldown state"
           for i in 1 2 3; do
             git push && break

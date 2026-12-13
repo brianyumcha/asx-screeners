@@ -1,0 +1,239 @@
+"""Base / breakout detection for the Pre-Breakout screener (OBV SCREENER.py).
+
+Two kinds of base, each ending the same way - a close above the base's
+resistance (the "pivot") on real volume:
+
+  VCP   - Minervini-style volatility contraction inside an existing
+          uptrend: trend template (close > SMA50 > SMA150 > SMA200, SMA200
+          rising, well off the 52w low, near the 52w high), then 2+
+          pullbacks inside the base, each shallower than the last, the
+          final one tight, with volume drying up.
+  Range - a sideways accumulation range, no prior uptrend needed (catches
+          bases after a decline that the VCP trend template rejects):
+          flat, height-capped range of 6 weeks-6 months, price pressing
+          its upper third, more volume on up days than down days.
+
+Both also require accumulation (OBV rising through the base) and price
+within PIVOT_MAX_GAP of the pivot. Status is "setting" (still below the
+pivot) or "breaking" (closed above it today on >= BREAKOUT_VOL_MULT x the
+50-day average volume).
+
+Pure functions over plain lists - no I/O - so it can be run against the
+shared price cache directly for calibration.
+"""
+import math
+
+PIVOT_MAX_GAP = 10.0        # % below the pivot a "setting up" base may sit
+BREAKOUT_VOL_MULT = 1.5     # today's volume vs 50d average for a breakout
+MIN_BASE_BARS = 20          # ~4 weeks
+
+# VCP
+VCP_LOOKBACK = 126          # ~6 months to find the base's pivot high in
+VCP_MIN_BASE_BARS = 15      # ~3 weeks - Minervini's own minimum
+VCP_MIN_REVERSAL = 0.04     # zigzag reversal threshold floor for swing detection...
+VCP_REVERSAL_ATR = 1.5      # ...or this many ATR(20)s, whichever is larger - a
+                            # fixed 3% counted every wiggle as a "contraction"
+                            # (calibration 2026-12-13: depth sequences like
+                            # [9,5,9,8,23,10,5,...] - no base ever looked shrinking)
+VCP_MIN_CONTRACTIONS = 2
+VCP_TOLERANCE = 1.0         # pct points - a contraction may match the previous one
+                            # this closely and still count as "not expanding"
+VCP_MAX_FIRST = 40.0        # % - a deeper first pullback isn't a VCP base
+VCP_MAX_FINAL = 12.0        # % - the last contraction must be tight
+
+# Range
+RANGE_WINDOWS = (120, 90, 60, 45, 30)   # longest qualifying window wins
+RANGE_MIN_HEIGHT = 6.0      # % - flatter than this is a pinned stock (e.g. under a
+                            # takeover offer, CWY at 1.7%), not an accumulation range
+RANGE_MAX_HEIGHT = 30.0     # % from range low to range high...
+RANGE_MAX_HEIGHT_ATR = 8.0  # ...or this many ATR(20)s, whichever is larger - a flat
+                            # 30% rejected most small caps, whose normal daily range
+                            # alone is 5-10% (383 of ~1000 liquid names at calibration)
+RANGE_MAX_DRIFT = 10.0      # % - regression drift across the window ("flat")
+RANGE_MIN_POSITION = 0.67   # close in the top third of the range
+RANGE_MIN_UPDOWN_VOL = 1.1  # up-day volume / down-day volume
+
+
+def sma(xs, n, end=None):
+    end = len(xs) if end is None else end
+    if end < n:
+        return None
+    return sum(xs[end - n:end]) / n
+
+
+def slope(xs):
+    n = len(xs)
+    if n < 2:
+        return 0.0
+    xm, ym = (n - 1) / 2, sum(xs) / n
+    den = sum((i - xm) ** 2 for i in range(n))
+    return sum((i - xm) * (xs[i] - ym) for i in range(n)) / den if den else 0.0
+
+
+def obv_series(closes, volumes):
+    out = [0.0]
+    for i in range(1, len(closes)):
+        d = closes[i] - closes[i - 1]
+        out.append(out[-1] + (volumes[i] if d > 0 else -volumes[i] if d < 0 else 0))
+    return out
+
+
+def atr_pct(closes, highs, lows, n=20):
+    """Average true range over the last n bars, as % of the last close."""
+    if len(closes) < n + 1:
+        return 0.0
+    trs = [max(highs[i] - lows[i], abs(highs[i] - closes[i - 1]), abs(lows[i] - closes[i - 1]))
+           for i in range(len(closes) - n, len(closes))]
+    return sum(trs) / n / closes[-1] * 100 if closes[-1] else 0.0
+
+
+def contractions(highs, lows, start, end, rev=VCP_MIN_REVERSAL):
+    """Zigzag over bars [start, end) beginning at the pivot high (start).
+    Returns the depth (%) of each successive pullback - the last entry is
+    the contraction still in progress if price hasn't reversed up out of it."""
+    depths = []
+    swing_high = highs[start]
+    swing_low = swing_high
+    falling = True
+    for i in range(start + 1, end):
+        if falling:
+            if lows[i] < swing_low:
+                swing_low = lows[i]
+            elif highs[i] >= swing_low * (1 + rev):
+                depths.append((swing_high - swing_low) / swing_high * 100)
+                falling, swing_high = False, highs[i]
+        else:
+            if highs[i] > swing_high:
+                swing_high = highs[i]
+            elif lows[i] <= swing_high * (1 - rev):
+                falling, swing_low = True, lows[i]
+    if falling and swing_low < swing_high:
+        depths.append((swing_high - swing_low) / swing_high * 100)
+    return depths
+
+
+def _status(closes, volumes, pivot):
+    """'breaking' / 'setting' / None (above pivot without volume, or too far below)."""
+    price = closes[-1]
+    vol50 = sma(volumes, 50, len(volumes) - 1) or 0
+    vol_mult = volumes[-1] / vol50 if vol50 else 0
+    if price > pivot:
+        return ("breaking", 0.0, vol_mult) if vol_mult >= BREAKOUT_VOL_MULT else (None, 0.0, vol_mult)
+    gap = (pivot - price) / pivot * 100
+    return ("setting", gap, vol_mult) if gap <= PIVOT_MAX_GAP else (None, gap, vol_mult)
+
+
+def detect_vcp(closes, highs, lows, volumes):
+    n = len(closes)
+    if n < 221:
+        return None
+    price = closes[-1]
+    s50, s150, s200 = sma(closes, 50), sma(closes, 150), sma(closes, 200)
+    s200_prev = sma(closes, 200, n - 20)
+    if not (price > s50 > s150 > s200 and s200 > s200_prev):
+        return None
+    lo52, hi52 = min(lows[-252:]), max(highs[-252:])
+    if price < lo52 * 1.3 or price < hi52 * 0.75:
+        return None
+
+    # Pivot = highest high of the lookback, excluding today (so a breakout
+    # today is measured against the base it's leaving).
+    lb_start = max(0, n - 1 - VCP_LOOKBACK)
+    pivot_idx = max(range(lb_start, n - 1), key=lambda i: highs[i])
+    base_bars = (n - 1) - pivot_idx
+    if base_bars < VCP_MIN_BASE_BARS:
+        return None
+    pivot = highs[pivot_idx]
+
+    rev = max(VCP_MIN_REVERSAL, VCP_REVERSAL_ATR * atr_pct(closes, highs, lows) / 100)
+    all_depths = contractions(highs, lows, pivot_idx, n - 1, rev)
+    # The VCP is the latest run of non-expanding contractions (a base can
+    # have an untidy left side) - walk back from the most recent one.
+    depths = all_depths[-1:]
+    for d in reversed(all_depths[:-1]):
+        if d + VCP_TOLERANCE < depths[0]:
+            break
+        depths.insert(0, d)
+    if len(depths) < VCP_MIN_CONTRACTIONS:
+        return None
+    if depths[0] > VCP_MAX_FIRST or depths[-1] > VCP_MAX_FINAL:
+        return None
+    if depths[-1] > depths[0] * 0.75:
+        return None   # no real contraction from first to last
+
+    status, gap, vol_mult = _status(closes, volumes, pivot)
+    if not status:
+        return None
+    # Accumulation on the right side of the base only - a VCP opens with
+    # its deepest pullback, so OBV measured from the pivot falls by
+    # construction even when buyers are absorbing supply into the last
+    # contractions (calibration: KGN 25/19/15/8%, SHV, CGS, EVT all failed
+    # a whole-base OBV check despite textbook shapes).
+    obv = obv_series(closes, volumes)
+    if slope(obv[max(pivot_idx, n - 30):n]) <= 0:
+        return None
+    return {"setup": "vcp", "status": status, "pivot": pivot, "gap_pct": gap,
+            "vol_mult": vol_mult, "base_bars": base_bars,
+            "depths": [round(d, 1) for d in depths], "base_start": pivot_idx}
+
+
+def detect_range(closes, highs, lows, volumes):
+    n = len(closes)
+    max_height = max(RANGE_MAX_HEIGHT, RANGE_MAX_HEIGHT_ATR * atr_pct(closes, highs, lows))
+    for w in RANGE_WINDOWS:
+        if n < w + 2:
+            continue
+        a, b = n - 1 - w, n - 1            # window excludes today
+        hi, lo = max(highs[a:b]), min(lows[a:b])
+        if lo <= 0:
+            continue
+        height = (hi - lo) / lo * 100
+        if height > max_height or height < RANGE_MIN_HEIGHT:
+            continue
+        mid = (hi + lo) / 2
+        drift = abs(slope(closes[a:b]) * w) / mid * 100
+        if drift > RANGE_MAX_DRIFT:
+            continue
+        status, gap, vol_mult = _status(closes, volumes, hi)
+        if not status:
+            continue
+        position = (closes[-1] - lo) / (hi - lo) if hi > lo else 0
+        if status == "setting" and position < RANGE_MIN_POSITION:
+            continue
+        up = sum(volumes[i] for i in range(a + 1, b) if closes[i] > closes[i - 1])
+        down = sum(volumes[i] for i in range(a + 1, b) if closes[i] < closes[i - 1])
+        if down and up / down < RANGE_MIN_UPDOWN_VOL:
+            continue
+        obv = obv_series(closes, volumes)
+        if slope(obv[a:n]) <= 0:
+            continue
+        return {"setup": "range", "status": status, "pivot": hi, "gap_pct": gap,
+                "vol_mult": vol_mult, "base_bars": w, "height_pct": round(height, 1),
+                "updown_vol": round(up / down, 2) if down else None, "base_start": a}
+    return None
+
+
+def detect(closes, highs, lows, volumes):
+    """VCP takes precedence when both match - it's the more specific read."""
+    return detect_vcp(closes, highs, lows, volumes) or detect_range(closes, highs, lows, volumes)
+
+
+def score(res, closes, volumes):
+    """0-100: accumulation (OBV slope vs its noise over the base), volume
+    dry-up (last 10d vs 50d average), and tightness (closeness to pivot, or
+    breakout volume on a breakout day)."""
+    n = len(closes)
+    obv = obv_series(closes, volumes)
+    seg = obv[res["base_start"]:n]
+    mean = sum(seg) / len(seg)
+    sd = math.sqrt(sum((v - mean) ** 2 for v in seg) / len(seg)) or 1
+    obv_part = 40 * max(0.0, min(1.0, slope(seg) * len(seg) / sd / 4))
+    v10, v50 = sma(volumes, 10, n - 1), sma(volumes, 50, n - 1)
+    dry = v10 / v50 if v50 else 1
+    dry_part = 30 * max(0.0, min(1.0, (1.2 - dry) / 0.7))
+    if res["status"] == "breaking":
+        tight_part = 30 * max(0.0, min(1.0, (res["vol_mult"] - 1) / 2))
+    else:
+        tight_part = 30 * max(0.0, min(1.0, 1 - res["gap_pct"] / PIVOT_MAX_GAP))
+    res["dryup"] = round(dry, 2)
+    return round(obv_part + dry_part + tight_part)

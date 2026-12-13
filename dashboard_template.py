@@ -668,7 +668,7 @@ const SIGNAL_LABELS = {
   earnings_growth: 'Earnings/Revenue growth',
   // Nightly Shortlist's per-screener signals (build_nightly_shortlist.py)
   hh: 'Higher-High',
-  breakout: 'Pre-Breakout (OBV)',
+  breakout: 'Pre-Breakout (base)',
   pullback: 'Pullback',
   volume: 'Volume anomaly',
   rsi_d: 'RSI divergence (D)',

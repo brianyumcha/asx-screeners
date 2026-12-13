@@ -107,6 +107,7 @@ PAGES = {
     "morning-brief-icon-maskable-192.png": ["morning-brief-icon-maskable-192.png"],
     "morning-brief-icon-maskable-512.png": ["morning-brief-icon-maskable-512.png"],
     "pre-breakout.html": ["asx_breakout_results.html", "pre-breakout.html"],
+    "jake-pre-breakout.html": ["jake_pre_breakout.html", "jake-pre-breakout.html"],
     "pullback.html": ["asx_pullback_results.html", "pullback.html"],
     "momentum.html": ["asx_momentum_results.html", "momentum.html"],
     "higher-high.html": ["asx_hh_results.html", "higher-high.html"],

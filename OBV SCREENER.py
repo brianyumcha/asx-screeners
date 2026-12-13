@@ -4,20 +4,26 @@ ASX Pre-Breakout Screener
 Scans every listed ASX stock for stocks that are quietly building strength
 BEFORE they break out — not stocks already breaking out.
 
-Criteria (a stock must pass ALL of these):
-  1. Rising OBV over the last 30 trading days (same slope-based logic as
-     the original OBV screener, just widened to a 30-day window)
-  2. Price has NOT broken the high of the previous 30 trading days
-  3. RSI (14-period) between 45 and 70
-  4. Price above the 20-day SMA
-  5. Price above the 50-day SMA
-  6. Price >= 5 cents
-  7. Market cap >= $50 million
-  8. 30-day average daily volume >= 50,000 shares
+Rebuilt 2026-12-13 around actual bases (see base_setup.py for the rules
+and their calibration notes). A ticker qualifies as one of two setups:
 
-Note: distance to the 30-day high (gap_pct) is NOT a screening criterion —
-it's calculated purely as an output column so you can sort/rank results
-by how "tight" the setup is after the fact.
+  VCP   - trend template (close > SMA50 > SMA150 > SMA200, SMA200 rising,
+          30%+ off the 52w low, within 25% of the 52w high) and 2+
+          contractions inside the base, each no deeper than the last, the
+          final one <= 12%; OBV rising over the base's right side.
+  Range - flat, height-capped sideways range of 30-120 sessions (no prior
+          uptrend needed), price in its top third, more volume on up days
+          than down days, OBV rising through the range.
+
+Both need price within 10% under the base's high (the pivot) - status
+"Setting up" - or a close above it today on 1.5x+ the 50-day average volume
+- status "Breaking out". Plus the liquidity floors: price >= 5c, market
+cap >= $50M, 30-day median volume >= 50,000.
+
+The previous criteria (rising 30d OBV, below the 30-day high, 8+ sessions
+since the 60-day peak, RSI 45-70, above SMA20/50) still run on the same
+scan, unchanged, and publish to the unlinked jake-pre-breakout.html page
+(_legacy_criteria below; its streaks stay in seen_tickers.json).
 
 Nothing is ever hidden: every stock that qualifies shows up every run,
 tagged with a "Since" stat (how many trading days it's been continuously
@@ -55,6 +61,7 @@ import yfinance as yf
 import openpyxl  # required by pandas to read .xlsx files (Market Index ticker list)
 import pdfplumber  # required to read a locally-supplied ASX company list PDF
 
+import base_setup
 import price_cache
 import rs_utils
 
@@ -99,7 +106,8 @@ MIN_UNIVERSE_FOR_CHECK = 500
 # Avoids re-showing a stock you already reviewed recently. A ticker only gets
 # logged here if it actually appeared in your RESULTS (i.e. passed every
 # criterion) - not just because the script looked at it while scanning.
-HISTORY_FILENAME = 'seen_tickers.json'
+HISTORY_FILENAME = 'seen_tickers_base.json'      # new base/breakout criteria
+LEGACY_HISTORY_FILENAME = 'seen_tickers.json'    # Jake Pre-Breakout (old criteria) - kept so its streaks carry on
 
 # ─── GET ASX TICKER LIST ──────────────────────────────────────────────────────
 
@@ -488,6 +496,70 @@ def calc_sma(closes, period):
 
 # ─── ANALYSE A SINGLE STOCK ───────────────────────────────────────────────────
 
+def _legacy_criteria(closes, highs, volumes, obv_days, lookback_days):
+    """The pre-2026-12-13 Pre-Breakout rules, verbatim - now published as the
+    unlinked Jake Pre-Breakout page. Returns its metrics, or None if the
+    ticker doesn't pass."""
+    price = closes[-1]
+    # ── Criterion: Rising OBV over 30 days ────────────────────────────
+    obv = calc_obv(closes, volumes)
+    obv_window = obv[-obv_days:]
+    obv_slope = linear_slope(obv_window)
+    if obv_slope <= 0:
+        return None
+
+    score = obv_score(obv, closes, window=obv_days)
+
+    # ── Criterion: Price has NOT broken the 30-day high ──────────────
+    n_day_high = max(highs[-(lookback_days + 1):-1])
+    if price >= n_day_high:
+        return None
+
+    gap_pct = (n_day_high - price) / n_day_high * 100  # info column only
+
+    # ── Criterion: at least MIN_DAYS_SINCE_PEAK sessions since the
+    # prior advance's own high - confirms an actual pause/base is
+    # forming, not a stock still making fresh highs every few days.
+    # The check above only asks "is price under its 30-day high right
+    # now," which a stock satisfies the instant it pulls back even
+    # one cent the day after printing that high - true of a name
+    # that broke out violently days ago just as much as one that's
+    # been quietly basing for weeks. This looks further back
+    # (PEAK_LOOKBACK_DAYS, long enough to span the prior advance into
+    # the base) and requires real time to have passed since that
+    # peak, not just a down day or two.
+    peak_window = highs[-PEAK_LOOKBACK_DAYS:]
+    peak_idx = max(range(len(peak_window)), key=lambda i: peak_window[i])
+    days_since_peak = len(peak_window) - 1 - peak_idx
+    if days_since_peak < MIN_DAYS_SINCE_PEAK:
+        return None
+
+    # ── Criterion: RSI between 45 and 70 ──────────────────────────────
+    rsi = calc_rsi(closes, period=RSI_PERIOD)
+    if rsi is None or not (RSI_MIN <= rsi <= RSI_MAX):
+        return None
+
+    # ── Criterion: price above 20-day and 50-day SMA ──────────────────
+    sma20 = calc_sma(closes, SMA_SHORT)
+    sma50 = calc_sma(closes, SMA_LONG)
+    if sma20 is None or sma50 is None:
+        return None
+    if price <= sma20 or price <= sma50:
+        return None
+
+    obv_chg_pct = (obv_window[-1] - obv_window[0]) / (abs(obv_window[0]) + 1) * 100
+    return {
+        'obv_score':    score,
+        'obv_chg_pct':  round(obv_chg_pct, 1),
+        'rsi':          round(rsi, 1),
+        'sma20':        round(sma20, 4),
+        'sma50':        round(sma50, 4),
+        'thirty_day_high': round(n_day_high, 4),
+        'gap_pct':      round(gap_pct, 2),
+        'days_since_peak': days_since_peak,
+    }
+
+
 def analyse_ticker(ticker_raw, ticker_frame, obv_days=OBV_DAYS, lookback_days=LOOKBACK_DAYS, latest_date=None, sector_map=None, name_map=None):
     """
     Apply screening criteria to an already-fetched price_cache frame (see
@@ -561,50 +633,10 @@ def analyse_ticker(ticker_raw, ticker_frame, obv_days=OBV_DAYS, lookback_days=LO
         if median_vol < MIN_AVG_VOLUME:
             return None
 
-        # ── Criterion: Rising OBV over 30 days ────────────────────────────
-        obv = calc_obv(closes, volumes)
-        obv_window = obv[-obv_days:]
-        obv_slope = linear_slope(obv_window)
-        if obv_slope <= 0:
-            return None
-
-        score = obv_score(obv, closes, window=obv_days)
-
-        # ── Criterion: Price has NOT broken the 30-day high ──────────────
-        n_day_high = max(highs[-(lookback_days + 1):-1])
-        if price >= n_day_high:
-            return None
-
-        gap_pct = (n_day_high - price) / n_day_high * 100  # info column only
-
-        # ── Criterion: at least MIN_DAYS_SINCE_PEAK sessions since the
-        # prior advance's own high - confirms an actual pause/base is
-        # forming, not a stock still making fresh highs every few days.
-        # The check above only asks "is price under its 30-day high right
-        # now," which a stock satisfies the instant it pulls back even
-        # one cent the day after printing that high - true of a name
-        # that broke out violently days ago just as much as one that's
-        # been quietly basing for weeks. This looks further back
-        # (PEAK_LOOKBACK_DAYS, long enough to span the prior advance into
-        # the base) and requires real time to have passed since that
-        # peak, not just a down day or two.
-        peak_window = highs[-PEAK_LOOKBACK_DAYS:]
-        peak_idx = max(range(len(peak_window)), key=lambda i: peak_window[i])
-        days_since_peak = len(peak_window) - 1 - peak_idx
-        if days_since_peak < MIN_DAYS_SINCE_PEAK:
-            return None
-
-        # ── Criterion: RSI between 45 and 70 ──────────────────────────────
-        rsi = calc_rsi(closes, period=RSI_PERIOD)
-        if rsi is None or not (RSI_MIN <= rsi <= RSI_MAX):
-            return None
-
-        # ── Criterion: price above 20-day and 50-day SMA ──────────────────
-        sma20 = calc_sma(closes, SMA_SHORT)
-        sma50 = calc_sma(closes, SMA_LONG)
-        if sma20 is None or sma50 is None:
-            return None
-        if price <= sma20 or price <= sma50:
+        # ── Setups: new base/breakout read, and the old criteria (Jake) ───
+        base = base_setup.detect(closes, highs, lows, volumes)
+        legacy = _legacy_criteria(closes, highs, volumes, obv_days, lookback_days)
+        if not base and not legacy:
             return None
 
         # ── Extra info metrics ─────────────────────────────────────────────
@@ -614,8 +646,6 @@ def analyse_ticker(ticker_raw, ticker_frame, obv_days=OBV_DAYS, lookback_days=LO
         vol_today = volumes[-1]
         vol_avg20 = sum(volumes[-20:]) / min(20, len(volumes))
         vol_ratio = vol_today / (vol_avg20 + 1)
-
-        obv_chg_pct = (obv_window[-1] - obv_window[0]) / (abs(obv_window[0]) + 1) * 100
 
         # Prefer the bulk SeaBee-derived sector map (already fetched once for
         # the whole universe, keyed by clean GICS-style sector names via
@@ -638,21 +668,13 @@ def analyse_ticker(ticker_raw, ticker_frame, obv_days=OBV_DAYS, lookback_days=LO
 
         trim = slice(-CHART_TRIM_BARS, None)
 
-        return {
+        common = {
             'ticker':       sym,
             'name':         name,
             'sector':       sector,
             'price':        round(price, 4),
             'market_cap':   int(market_cap) if market_cap else 0,
             'change_1d':    round(change_1d, 2),
-            'obv_score':    score,
-            'obv_chg_pct':  round(obv_chg_pct, 1),
-            'rsi':          round(rsi, 1),
-            'sma20':        round(sma20, 4),
-            'sma50':        round(sma50, 4),
-            'thirty_day_high': round(n_day_high, 4),
-            'gap_pct':      round(gap_pct, 2),
-            'days_since_peak': days_since_peak,
             'vol_ratio':    round(vol_ratio, 2),
             'avg_vol':      int(avg_vol),
             'dates':        dates[trim],
@@ -662,6 +684,26 @@ def analyse_ticker(ticker_raw, ticker_frame, obv_days=OBV_DAYS, lookback_days=LO
             'closes':       [round(v, 4) for v in closes[trim]],
             'volumes':      [int(v) for v in volumes[trim]],
         }
+        new_res = None
+        if base:
+            new_res = dict(common)
+            new_res.update({
+                'setup':      base['setup'],
+                'status':     base['status'],
+                'score':      base_setup.score(base, closes, volumes),
+                'pivot':      round(base['pivot'], 4),
+                'gap_pct':    round(base['gap_pct'], 2),
+                'vol_mult':   round(base['vol_mult'], 2),
+                'base_bars':  base['base_bars'],
+                'depths':     base.get('depths'),
+                'height_pct': base.get('height_pct'),
+                'dryup':      base.get('dryup'),
+            })
+        legacy_res = None
+        if legacy:
+            legacy_res = dict(common)
+            legacy_res.update(legacy)
+        return {'new': new_res, 'legacy': legacy_res}
 
     except Exception:
         return None
@@ -691,7 +733,8 @@ def run_scan(tickers, obv_days=OBV_DAYS, workers=DEFAULT_WORKERS, sector_map=Non
     latest_date = cache["date"].max() if not cache.empty else None
     print(f"   Cache refresh done in {time.time()-t0:.1f}s  |  Fresh this run: {fetched_ok}/{total}  |  Usable overall: {usable}/{total}")
 
-    results = []
+    results = []          # new base/breakout criteria
+    legacy_results = []   # Jake Pre-Breakout (old criteria)
     failed = 0
     done = 0
     t1 = time.time()
@@ -707,8 +750,13 @@ def run_scan(tickers, obv_days=OBV_DAYS, workers=DEFAULT_WORKERS, sector_map=Non
             try:
                 res = fut.result()
                 if res:
-                    results.append(res)
-                    flag = f"  ✅ {tick:8s}  score={res['obv_score']:3d}  rsi={res['rsi']:5.1f}  gap={res['gap_pct']:5.1f}%"
+                    if res['new']:
+                        results.append(res['new'])
+                    if res['legacy']:
+                        legacy_results.append(res['legacy'])
+                    n = res['new']
+                    flag = (f"  ✅ {tick:8s}  {n['setup']:5s} {n['status']:8s} score={n['score']:3d}  gap={n['gap_pct']:5.1f}%"
+                            if n else f"  ·  {tick} (Jake only)")
                 else:
                     flag = f"  ·  {tick}"
             except Exception as e:
@@ -729,8 +777,8 @@ def run_scan(tickers, obv_days=OBV_DAYS, workers=DEFAULT_WORKERS, sector_map=Non
                 time.sleep(RATE_LIMIT_SLEEP)
 
     print(f"\n\n✅ Scan complete in {time.time()-t0:.1f}s")
-    print(f"   Scanned: {total}  |  Signals: {len(results)}  |  Got real data: {fetched_ok}  |  Failed: {failed}")
-    return results, usable, cache, index_series
+    print(f"   Scanned: {total}  |  Signals: {len(results)} (Jake: {len(legacy_results)})  |  Got real data: {fetched_ok}  |  Failed: {failed}")
+    return results, legacy_results, usable, cache, index_series
 
 
 # ─── RS LEADERS (RS line new high, price not yet - the Traderlion RS dot) ─────
@@ -872,52 +920,95 @@ def build_rs_leaders_section_html(results, lookback_days, lookback_weeks):
 # shared with PULLBACK SCREENER.py. This just adapts this screener's result
 # dicts into the shared card schema.
 
+def _since(r):
+    first_seen_date = datetime.strptime(r['first_seen'], '%Y-%m-%d').date()
+    days_flagging = _weekdays_between(first_seen_date, date.today())
+    since_label = 'Today' if days_flagging == 0 else f'{days_flagging}d'
+    return since_label, int(datetime.combine(first_seen_date, datetime.min.time()).timestamp())
+
+
+def _base_card(r, badges):
+    since_label, first_seen_ts = _since(r)
+    b = badges.get(r['ticker'], {})
+    if r['setup'] == 'vcp':
+        setup = 'VCP ' + '/'.join(f"{d:.0f}" for d in r['depths']) + '%'
+    else:
+        setup = f"Range {r['height_pct']:.0f}% · {r['base_bars']}d"
+    if r['status'] == 'breaking':
+        status, status_cls = f"Breaking out {r['vol_mult']:.1f}× vol", 'stat-good'
+    else:
+        status, status_cls = f"{r['gap_pct']:.1f}% below pivot", ''
+    return {
+        'ticker': r['ticker'], 'name': r['name'], 'sector': r['sector'],
+        'market_cap': r['market_cap'], 'price': r['price'], 'change_1d': r['change_1d'],
+        'score': r['score'],
+        'setup': r['setup'], 'status': r['status'],   # flat fields for the extra_facets filters
+        'fa_badge': b.get('fa'), 'ta_badge': b.get('ta'),
+        'first_seen_ts': first_seen_ts,
+        'stats': [
+            {'label': 'Setup', 'value': setup},
+            {'label': 'Status', 'value': status, 'cls': status_cls},
+            {'label': 'Dry-up', 'value': f"{r['dryup']:.2f}×" if r.get('dryup') is not None else '—'},
+            {'label': 'Since', 'value': since_label},
+        ],
+        'dates': r['dates'], 'opens': r['opens'], 'highs': r['highs'],
+        'lows': r['lows'], 'closes': r['closes'], 'volumes': r['volumes'],
+    }
+
+
+def _legacy_card(r, badges):
+    since_label, first_seen_ts = _since(r)
+    b = badges.get(r['ticker'], {})
+    return {
+        'ticker': r['ticker'], 'name': r['name'], 'sector': r['sector'],
+        'market_cap': r['market_cap'], 'price': r['price'], 'change_1d': r['change_1d'],
+        'score': r['obv_score'],
+        'fa_badge': b.get('fa'), 'ta_badge': b.get('ta'),
+        'first_seen_ts': first_seen_ts,
+        'stats': [
+            {'label': 'RSI', 'value': f"{r['rsi']:.0f}"},
+            {'label': 'Gap', 'value': f"{r['gap_pct']:.1f}%"},
+            {'label': 'Vol', 'value': f"{r['vol_ratio']:.1f}×"},
+            {'label': 'Since', 'value': since_label},
+        ],
+        'dates': r['dates'], 'opens': r['opens'], 'highs': r['highs'],
+        'lows': r['lows'], 'closes': r['closes'], 'volumes': r['volumes'],
+    }
+
+
 def build_html_report(results, total_scanned, out_path, rs_leaders=None):
     from dashboard_template import render_dashboard_html
     from call_badges import load_call_badges
 
     badges = load_call_badges()
-
-    def to_card(r):
-        first_seen_date = datetime.strptime(r['first_seen'], '%Y-%m-%d').date()
-        days_flagging = _weekdays_between(first_seen_date, date.today())
-        since_label = 'Today' if days_flagging == 0 else f'{days_flagging}d'
-        first_seen_ts = int(datetime.combine(first_seen_date, datetime.min.time()).timestamp())
-        b = badges.get(r['ticker'], {})
-        return {
-            'ticker': r['ticker'],
-            'name': r['name'],
-            'sector': r['sector'],
-            'market_cap': r['market_cap'],
-            'price': r['price'],
-            'change_1d': r['change_1d'],
-            'score': r['obv_score'],
-            'fa_badge': b.get('fa'),
-            'ta_badge': b.get('ta'),
-            'first_seen_ts': first_seen_ts,
-            'stats': [
-                {'label': 'RSI', 'value': f"{r['rsi']:.0f}"},
-                {'label': 'Gap', 'value': f"{r['gap_pct']:.1f}%"},
-                {'label': 'Vol', 'value': f"{r['vol_ratio']:.1f}×"},
-                {'label': 'Since', 'value': since_label},
-            ],
-            'dates': r['dates'], 'opens': r['opens'], 'highs': r['highs'],
-            'lows': r['lows'], 'closes': r['closes'], 'volumes': r['volumes'],
-        }
-
     render_dashboard_html(
-        cards=[to_card(r) for r in results],
+        cards=[_base_card(r, badges) for r in results],
         total_scanned=total_scanned,
         title='📈 ASX Pre-Breakout Screener',
-        subtitle='OBV rising over 30d · price below its 30-day high · 8+ sessions since the 60-day peak (confirms an actual pause, not a recent spike) · RSI 45-70 · price above SMA20 &amp; SMA50.',
+        subtitle=('Stocks in a real base just under resistance, or breaking out of one on volume. '
+                  '<b>VCP</b>: uptrend + shrinking pullbacks (depths shown, e.g. 25/19/15/8%). '
+                  '<b>Range</b>: flat accumulation range (height · length), price in its top third. '
+                  'Both need OBV rising and price within 10% of the pivot - or a close above it on 1.5×+ volume.'),
         footer_note=(
             'ASX Pre-Breakout Screener · Data via Yahoo Finance (yfinance), ticker universe via SeaBee/Market Index<br>'
-            'Criteria: rising OBV (30d) AND price below 30-day high AND RSI 45-70 AND price above 20d &amp; 50d SMA '
-            'AND price ≥ $0.05 AND market cap ≥ $50M AND 30d avg volume ≥ 50,000.'
+            'VCP: close &gt; SMA50 &gt; SMA150 &gt; SMA200 (200 rising), 30%+ off the 52w low, within 25% of the 52w high; '
+            '2+ contractions in the base, none deeper than the one before, first ≤ 40%, last ≤ 12%; OBV rising over the last 30 sessions. '
+            'Range: 30-120 sessions, 6%+ tall and no taller than 30% (or 8 ATRs for volatile names), &lt; 10% drift, '
+            'top third of the range, up-day volume ≥ 1.1× down-day volume, OBV rising. '
+            'Dry-up = last 10 sessions\' volume vs the 50-day average (lower = quieter base). '
+            'Score = OBV accumulation (40) + volume dry-up (30) + closeness to pivot / breakout volume (30). '
+            'Floors: price ≥ $0.05, market cap ≥ $50M, 30d median volume ≥ 50,000. '
+            'The previous criteria live on at <a href="jake-pre-breakout.html">Jake Pre-Breakout</a>.'
         ),
         out_path=out_path + '.html',
         default_sort_key='first_seen_ts',
         default_sort_dir=-1,
+        extra_facets=[
+            {'key': 'setup', 'label': 'Setup', 'all_label': 'All setups',
+             'options': [['vcp', 'VCP'], ['range', 'Range']]},
+            {'key': 'status', 'label': 'Status', 'all_label': 'Any status',
+             'options': [['setting', 'Setting up'], ['breaking', 'Breaking out']]},
+        ],
     )
 
     if rs_leaders is not None:
@@ -930,6 +1021,30 @@ def build_html_report(results, total_scanned, out_path, rs_leaders=None):
             f.write(html)
 
     print(f"  📄 HTML report → {out_path}.html")
+
+
+def build_jake_html_report(results, total_scanned, out_path):
+    """The pre-2026-12-13 Pre-Breakout page, unchanged criteria - unlinked
+    from the nav, reachable from the new page's footer."""
+    from dashboard_template import render_dashboard_html
+    from call_badges import load_call_badges
+
+    badges = load_call_badges()
+    render_dashboard_html(
+        cards=[_legacy_card(r, badges) for r in results],
+        total_scanned=total_scanned,
+        title='📈 Jake Pre-Breakout',
+        subtitle='OBV rising over 30d · price below its 30-day high · 8+ sessions since the 60-day peak (confirms an actual pause, not a recent spike) · RSI 45-70 · price above SMA20 &amp; SMA50.',
+        footer_note=(
+            'Jake Pre-Breakout - the original Pre-Breakout criteria, kept as-is · Data via Yahoo Finance (yfinance)<br>'
+            'Criteria: rising OBV (30d) AND price below 30-day high AND 8+ sessions since the 60-day high AND RSI 45-70 '
+            'AND price above 20d &amp; 50d SMA AND price ≥ $0.05 AND market cap ≥ $50M AND 30d median volume ≥ 50,000.'
+        ),
+        out_path=out_path + '.html',
+        default_sort_key='first_seen_ts',
+        default_sort_dir=-1,
+    )
+    print(f"  📄 Jake HTML report → {out_path}.html")
 
 
 def build_csv(results, out_path):
@@ -992,11 +1107,11 @@ def _weekdays_between(d1, d2):
     return days
 
 
-def load_seen_history():
+def load_seen_history(filename=HISTORY_FILENAME):
     """Load the {ticker: {first_seen, last_seen}} history from disk.
     Returns {} if the file doesn't exist yet (e.g. first ever run) or
     can't be read."""
-    path = os.path.join(SCRIPT_DIR, HISTORY_FILENAME)
+    path = os.path.join(SCRIPT_DIR, filename)
     if not os.path.isfile(path):
         return {}
     try:
@@ -1004,17 +1119,17 @@ def load_seen_history():
             data = json.load(f)
         return data if isinstance(data, dict) else {}
     except Exception as e:
-        print(f"  ⚠ Could not read {HISTORY_FILENAME}, starting fresh: {e}")
+        print(f"  ⚠ Could not read {filename}, starting fresh: {e}")
         return {}
 
 
-def save_seen_history(history):
-    path = os.path.join(SCRIPT_DIR, HISTORY_FILENAME)
+def save_seen_history(history, filename=HISTORY_FILENAME):
+    path = os.path.join(SCRIPT_DIR, filename)
     try:
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(history, f, indent=2, sort_keys=True)
     except Exception as e:
-        print(f"  ⚠ Could not save {HISTORY_FILENAME}: {e}")
+        print(f"  ⚠ Could not save {filename}: {e}")
 
 
 def apply_streaks(history, results, gap_days=STREAK_GAP_DAYS):
@@ -1072,7 +1187,7 @@ def main():
     print("  ASX PRE-BREAKOUT SCREENER")
     print("=" * 60)
     print(f"  Filters: price ≥ ${args.min_price:.2f}  |  mkt cap ≥ ${args.min_mcap/1e6:.0f}M  |  avg vol ≥ {args.min_vol:,}")
-    print(f"  Criteria: OBV rising ({args.days}d) · below {args.days}d high · RSI {RSI_MIN}-{RSI_MAX} · price > 20d & 50d SMA")
+    print("  Criteria: VCP or accumulation-range base, within 10% of pivot or breaking out on volume (see base_setup.py)")
 
     if args.tickers:
         tickers = [t.strip().upper() for t in args.tickers.split(',') if t.strip()]
@@ -1080,7 +1195,7 @@ def main():
     else:
         tickers = get_asx_tickers()
 
-    results, usable, cache, index_series = run_scan(tickers, obv_days=args.days, workers=args.workers, sector_map=get_sector_map(), name_map=get_name_map())
+    results, legacy_results, usable, cache, index_series = run_scan(tickers, obv_days=args.days, workers=args.workers, sector_map=get_sector_map(), name_map=get_name_map())
 
     # Circuit breaker: on a full-universe run, if the shared price cache
     # doesn't have usable data for most of the universe - whether from
@@ -1097,22 +1212,25 @@ def main():
                   f"cached yet. Aborting WITHOUT writing a report, so the last good one stays live.")
             sys.exit(1)
 
-    history = load_seen_history()
+    history = load_seen_history(HISTORY_FILENAME)
     history = apply_streaks(history, results)
-    save_seen_history(history)
+    save_seen_history(history, HISTORY_FILENAME)
+    legacy_history = load_seen_history(LEGACY_HISTORY_FILENAME)
+    legacy_history = apply_streaks(legacy_history, legacy_results)
+    save_seen_history(legacy_history, LEGACY_HISTORY_FILENAME)
 
     # Most-recently-flagged setups first (today's new signals ahead of ones
     # that have been building for days), score descending as the tiebreak
     # within same-day cohorts - matches the page's default "Recency" sort.
-    results.sort(key=lambda x: (x['first_seen'], x['obv_score']), reverse=True)
+    results.sort(key=lambda x: (x['first_seen'], x['score']), reverse=True)
+    legacy_results.sort(key=lambda x: (x['first_seen'], x['obv_score']), reverse=True)
 
     if results:
         print(f"\n{'─'*60}")
         print(f"  MOST RECENT SIGNALS\n")
-        print(f"  {'TICKER':<8} {'SCORE':>5} {'RSI':>5} {'GAP%':>6}")
-        print(f"  {'─'*8} {'─'*5} {'─'*5} {'─'*6}")
+        print(f"  {'TICKER':<8} {'SETUP':<6} {'STATUS':<9} {'SCORE':>5} {'GAP%':>6}")
         for r in results[:20]:
-            print(f"  {r['ticker']:<8} {r['obv_score']:>5} {r['rsi']:>5.1f} {r['gap_pct']:>5.1f}%")
+            print(f"  {r['ticker']:<8} {r['setup']:<6} {r['status']:<9} {r['score']:>5} {r['gap_pct']:>5.1f}%")
         if len(results) > 20:
             print(f"  ... and {len(results)-20} more in the report")
 
@@ -1133,6 +1251,11 @@ def main():
         build_html_report(results, len(tickers), out_base, rs_leaders)
     except Exception as e:
         print(f"  ⚠ HTML save error: {e}")
+
+    try:
+        build_jake_html_report(legacy_results, len(tickers), os.path.join(SCRIPT_DIR, 'jake_pre_breakout'))
+    except Exception as e:
+        print(f"  ⚠ Jake HTML save error: {e}")
 
     try:
         build_csv(results, out_base)

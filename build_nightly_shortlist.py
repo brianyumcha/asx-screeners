@@ -6,7 +6,8 @@ Signals (each screener's own definition, read from the result files this
 same scan.yml run just wrote - no extra network calls):
   - hh: Higher-High fired on the daily timeframe this run (hh_daily). A
     fresh new-high event by definition, so it's new every day it fires.
-  - breakout: OBV pre-breakout screener (asx_breakout_results.html).
+  - breakout: Pre-Breakout base screener - VCP or accumulation range, setting
+    up under its pivot or breaking out on volume (asx_breakout_results.html).
   - pullback: Pullback / Zag Zone screener (asx_pullback_results.html).
   - volume: Volume anomaly screener (asx_volume_anomaly_results.html).
   - rsi_d / rsi_w: bullish (regular) RSI divergence, daily / weekly
@@ -130,7 +131,7 @@ def main():
             elif key == "pullback":
                 sig, detail = key, f"{stat(c, 'Retrace')}"
             else:
-                sig, detail = key, f"{stat(c, 'Gap')} off high"
+                sig, detail = key, f"{stat(c, 'Setup')} · {stat(c, 'Status')}"
             get(c)["sigs"][sig] = detail
             counts[sig] = counts.get(sig, 0) + 1
 
@@ -173,11 +174,11 @@ def main():
         total_scanned=len(cards),
         title="Nightly Shortlist",
         subtitle=("Every ticker with a <b>new</b> signal today on the after-close screeners — "
-                  "Higher-High, Pre-Breakout (OBV), Pullback, Volume Anomaly and bullish RSI "
+                  "Higher-High, Pre-Breakout (VCP / range base), Pullback, Volume Anomaly and bullish RSI "
                   "divergence (daily / weekly). Score = signals fired × 20."),
         footer_note=("\"New\" = the ticker's streak on that screener started today; names that have "
                      "been sitting on a list are left out. HH: fresh daily Higher-High (tier, and "
-                     "whether OBV confirmed). Breakout: OBV pre-breakout (gap below its high). "
+                     "whether OBV confirmed). Breakout: Pre-Breakout base (VCP pullback depths or range height/length, and pivot status). "
                      "Pullback: in the 38.2–61.8% zone (retrace %). Volume: relative-volume anomaly "
                      "(▲ up / ▼ down day). RSI D/W: regular bullish RSI divergence, daily/weekly "
                      "(RSI gap). Pullback's own hidden-divergence check is a different signal. "
