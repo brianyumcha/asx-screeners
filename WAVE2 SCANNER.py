@@ -21,6 +21,32 @@ hit, is dropped entirely - "Wave 2 scanner" should mean "still live right
 now", not "here's what would have worked last month" (that's what the
 backtest is for).
 
+Third state, added 2026-12-09 - "Divergence bottom":
+  A looser, rules-based wave 2 bottom modelled on Jake's Discord screener
+  (watchlist posted 1 Dec 2026, 44 tickers). Jake's description: a 5-wave
+  move up on the weekly over the last ~24 months, a minimum % gain from
+  the bottom, a rule on how far price has retraced from the top, then a
+  bullish divergence on the daily. We reverse-engineered his thresholds
+  by measuring his 44 tickers against the whole ASX on the cached data
+  as of 1 Dec 2026 (see DIV_* constants below for the result). What his
+  names had in common:
+    - market cap >= ~$110m (every one of them)
+    - close-basis gain bottom -> top of 100%+ (median ~460%)
+    - deepest pullback since the top = 50-95% of the move (median ~78%),
+      so deeper than the 61.8% "golden" level and well past 78.6% at times
+    - top made at least ~2 months ago (median ~8 months)
+    - daily RSI went below 30 at some point since the top (all 44)
+    - price >10% below its 200-day SMA (median -31%)
+    - 30 of 44 were Materials (lithium, gold, rare earths - the 2025 run)
+  The strict zigzag 5-wave count above only matched ~20% of his list, so
+  his "5 waves" is effectively enforced by the gain/retrace rules rather
+  than a strict count - which is what this state does too.
+  Fit on 1 Dec 2026: 68 hits, 26 of Jake's 43 scorable tickers (60%
+  recall, 38% precision). His exact divergence definition isn't public;
+  ours is the window version below, which separated his picks from
+  look-alikes best of the 4 definitions tested. A ticker that already
+  has a strict Triggered/Forming setup isn't repeated here.
+
 Reuses the site's existing shared infrastructure: price_cache.py (same
 warm OHLCV cache as HH/OBV/Pullback), HH SCREENER.py's get_asx_universe()
 and liquidity constants (dynamically imported - see build_insider_index.py
@@ -53,6 +79,23 @@ TRIGGER_FRESHNESS_DAYS = 10
 
 HISTORY_PERIOD = "2y"  # enough room for a multi-month impulse + correction
 DEFAULT_WORKERS = 15
+
+# "Divergence bottom" rules - reverse-engineered from Jake's watchlist
+# (see docstring). All price measures are close-basis.
+DIV_LOOKBACK_BARS = 504          # ~24 months of daily bars
+DIV_MIN_BARS = 300               # need most of that window to judge the move
+DIV_MIN_MCAP = 100_000_000       # every one of Jake's names was >= ~$110m
+DIV_MIN_GAIN = 1.00              # bottom -> top close gain of 100%+
+DIV_RETRACE_MIN = 0.50           # deepest close since the top, as a fraction of the move
+DIV_RETRACE_MAX = 0.95           # must stay above the start of the move
+DIV_MIN_BARS_SINCE_TOP = 30
+DIV_RSI_LEN = 14
+DIV_RSI_OVERSOLD = 30            # RSI must have gone below this since the top
+DIV_MAX_VS_SMA200 = -0.10        # price at least 10% below its 200-day SMA
+DIV_RECENT_DAYS = 5              # divergence must show on one of the last 5 trading days
+DIV_RECENT_BARS = 10             # "recent" low window
+DIV_PRIOR_BARS = 30              # "prior" low window, immediately before the recent one
+DIV_EQUAL_LOW_TOL = 0.01         # recent low may be up to 1% above the prior low
 
 
 def zigzag(dates, closes, pct):
@@ -197,6 +240,82 @@ def find_current_setup(df, pct):
     }
 
 
+def rsi_series(closes, n=DIV_RSI_LEN):
+    """Wilder RSI (same smoothing TradingView uses)."""
+    delta = closes.diff()
+    up = delta.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    down = (-delta.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / down)
+
+
+def find_divergence_bottom(df):
+    """Jake-style wave 2 bottom: big prior run, deep pullback, oversold RSI
+    since the top, price well below its 200-day SMA, and a fresh daily
+    bullish RSI divergence. Returns a result dict or None."""
+    if len(df) < DIV_MIN_BARS:
+        return None
+    rsi_full = rsi_series(df['close'])
+    sma200 = df['close'].tail(200).mean()
+    offset = max(len(df) - DIV_LOOKBACK_BARS, 0)
+    d = df.iloc[offset:].reset_index(drop=True)
+    r = rsi_full.iloc[offset:].reset_index(drop=True)
+    c, lows = d['close'], d['low']
+    n = len(d)
+
+    top_i = int(c.idxmax())
+    top = float(c[top_i])
+    bot_i = int(c[:top_i + 1].idxmin())
+    bot = float(c[bot_i])
+    if bot <= 0 or top <= bot:
+        return None
+    gain = top / bot - 1
+    since_top = c[top_i:]
+    low_i = int(since_top.idxmin())
+    retrace = (top - float(c[low_i])) / (top - bot)
+    bars_since_top = n - 1 - top_i
+    price = float(c.iloc[-1])
+    vs_sma200 = price / sma200 - 1
+
+    if gain < DIV_MIN_GAIN:
+        return None
+    if not (DIV_RETRACE_MIN <= retrace <= DIV_RETRACE_MAX):
+        return None
+    if bars_since_top < DIV_MIN_BARS_SINCE_TOP:
+        return None
+    if r[top_i:].min() >= DIV_RSI_OVERSOLD:
+        return None
+    if vs_sma200 > DIV_MAX_VS_SMA200:
+        return None
+
+    # Window divergence: the last DIV_RECENT_BARS made an equal/lower low than
+    # the DIV_PRIOR_BARS before them, while RSI's low was higher. Checked as at
+    # each of the last DIV_RECENT_DAYS days.
+    div_day = None
+    span = DIV_RECENT_BARS + DIV_PRIOR_BARS
+    for end in range(n - DIV_RECENT_DAYS, n):
+        if end - span + 1 < 0:
+            continue
+        recent = slice(end - DIV_RECENT_BARS + 1, end + 1)
+        prior = slice(end - span + 1, end - DIV_RECENT_BARS + 1)
+        if (lows[recent].min() <= lows[prior].min() * (1 + DIV_EQUAL_LOW_TOL)
+                and r[recent].min() > r[prior].min()):
+            div_day = end
+    if div_day is None:
+        return None
+
+    return {
+        'state': 'Divergence', 'p0_idx': bot_i + offset,
+        'wave_points': [
+            {'idx': bot_i + offset, 'price': bot, 'label': '0'},
+            {'idx': top_i + offset, 'price': top, 'label': '5'},
+            {'idx': low_i + offset, 'price': float(c[low_i]), 'label': '2?'},
+        ],
+        'gain_pct': float(gain * 100), 'retrace_pct': float(retrace * 100),
+        'rsi_now': float(r.iloc[-1]), 'vs_sma200_pct': float(vs_sma200 * 100),
+        'div_date': str(d['date'][div_day])[:10],
+    }
+
+
 def main():
     sys.path.insert(0, ".")
     spec = importlib.util.spec_from_file_location("hh", "HH SCREENER.py")
@@ -211,7 +330,7 @@ def main():
     cache, fetched_ok, total = price_cache.refresh_cache(tickers, workers=DEFAULT_WORKERS, max_history=HISTORY_PERIOD)
     print(f"Cache refresh: {fetched_ok}/{total} fresh this run")
 
-    forming, triggered = [], []
+    forming, triggered, divergence = [], [], []
     t0 = time.time()
     for i, t in enumerate(tickers, 1):
         u = universe[t]
@@ -229,6 +348,8 @@ def main():
             continue
 
         result = find_current_setup(df, ZIGZAG_PCT)
+        if result is None and mcap >= DIV_MIN_MCAP:
+            result = find_divergence_bottom(df)
         if result is None:
             continue
 
@@ -255,18 +376,21 @@ def main():
         card_base.update(result)
         if result['state'] == 'Forming':
             forming.append(card_base)
+        elif result['state'] == 'Divergence':
+            divergence.append(card_base)
         else:
             triggered.append(card_base)
 
         if i % 200 == 0:
             print(f"  ...{i}/{len(tickers)} scanned ({time.time()-t0:.0f}s) - "
-                  f"{len(triggered)} triggered, {len(forming)} forming")
+                  f"{len(triggered)} triggered, {len(forming)} forming, {len(divergence)} divergence")
 
-    print(f"Done: {len(triggered)} triggered, {len(forming)} forming (of {len(tickers)} scanned).")
-    build_html_report(triggered, forming, len(tickers))
+    print(f"Done: {len(triggered)} triggered, {len(forming)} forming, "
+          f"{len(divergence)} divergence bottoms (of {len(tickers)} scanned).")
+    build_html_report(triggered, forming, len(tickers), divergence)
 
 
-def build_html_report(triggered, forming, total_scanned):
+def build_html_report(triggered, forming, total_scanned, divergence=()):
     from dashboard_template import render_dashboard_html
     from call_badges import load_call_badges
 
@@ -278,6 +402,12 @@ def build_html_report(triggered, forming, total_scanned):
                 {'label': 'Retrace', 'value': f"{r['retrace_pct']:.1f}%"},
                 {'label': 'R now', 'value': f"{r['current_r']:.1f}R"},
                 {'label': 'Since', 'value': f"{r['days_since_trigger']}d"},
+            ]
+        elif r['state'] == 'Divergence':
+            stats = [
+                {'label': 'Retrace', 'value': f"{r['retrace_pct']:.1f}%"},
+                {'label': 'Prior run', 'value': f"+{r['gain_pct']:.0f}%"},
+                {'label': 'RSI', 'value': f"{r['rsi_now']:.0f}"},
             ]
         else:
             stats = [
@@ -301,10 +431,17 @@ def build_html_report(triggered, forming, total_scanned):
     # a live signal is more actionable right now than a watchlist item.
     triggered_cards = [to_card(r, round(80 + min(max(r['current_r'], 0), 3) * 6)) for r in triggered]
     forming_cards = [to_card(r, round(max(40 - min(r['dist_to_trigger_pct'], 20) * 1.5, 5))) for r in forming]
+    # Divergence bottoms sit between the two bands: looser structure than a
+    # validated Forming setup, but a fresh divergence is a live signal. Closer
+    # to a 61.8-78.6% retrace ranks higher.
+    divergence_cards = [
+        to_card(r, round(60 - min(abs(r['retrace_pct'] - 70), 25)))
+        for r in divergence
+    ]
 
     build_date = datetime.date.today().strftime("%-d %b %Y")
     render_dashboard_html(
-        cards=triggered_cards + forming_cards,
+        cards=triggered_cards + divergence_cards + forming_cards,
         total_scanned=total_scanned,
         title='🌊 ASX Wave 2 Scanner',
         subtitle='ASX stocks currently in a validated Elliott Wave 2 pullback - a real 5-wave impulse '
@@ -315,7 +452,11 @@ def build_html_report(triggered, forming, total_scanned):
             'wave 5 makes a new high past wave 3), then an ABC correction (C beyond A) retracing 38.2%-78.6% of the impulse. '
             '"Triggered" = price closed back above the ABC\'s point-C high within '
             'the last 10 trading days and hasn\'t hit the stop (point-C low) since. "Forming" = the setup is valid but hasn\'t triggered yet - a '
-            'watchlist, not a signal. Backtested on real ASX data with a thin-but-real edge (~28-35% win rate vs a 25% breakeven for the 3R target '
+            'watchlist, not a signal. "Divergence bottom" = a looser rule set reverse-engineered from Jake\'s Discord screener: '
+            'market cap $100m+, a 100%+ run bottom to top within ~24 months, a 50-95% pullback of that run with the top 30+ days ago, '
+            'RSI below 30 at some point since the top, price 10%+ below its 200-day SMA, and a daily bullish RSI divergence '
+            '(last 10 days\' low at or below the prior 30 days\' low, RSI\'s low higher) on one of the last 5 trading days. '
+            'The strict setups are backtested on real ASX data with a thin-but-real edge (~28-35% win rate vs a 25% breakeven for the 3R target '
             'used here) - not financial advice, and this scanner is not yet linked from site navigation while it\'s being reviewed.'
         ),
         out_path="wave2-scanner.html",
