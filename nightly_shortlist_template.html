@@ -1,0 +1,443 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nightly Shortlist</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<script>
+try {
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#f6f2e4; --surface:#efe6d0; --surface2:#e7dab8; --border:#b9a173;
+  --ink:#2a1f14; --ink-soft:#4a3c28; --ink-faint:#7a6b4f;
+  --accent:#9c2f47; --accent-ink:#fdf0f3;
+  --nav-accent:#9c6b1f;
+  --accent2:#2f6b63; --accent2-ink:#eaf5f2;
+  --good:#3f7a2f; --good-bg:#dfe8cf;
+  --warn:#8a6a1f; --warn-bg:#ecdfc0;
+  --bad:#9c3b2b; --bad-bg:#ecd3cb;
+  --shadow: 0 1px 2px rgba(20,18,9,.06), 0 4px 16px rgba(20,18,9,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#1a1510; --surface:#221f1a; --surface2:#2b2721; --border:#4a443a;
+  --ink:#f3ecd8; --ink-soft:#cdc2a3; --ink-faint:#8f8468;
+  --accent:#e8748f; --accent-ink:#2a0a11;
+  --nav-accent:#e0a63f;
+  --accent2:#6fc9ba; --accent2-ink:#0a1f1c;
+  --good:#8fc97a; --good-bg:#263019;
+  --warn:#e0b86a; --warn-bg:#332a1a;
+  --bad:#e2816a; --bad-bg:#3d2420;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.55}
+html,body{overflow-x:clip}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 1.5rem 4rem}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;text-wrap:balance;color:var(--ink)}
+h1{font-size:2.2rem;letter-spacing:-.01em;margin:0 0 .2rem}
+h2{font-size:1.15rem;margin:0 0 .5rem}
+p{color:var(--ink-soft)}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem;flex-wrap:wrap;gap:1rem}
+@media (min-width:641px){
+  .topbar{position:sticky;top:65px;z-index:400;background:var(--bg);padding:.9rem 0 .7rem;border-bottom:1px solid var(--border)}
+}
+.topbar-right{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;flex:none;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.5rem .6rem}
+.themebtn{border:1px solid var(--border);background:var(--surface);color:var(--ink);width:2.3rem;height:2.3rem;border-radius:50%;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex:none}
+.copybtn{background:var(--surface);border:1px solid var(--border);color:var(--ink);font-size:.72rem;padding:.5rem .9rem;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:.4rem;white-space:nowrap;height:fit-content}
+.copybtn:hover{border-color:var(--accent)}
+.copybtn.copied{border-color:var(--accent);color:var(--accent)}
+.subtitle{color:var(--ink-faint);font-size:.92rem;margin:.3rem 0 0;max-width:60rem}
+.session{font-size:.78rem;color:var(--ink-faint);margin:.6rem 0 1.1rem;letter-spacing:.03em}
+.notice{background:var(--warn-bg);border:1px solid var(--border);border-radius:4px;
+  padding:.7rem .9rem;font-size:.78rem;color:var(--ink-soft);margin-bottom:1rem;line-height:1.6}
+
+.chipsection{margin-top:1.3rem}
+.chipsection h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);font-weight:700;margin-bottom:.6rem}
+.chipgrid{display:flex;flex-wrap:wrap;gap:1.1rem 2.2rem;margin-top:1.3rem}
+.chipgrid .chipsection{margin-top:0;flex:1 1 200px;min-width:180px}
+.divider{border:none;border-top:1px solid var(--border);margin:1.4rem 0}
+.commchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.commchip{font-size:.78rem;border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:.35rem .75rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.commchip:hover{border-color:var(--accent);color:var(--accent)}
+.commchip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.commchip .cnt{opacity:.7;font-size:.85em}
+
+.controls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .7rem}
+.controls input{background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:.5rem .7rem;font-size:.85rem;width:20rem}
+.controls input:focus{outline:none;border-color:var(--accent2)}
+.controls .hint{font-size:.78rem;color:var(--ink-faint);margin-left:auto}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);max-height:calc(100vh - 2rem);position:sticky;top:var(--thead-top, 65px);z-index:3}
+table{width:100%;border-collapse:collapse;font-size:.8rem;background:var(--surface)}
+thead th{position:sticky;top:0;background:var(--surface2);text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);padding:.55rem .7rem;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--border);user-select:none;z-index:2}
+thead th:hover{color:var(--accent)}
+thead th.active{color:var(--accent2)}
+thead th .arrow{font-size:.65rem;margin-left:.15rem}
+th[data-tip]{cursor:help;border-bottom:1px dotted var(--ink-faint)}
+th[data-tip]::after{
+  content:attr(data-tip);position:absolute;top:100%;margin-top:.4rem;left:0;
+  background:var(--ink);color:var(--bg);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:.7rem;font-weight:400;text-transform:none;letter-spacing:normal;
+  padding:.45rem .65rem;border-radius:6px;line-height:1.4;
+  white-space:normal;width:max-content;max-width:240px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .05s ease;z-index:10;
+  box-shadow:0 4px 14px rgba(0,0,0,.35)}
+th[data-tip]:hover::after{opacity:1;visibility:visible}
+tbody td{padding:.4rem .7rem;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+.tk{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.tk a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--ink-faint)}
+.tk a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.cname{color:var(--ink-soft);max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.countbadge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;
+  padding:.15rem .55rem;border-radius:99px;background:var(--accent);color:var(--accent-ink)}
+.sigicons{font-size:.95rem;letter-spacing:.15em;cursor:help}
+.sigs{display:flex;flex-wrap:wrap;gap:.3rem}
+.sig{display:inline-block;text-decoration:none;font-size:.74rem;font-weight:600;padding:.12rem .5rem;border-radius:99px;border:1px solid var(--border);background:var(--surface2);color:var(--ink);cursor:help;white-space:nowrap}
+.sig.s-hh{background:var(--good-bg);color:var(--good);border-color:transparent}
+.sig.s-rsi_d,.sig.s-rsi_w{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.sig.s-volume{background:var(--surface);}
+.sig.down{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.up{color:var(--good)}
+.down{color:var(--bad)}
+.colname-mobile{display:none}
+
+footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--ink-faint)}
+
+@media (max-width:900px){
+  .cname, .colname-desktop{display:none}
+}
+@media (max-width:640px){h1{font-size:1.8rem}}
+.sitenav{position:sticky;top:0;z-index:500;display:flex;align-items:center;gap:1.4rem;
+  background:var(--card, var(--surface2, var(--surface)));border-bottom:1px solid var(--border);
+  padding:.7rem 1.1rem;margin-bottom:1.5rem;font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.navicon{display:block;flex:none;width:42px;height:42px;border-radius:8px}
+.sitenav-brand{display:flex;flex-direction:column;gap:.05rem}
+.sitenav-brand .brand-main{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:700;
+  letter-spacing:.02em;color:var(--nav-accent);white-space:nowrap;text-decoration:none}
+.sitenav-brand .brand-tag{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.62rem;
+  color:var(--ink-faint, var(--muted, #8b95a3));white-space:nowrap;text-decoration:none}
+.sitenav-brand:hover{opacity:.8}
+.sitenav-divider{width:1px;height:1.3rem;background:var(--border);flex:none}
+.sitenav-links{display:flex;gap:.2rem}
+.sitenav-drop{position:relative}
+.sitenav-toggle{background:transparent;border:none;color:var(--text, var(--ink));
+  font-family:inherit;font-size:.8rem;padding:.5rem .65rem;border-radius:6px;cursor:pointer;
+  display:flex;align-items:center;gap:.3rem}
+.sitenav-toggle:hover,.sitenav-drop.open .sitenav-toggle{background:var(--bg);color:var(--nav-accent)}
+.sitenav-caret{font-size:.85rem;opacity:1;color:var(--nav-accent);display:inline-block;
+  transition:transform .15s ease}
+.sitenav-drop:hover .sitenav-caret,.sitenav-drop.open .sitenav-caret{transform:rotate(180deg)}
+.sitenav-menu{position:absolute;top:100%;left:0;margin-top:.3rem;min-width:190px;
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);padding:.3rem;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .12s ease,transform .12s ease,visibility .12s}
+.sitenav-drop:hover .sitenav-menu,.sitenav-drop.open .sitenav-menu{
+  opacity:1;visibility:visible;transform:translateY(0)}
+.sitenav-menu a{display:block;padding:.5rem .6rem;border-radius:6px;font-size:.78rem;
+  color:var(--text, var(--ink));text-decoration:none;white-space:nowrap}
+.sitenav-menu a:hover{background:var(--bg);color:var(--nav-accent)}
+.sitenav-menu a.active{color:var(--nav-accent);font-weight:600}
+.sitenav-toggle.active{background:var(--bg);color:var(--nav-accent)}
+.navburger{display:none;background:transparent;border:1px solid var(--border);color:var(--text, var(--ink));
+  width:2.1rem;height:2.1rem;border-radius:6px;cursor:pointer;font-size:1rem;
+  align-items:center;justify-content:center;flex:none;margin-left:auto}
+.navburger:hover{border-color:var(--nav-accent);color:var(--nav-accent)}
+.cart-egg{font-size:1.15rem;display:flex;align-items:center;padding:0 .3rem;text-decoration:none;opacity:.75;filter:grayscale(.3)}
+.cart-egg:hover{opacity:1;filter:none;transform:scale(1.15)}
+@media (max-width:640px){
+  .sitenav{padding:.5rem .7rem;gap:.5rem .7rem;flex-wrap:wrap}
+  .sitenav-brand{font-size:.7rem}
+  .sitenav-toggle{font-size:.74rem;padding:.45rem .5rem}
+  .sitenav-menu{min-width:170px}
+  .navburger{display:flex}
+  .sitenav-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:.15rem;margin-top:.4rem}
+  .sitenav.menu-open .sitenav-links{display:flex}
+  .sitenav-drop{width:100%}
+  .sitenav-toggle{width:100%}
+  .sitenav-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;
+    border:none;background:transparent;margin-top:0;padding:0 0 0 .8rem;
+    max-height:0;overflow:hidden;transition:max-height .15s ease}
+  .sitenav-drop.open .sitenav-menu{max-height:220px;padding-top:.2rem;padding-bottom:.2rem}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<<<NAV_HTML>>>
+
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>🌙 Nightly Shortlist</h1>
+      <div class="subtitle">Every ticker that gave a <b>new</b> signal today on the after-close screeners — Higher-High, Pre-Breakout (OBV), Pullback, Volume Anomaly and bullish RSI divergence (daily / weekly). Ranked by how many fired at once.</div>
+    </div>
+    <div class="topbar-right">
+      <button class="copybtn" id="copyBtn">📋 Copy TradingView list</button>
+      <button class="copybtn" id="downloadCsvBtn">⬇ Download CSV</button>
+      <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
+    </div>
+  </div>
+  <div class="session">Built after the close on <<<BUILD_DATE>>> — for the next session.</div>
+
+  <div class="notice">"New" means the ticker's streak on that screener started today; names that have been sitting on a list for days are left out. Each signal keeps its own definition — hover a pill for its numbers. Not financial advice.</div>
+
+  <div class="chipgrid">
+    <div class="chipsection">
+      <h2>📡 Signal</h2>
+      <div class="commchips" id="sigchips"></div>
+    </div>
+    <div class="chipsection">
+      <h2>💰 Market cap</h2>
+      <div class="commchips" id="mcapchips"></div>
+    </div>
+  </div>
+
+  <div class="chipsection">
+    <h2>🏷️ Sector</h2>
+    <div class="commchips" id="sectorchips"></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="controls">
+    <input type="text" id="filterInput" placeholder="Search ticker, name or sector…">
+    <button class="commchip" id="clearFiltersBtn">✕ Clear all filters</button>
+    <span class="hint" id="countLabel"></span>
+  </div>
+
+  <div class="tablewrap">
+    <table id="matTable">
+      <thead>
+        <tr>
+          <th data-key="ticker">Ticker</th>
+          <th data-key="name" class="colname-desktop">Company</th>
+          <th data-key="sector" class="colname-desktop">Sector</th>
+          <th data-key="count" style="text-align:center">#</th>
+          <th data-key="which">New signals today</th>
+          <th data-key="mcap" class="colname-desktop" style="text-align:right">Market Cap</th>
+          <th data-key="price" class="colname-desktop" style="text-align:right">Price</th>
+          <th data-key="change1d" style="text-align:right">1D %</th>
+        </tr>
+      </thead>
+      <tbody id="matBody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    HH: a fresh daily Higher-High trigger this session (tier = how significant a high; "OBV confirms" = OBV also made a new high). Breakout: passed the OBV Pre-Breakout screener. Pullback: in the 38.2–61.8% retracement zone of a prior impulse. Volume: relative volume anomaly (direction shown). RSI Div D/W: a live bullish RSI divergence on the daily / weekly chart. Each comes straight from that screener's own page on this site.
+  </footer>
+</div>
+
+<script>
+const DATA = [
+<<<FULL_DATA>>>
+];
+
+const SIG_ORDER = ['hh','breakout','pullback','volume','rsi_d','rsi_w'];
+const SIG_LABEL = {hh:'HH', breakout:'Breakout', pullback:'Pullback', volume:'Volume', rsi_d:'RSI Div D', rsi_w:'RSI Div W'};
+const SIG_PAGE = {hh:'higher-high.html', breakout:'pre-breakout.html', pullback:'pullback.html', volume:'volume-anomaly.html', rsi_d:'reversal-rsi.html', rsi_w:'reversal-rsi.html'};
+
+const sigCounts = {};
+DATA.forEach(r => r[4].forEach(s => { sigCounts[s] = (sigCounts[s] || 0) + 1; }));
+const sigchips = document.getElementById('sigchips');
+sigchips.innerHTML = SIG_ORDER.map(s => `<button class="commchip" data-sig="${s}"><span>${SIG_LABEL[s]}</span><span class="cnt">${sigCounts[s] || 0}</span></button>`).join('');
+const activeSigs = new Set();
+
+const sectorCounts = {};
+DATA.forEach(r => { sectorCounts[r[2]] = (sectorCounts[r[2]] || 0) + 1; });
+const sectorchips = document.getElementById('sectorchips');
+sectorchips.innerHTML = Object.entries(sectorCounts).sort((a,b) => a[0].localeCompare(b[0]))
+  .map(([label,count]) => `<button class="commchip" data-sector="${label}"><span>${label}</span><span class="cnt">${count}</span></button>`).join('');
+const activeSectors = new Set();
+
+const MCAP_TIERS = [
+  ['Micro (<$10M)', v => v != null && v < 10e6],
+  ['Small ($10-100M)', v => v != null && v >= 10e6 && v < 100e6],
+  ['Mid ($100M-1B)', v => v != null && v >= 100e6 && v < 1e9],
+  ['Large ($1B+)', v => v != null && v >= 1e9],
+];
+const mcapchips = document.getElementById('mcapchips');
+mcapchips.innerHTML = MCAP_TIERS.map(([label]) => `<button class="commchip" data-mcaptier="${label}"><span>${label}</span></button>`).join('');
+let activeMcapTier = '';
+
+function fmtMcap(n){
+  if(n===undefined || n===null) return '—';
+  if(n>=1e9) return '$'+(n/1e9).toFixed(2)+'B';
+  if(n>=1e6) return '$'+(n/1e6).toFixed(1)+'M';
+  if(n>=1e3) return '$'+(n/1e3).toFixed(0)+'K';
+  return '$'+n;
+}
+function fmtPrice(n){ return (n===undefined || n===null) ? '—' : '$' + n.toFixed(n < 1 ? 3 : 2); }
+function fmtPct(n){ return (n===undefined || n===null) ? '—' : (n>0 ? '+' : '') + n.toFixed(1) + '%'; }
+function pctClass(n){ return (n===undefined || n===null) ? '' : (n > 0 ? 'up' : (n < 0 ? 'down' : '')); }
+function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function sigPills(sigs, details){
+  return '<span class="sigs">' + SIG_ORDER.filter(s => sigs.includes(s)).map(s => {
+    const detail = details[s] || '';
+    const down = s === 'volume' && /Spike Down/.test(detail) ? ' down' : '';
+    const label = s === 'volume' && /Spike Down/.test(detail) ? 'Volume ▼' : (s === 'volume' && /Spike Up/.test(detail) ? 'Volume ▲' : SIG_LABEL[s]);
+    return `<a class="sig s-${s}${down}" href="${SIG_PAGE[s]}" title="${escAttr(SIG_LABEL[s] + (detail ? ' — ' + detail : ''))}">${label}</a>`;
+  }).join('') + '</span>';
+}
+
+let sortKey = 'count', sortDir = -1;
+let currentRows = [];
+function render(){
+  const q = document.getElementById('filterInput').value.trim().toUpperCase();
+  let rows = DATA.filter(([tk,name,sector,count,sigs,mcap]) => {
+    if(!(tk.toUpperCase().includes(q) || (name||'').toUpperCase().includes(q) || sector.toUpperCase().includes(q))) return false;
+    if(activeSigs.size && ![...activeSigs].every(s => sigs.includes(s))) return false;
+    if(activeSectors.size && !activeSectors.has(sector)) return false;
+    if(activeMcapTier){
+      const tier = MCAP_TIERS.find(([l]) => l===activeMcapTier);
+      if(!tier || !tier[1](mcap)) return false;
+    }
+    return true;
+  });
+  const keyIdx = {ticker:0, name:1, sector:2, count:3, mcap:5, price:6, change1d:7};
+  rows.sort((a,b) => {
+    const i = keyIdx[sortKey];
+    let av = a[i], bv = b[i];
+    if(av===null || av===undefined) av = typeof bv === 'string' ? '' : -1e18;
+    if(bv===null || bv===undefined) bv = typeof av === 'string' ? '' : -1e18;
+    if(av<bv) return -1*sortDir;
+    if(av>bv) return 1*sortDir;
+    return sortKey==='count' ? a[0].localeCompare(b[0]) : (b[3]-a[3]);
+  });
+  currentRows = rows;
+  document.getElementById('matBody').innerHTML = rows.map(([tk,name,sector,count,sigs,mcap,price,change1d,blurb,details]) => {
+    const tvUrl = `https://www.tradingview.com/chart/?symbol=ASX:${encodeURIComponent(tk)}`;
+    return `<tr>
+      <td class="tk"><a href="${tvUrl}" target="_blank" rel="noopener noreferrer">${tk}</a></td>
+      <td class="cname colname-desktop">${name || '—'}</td>
+      <td class="colname-desktop">${sector}</td>
+      <td style="text-align:center"><span class="countbadge">${count}</span></td>
+      <td>${sigPills(sigs, details)}</td>
+      <td class="mono colname-desktop" style="text-align:right">${fmtMcap(mcap)}</td>
+      <td class="mono colname-desktop" style="text-align:right">${fmtPrice(price)}</td>
+      <td class="mono ${pctClass(change1d)}" style="text-align:right">${fmtPct(change1d)}</td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--ink-faint);padding:2rem">No new signals ${DATA.length ? 'match these filters' : 'today'}.</td></tr>`;
+  document.getElementById('countLabel').textContent = `${rows.length} of ${DATA.length} tickers`;
+  document.querySelectorAll('#sigchips .commchip').forEach(c => c.classList.toggle('active', activeSigs.has(c.dataset.sig)));
+  document.querySelectorAll('#sectorchips .commchip').forEach(c => c.classList.toggle('active', activeSectors.has(c.dataset.sector)));
+  document.querySelectorAll('#mcapchips .commchip').forEach(c => c.classList.toggle('active', c.dataset.mcaptier===activeMcapTier));
+  document.querySelectorAll('thead th').forEach(th => {
+    th.classList.toggle('active', th.dataset.key===sortKey);
+    th.querySelector('.arrow')?.remove();
+    if(th.dataset.key===sortKey) th.insertAdjacentHTML('beforeend', `<span class="arrow">${sortDir>0?'▲':'▼'}</span>`);
+  });
+}
+document.querySelectorAll('thead th').forEach(th => {
+  th.addEventListener('click', () => {
+    if(!th.dataset.key || th.dataset.key === 'which') return;
+    if(sortKey===th.dataset.key){ sortDir*=-1; } else { sortKey=th.dataset.key; sortDir = ['mcap','count','change1d'].includes(sortKey) ? -1 : 1; }
+    render();
+  });
+});
+sigchips.addEventListener('click', e => {
+  const btn = e.target.closest('.commchip'); if(!btn) return;
+  const s = btn.dataset.sig;
+  if(activeSigs.has(s)) activeSigs.delete(s); else activeSigs.add(s);
+  render();
+});
+sectorchips.addEventListener('click', e => {
+  const btn = e.target.closest('.commchip'); if(!btn) return;
+  const s = btn.dataset.sector;
+  if(activeSectors.has(s)) activeSectors.delete(s); else activeSectors.add(s);
+  render();
+});
+mcapchips.addEventListener('click', e => {
+  const btn = e.target.closest('.commchip'); if(!btn) return;
+  activeMcapTier = (activeMcapTier === btn.dataset.mcaptier) ? '' : btn.dataset.mcaptier;
+  render();
+});
+document.getElementById('filterInput').addEventListener('input', render);
+document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+  activeSigs.clear(); activeSectors.clear(); activeMcapTier = '';
+  document.getElementById('filterInput').value = '';
+  render();
+});
+render();
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const text = currentRows.map(r => `ASX:${r[0]}`).join(',');
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.classList.add('copied');
+    btn.textContent = `✓ Copied ${currentRows.length} tickers`;
+    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = '📋 Copy TradingView list'; }, 1800);
+  });
+});
+document.getElementById('downloadCsvBtn').addEventListener('click', async () => {
+  const esc = v => /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v;
+  const rows = [['Ticker','Company','Sector','NewSignals', ...SIG_ORDER.map(s => SIG_LABEL[s]), 'MarketCap','Price','Change1D'],
+    ...currentRows.map(r => [r[0], r[1]||'', r[2], r[3], ...SIG_ORDER.map(s => r[9][s] !== undefined ? (r[9][s] || 'Y') : ''), r[5] ?? '', r[6] ?? '', r[7] ?? ''])];
+  const csv = rows.map(r => r.map(String).map(esc).join(',')).join('\n');
+  let usedCapability = false;
+  if(typeof window.claude !== 'undefined' && window.claude.use){
+    try{
+      const downloads = await window.claude.use('downloads');
+      if(downloads){ await downloads.save({filename:'nightly-shortlist.csv', data: csv}); usedCapability = true; }
+    }catch(e){}
+  }
+  if(!usedCapability){
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'nightly-shortlist.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+});
+
+const themeBtn = document.getElementById('themeBtn');
+function isLightTheme(){ return document.documentElement.getAttribute('data-theme') !== 'dark'; }
+function applyTheme(t){
+  if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); } else { document.documentElement.removeAttribute('data-theme'); }
+  themeBtn.textContent = isLightTheme() ? '☀️' : '🌙';
+}
+themeBtn.textContent = isLightTheme() ? '☀️' : '🌙';
+themeBtn.addEventListener('click', ()=>{
+  const next = isLightTheme() ? 'dark' : null;
+  applyTheme(next);
+  try{
+    if(next) localStorage.setItem('theme', next);
+    else localStorage.removeItem('theme');
+  }catch(e){}
+});
+
+// Same sticky-header sizing as conviction-stack.html - see the comment there.
+function updateTheadTop(){
+  const nav = document.querySelector('.sitenav');
+  const topbar = document.querySelector('.topbar');
+  let bottom = nav ? nav.getBoundingClientRect().bottom : 0;
+  if (topbar && getComputedStyle(topbar).position === 'sticky') {
+    bottom = Math.max(bottom, topbar.getBoundingClientRect().bottom);
+  }
+  const top = Math.max(0, bottom);
+  document.documentElement.style.setProperty('--thead-top', top + 'px');
+  const tw = document.querySelector('.tablewrap');
+  if (tw) {
+    let trailing = 0;
+    let sib = tw.nextElementSibling;
+    while (sib) { trailing += sib.offsetHeight; sib = sib.nextElementSibling; }
+    const wrap = tw.closest('.wrap') || tw.parentElement;
+    const wrapPadBottom = wrap ? (parseFloat(getComputedStyle(wrap).paddingBottom) || 0) : 0;
+    tw.style.maxHeight = Math.max(200, window.innerHeight - top - trailing - wrapPadBottom - 16) + 'px';
+  }
+}
+updateTheadTop();
+window.addEventListener('resize', updateTheadTop);
+window.addEventListener('load', updateTheadTop);
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(updateTheadTop); }
+</script>
+<<<BLURB_TOOLTIP>>>

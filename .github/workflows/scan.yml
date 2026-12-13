@@ -126,6 +126,13 @@ jobs:
         if: steps.gate.outputs.full_run == 'true'
         run: python3 build_reversal_rsi.py
 
+      - name: Build nightly shortlist (new-today signals across HH/OBV/Pullback/Volume/RSI)
+        # full_run only - reads this run's freshly written result files
+        # (asx_hh/breakout/pullback/volume_anomaly_results.html +
+        # reversal-rsi.html), so it must run after build_reversal_rsi.py.
+        if: steps.gate.outputs.full_run == 'true'
+        run: python3 build_nightly_shortlist.py
+
       - name: Commit updated price cache
         # Every successful run (including intraday HH-only ones) refreshes
         # price_cache.parquet - it has to be committed every time too, or
@@ -143,6 +150,8 @@ jobs:
           # only when present (found 2026-10-01: this took down the whole commit step,
           # and with it every step after it including the Pages deploy).
           [ -f seen_tickers_ll_telegram.json ] && git add -f seen_tickers_ll_telegram.json || true
+          # Only written on full runs - same guard as above.
+          [ -f nightly-shortlist.html ] && git add -f nightly-shortlist.html || true
           git diff --staged --quiet || git commit -m "Update price cache"
           for i in 1 2 3; do
             git push && break
@@ -159,6 +168,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f seen_tickers.json seen_tickers_pullback.json seen_tickers_momentum.json seen_tickers_volume.json
+          # build_reversal_rsi.py's streak history - was never committed
+          # (found 2026-12-13), so every run started from an empty history
+          # and every live divergence read as first seen "Today". Guarded
+          # because it only exists once that step has run.
+          [ -f seen_tickers_reversal.json ] && git add -f seen_tickers_reversal.json || true
           git diff --staged --quiet || git commit -m "Update cooldown state"
           for i in 1 2 3; do
             git push && break

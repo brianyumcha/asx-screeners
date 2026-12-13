@@ -91,6 +91,7 @@ PAGES = {
     "options-us-csp.html": ["options-us-csp.html"],
     "options-us-etf.html": ["options-us-etf.html"],
     "conviction-stack.html": ["conviction-stack.html"],
+    "nightly-shortlist.html": ["nightly-shortlist.html"],
     "wave2-scanner.html": ["wave2-scanner.html"],
     "craig-bullish-map.html": ["craig-bullish-map.html"],
     "craig-bear-map.html": ["craig-bear-map.html"],
