@@ -242,7 +242,7 @@ document.addEventListener('keydown', function(e){
       <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
     </div>
   </div>
-  <div class="session">Rebuilt daily after ASX close — last rebuilt 12 Dec 2026.</div>
+  <div class="session">Rebuilt daily after ASX close — last rebuilt 13 Dec 2026.</div>
 
   <div class="notice">⚠ 'Category' is mostly Yahoo's own industry classification passed through as-is (it's already a specific Consumer Staples taxonomy for most tickers here — 'Packaged Foods', 'Farm Products', 'Beverages - Wineries &amp; Distilleries', 'Beverages - Non-Alcoholic', 'Household &amp; Personal Products', 'Grocery Stores', 'Confectioners', 'Food Distribution'), with a small hand-checked exclusion for the handful of tickers Yahoo tags with an unrelated industry (pharma, biotech, AI). Consumer Staples has no natural explorer/producer or clinical-trial lifecycle the way Materials or Healthcare do, so this index skips an inferred 'Stage' column and shows dividend yield instead — the metric that actually matters for this sector.</div>
 
@@ -289,60 +289,60 @@ document.addEventListener('keydown', function(e){
 
 <script>
 const DATA = [
-["A2M","The a2 Milk Company Limited","Packaged Foods",4055271424,5.57,-0.9,9.97,2.31],
-["AAC","Australian Agricultural Company Limited","Farm Products",843873408,1.4,-0.4,1.485,0.0],
-["AAP","Australian Agricultural Projects Ltd","Farm Products",21747620,0.059,-1.7,0.074,0.0],
-["AHF","Australian Dairy Nutritionals Limited","Packaged Foods",12677643,0.014,7.7,0.04,0.0],
-["AHFN","","Consumer Staples",null,null,null,null,null],
-["AVG","Australian Vintage Ltd","Beverages - Wineries & Distilleries",25368644,0.077,1.3,0.11,0.0],
-["BGA","Bega Cheese Limited","Packaged Foods",2088774656,6.83,1.2,6.93,2.22],
-["BIO","Biome Australia Limited","Packaged Foods",74499960,0.315,-6.0,0.49,0.0],
-["BUB","Bubs Australia Limited","Packaged Foods",66239624,0.074,-2.6,0.145,0.0],
-["BXN","","Consumer Staples",null,null,null,null,null],
-["BXNDA","","Consumer Staples",null,null,null,null,null],
-["CBO","Cobram Estate Olives Limited","Packaged Foods",1225062912,2.55,0.8,4.44,1.78],
-["CCO","The Calmer Co International Limited","Packaged Foods",5339063,0.001,0.0,0.005,0.0],
-["CCON","","Consumer Staples",null,null,null,null,null],
-["COL","Coles Group Limited","Grocery Stores",29945485312,22.28,0.1,24.75,3.32],
-["DBF","Duxton Farms Limited","Farm Products",29996286,0.28,0.0,0.95,0.0],
-["EDV","Endeavour Group Limited","Beverages - Wineries & Distilleries",5764279808,3.21,0.0,4.12,3.74],
-["ELD","Elders Limited","Farm Products",1537947520,7.14,1.1,7.77,5.1],
-["ERG","Eneco Refresh Limited","Beverages - Non-Alcoholic",3268300,0.012,0.0,0.024,0.0],
-["FFI","FFI Holdings Limited","Confectioners",65661096,4.75,0.0,5.0,4.74],
-["FRM","Farm Pride Foods Limited","Farm Products",71470560,0.31,-1.6,0.32,0.0],
-["GNC","GrainCorp Limited","Farm Products",1397982592,6.44,1.7,8.49,4.42],
-["HCT","Holista Colltech Limited","Packaged Foods",12138534,0.033,0.0,0.09,0.0],
-["HPC","The Hydration Pharmaceuticals Company Limited","Food Distribution",1629459,0.003,0.0,0.006,0.0],
-["ING","Inghams Group Limited","Farm Products",795749312,2.14,0.5,2.69,4.74],
-["LRK","LARK Distilling Co. Ltd.","Beverages - Wineries & Distilleries",73233144,0.68,-3.5,0.945,0.0],
-["MBH","Maggie Beer Holdings Limited","Packaged Foods",20159504,0.045,0.0,0.099,0.0],
-["MCA","Murray Cod Australia Limited","Farm Products",37180592,0.15,3.4,1.08,0.0],
-["MCP","McPherson's Limited","Household & Personal Products",21592372,0.15,0.0,0.25,0.0],
-["MTS","Metcash Limited","Food Distribution",3167211520,2.88,-0.7,3.48,6.21],
-["NGS","Nutritional Growth Solutions Ltd.","Packaged Foods",19281852,0.02,11.1,0.029,0.0],
-["NOU","Noumi Limited","Packaged Foods",34638664,0.125,null,0.135,0.0],
-["NUC","Nuchev Limited","Packaged Foods",6429569,0.041,0.0,0.2,0.0],
-["NZK","New Zealand King Salmon Investments Limited","Farm Products",113091320,0.21,-6.7,0.235,0.0],
-["OMG","OMG Group Limited","Packaged Foods",7246230,0.06,9.1,0.11,null],
-["PFT","Pure Foods Tasmania Limited","Packaged Foods",6165802,0.018,0.0,0.04,0.0],
-["PTL","Prestal Holdings Limited","Household & Personal Products",3920568,0.023,0.0,0.05,0.0],
-["RIC","Ridley Corporation Limited","Packaged Foods",982115072,2.62,1.9,3.06,4.16],
-["S66","Star Combo Pharma Limited","Household & Personal Products",18911606,0.14,0.0,0.275,2.11],
-["SEA","Sea Forest Limited","Packaged Foods",75680688,1.35,-4.9,3.4,0.0],
-["SFG","Seafarms Group Limited","Farm Products",9733499,0.002,0.0,0.003,null],
-["SGLLV","Ricegrowers Limited","Farm Products",1033490752,14.92,-0.4,17.8,4.67],
-["SHV","Select Harvests Limited","Packaged Foods",688379072,4.94,1.9,5.21,1.86],
-["SKN","Skin Elements Limited","Household & Personal Products",9616517,0.0025,25.0,0.008,0.0],
-["SM1","Synlait Milk Limited","Packaged Foods",247311216,0.41,5.1,0.595,0.0],
-["SPG","SPC Global Holdings Ltd","Packaged Foods",73985384,0.062,-1.6,0.45,0.0],
-["SPGN","","Consumer Staples",null,null,null,null,null],
-["TFL","TasFoods Limited","Packaged Foods",1937952,0.005,0.0,0.009,null],
-["TWE","Treasury Wine Estates Limited","Beverages - Wineries & Distilleries",5096305152,6.3,-0.9,6.54,0.0],
-["WNR","Wingara AG Limited","Farm Products",1665337,0.007,0.0,0.008,null],
-["WNX","Wellnex Life Limited","Packaged Foods",4089501,0.056,-3.4,0.18,0.0],
-["WOA","Wide Open Agriculture Limited","Packaged Foods",5964375,0.008,-11.1,0.02,0.0],
-["WOW","Woolworths Group Limited","Grocery Stores",47850041344,39.17,0.3,42.955,2.48],
-["YOW","Yowie Group Limited","Confectioners",3211150,0.014,0.0,0.014,null]
+["A2M","The a2 Milk Company Limited","Packaged Foods",4055271424,5.57,-0.9,9.97,2.33,"a2 Milk sells branded milk containing only the A2 type of protein, along with infant formula and other nutritional products under the a2 Milk and a2 Platinum brands. It sells in Australia, New Zealand, China, the rest of Asia and the US, and also earns rent, royalty and licensing income."],
+["AAC","Australian Agricultural Company Limited","Farm Products",843873408,1.4,-0.4,1.485,0.0,"AACo is an Australian cattle and beef producer. It covers breeding, backgrounding (growing young cattle on pasture) and feedlotting, and runs a large portfolio of pastoral properties. It sells beef into global markets under the Westholme and Darling Downs brands."],
+["AAP","Australian Agricultural Projects Ltd","Farm Products",21747620,0.059,-1.7,0.074,0.0,"Australian Agricultural Projects runs and manages olive groves in Australia and produces extra virgin olive oil from them."],
+["AHF","Australian Dairy Nutritionals Limited","Packaged Foods",12677643,0.014,7.7,0.04,0.0,"Australian Dairy Nutritionals is an integrated dairy producer with two segments, Nutritional Powders and Dairy Farms. It makes organic infant formula and specialty dairy powders under the future and Ocean Road Dairies brands. It also runs its own dairy farms, which produce fresh raw milk."],
+["AHFN","","Consumer Staples",null,null,null,null,null,""],
+["AVG","Australian Vintage Ltd","Beverages - Wineries & Distilleries",25368644,0.077,1.3,0.11,0.0,"Australian Vintage makes, packages and markets wine, including alcoholic and non-alcoholic wine. Its brands include McGuigan, Tempus Two, Nepenthe, Passion Pop, Lemsecco and Barossa Valley Wine Company. It also grows grapes, sells grape concentrate, and distributes through retail and wholesale channels in Australia, the UK, Europe, the Americas and Asia."],
+["BGA","Bega Cheese Limited","Packaged Foods",2088774656,6.83,1.2,6.93,2.2,"Bega Cheese is a major Australian dairy and food company with Branded and Bulk segments. Its consumer brands include Vegemite, Dairy Farmers, Yoplait, Farmers Union, Big M, Dare, Berri, Daily Juice, Zooper Dooper and Bega Peanut Butter. The Bulk segment supplies dairy ingredients and nutritional products, including for export."],
+["BIO","Biome Australia Limited","Household & Personal Products",74499960,0.315,-6.0,0.49,0.0,"Biome develops and markets live biotherapeutics (probiotic-based treatments) and complementary medicines under the Activated Probiotics and Activated Therapeutics brands. Its products target low mood and sleep, bone health, iron malabsorption, mild eczema and IBS. It sells through pharmacies and health practitioners."],
+["BUB","Bubs Australia Limited","Packaged Foods",66239624,0.074,-2.6,0.145,0.0,"Bubs makes goat and cow milk infant formula, goat milk powders for adults, and fresh goat dairy products. It also sells organic baby food, cereals and snacks. Its brands are Bubs and Caprilac, sold in Australia, China, the US and other markets."],
+["BXN","","Consumer Staples",null,null,null,null,null,""],
+["BXNDA","","Consumer Staples",null,null,null,null,null,""],
+["CBO","Cobram Estate Olives Limited","Packaged Foods",1225062912,2.55,0.8,4.44,1.76,"Cobram Estate is a vertically integrated olive oil producer, meaning it controls everything from nursery and groves to mills and bottling. It farms olive groves in Victoria and California. Its brands include Cobram Estate, Red Island, California Olive Ranch, Lucini and Oliv.iQ."],
+["CCO","The Calmer Co International Limited","Packaged Foods",5339063,0.001,0.0,0.005,0.0,"Calmer Co is a health and wellness company focused on kava, a traditional relaxing drink from Fiji. It sells powdered drinking kava, teas, capsules and kava shots under the FijiKava and Taki Mai brands. It also sells hemp and CBD oils under the Danodan brand, through retailers and online."],
+["CCON","","Consumer Staples",null,null,null,null,null,""],
+["COL","Coles Group Limited","Grocery Stores",29945485312,22.28,0.1,24.75,3.32,"Coles is one of Australia's main supermarket chains, selling groceries, fresh produce and meat in stores and online with home delivery and pick-up. It also runs the Coles Liquor and Liquorland bottle shops. Other businesses include the flybuys loyalty program, financial services such as insurance and credit cards, and Coles 360 retail media."],
+["DBF","Duxton Farms Limited","Farm Products",29996286,0.28,0.0,0.95,0.0,"Duxton Farms is an agricultural investment and farming company. It owns, develops and operates broadacre cropping (large-scale grain and similar crops) and livestock farms in Australia."],
+["EDV","Endeavour Group Limited","Liquor Retail + Hotels",5764279808,3.21,0.0,4.12,3.74,"Endeavour runs Australia's Dan Murphy's and BWS liquor stores and the ALH pub and hotel network, which offers food, drinks, accommodation, entertainment and gaming. Through Pinnacle Drinks it also makes and sources its own drinks. It operates in Australia and New Zealand."],
+["ELD","Elders Limited","Farm Products",1537947520,7.14,1.1,7.77,5.04,"Elders provides farm supplies and services to rural and regional customers, mainly in Australia. It sells rural retail products and wholesales to independent rural retailers. Other services include agricultural chemicals, agronomy advice, livestock and grain marketing, wool and financial services, the AuctionsPlus and Clear Grain Exchange trading platforms, and rural real estate."],
+["ERG","Eneco Refresh Limited","Beverages - Non-Alcoholic",3268300,0.012,0.0,0.024,0.0,"Eneco Refresh produces bottled and distilled drinking water, rents out water coolers and point-of-use purifiers, and sells water filtration systems. It also makes plastic bottles, containers and tanks for the beverage industry and other customers, does custom contract moulding, and sells JAS Honey."],
+["FFI","FFI Holdings Limited","Confectioners",65661096,4.75,0.0,5.0,4.74,"FFI makes cooking chocolate, chocolate and sugar confectionery, cake decorations, icing and popcorn under brands including Nemar, Golden Popcorn and Orchard Icing. It also packs home-baking products (Prepact, Snowflake), makes fruit fillings and chocolate for bakeries, does contract packing, and holds industrial property investments."],
+["FRM","Farm Pride Foods Limited","Farm Products",71470560,0.31,-1.6,0.32,0.0,"Farm Pride produces and sells eggs and egg products, from whole and liquid egg to boiled, scrambled and fried eggs, plus egg cartons. It supplies supermarkets and the airline, hotel and restaurant industries in Australia."],
+["GNC","GrainCorp Limited","Farm Products",1397982592,6.44,1.7,8.49,4.35,"GrainCorp is an agribusiness and processing company. It runs a grain storage and handling network of receival sites and bulk port terminals, and trades grains, oilseeds and pulses globally. Its Nutrition and Energy segment makes edible oils and food ingredients, animal feed supplements, and exports renewable fuel feedstocks such as tallow and used cooking oil."],
+["HCT","Holista Colltech Limited","Packaged Foods",12138534,0.033,0.0,0.09,0.0,"Holista Colltech makes and wholesales dietary supplements, cosmetic-grade collagen from sheep, and infection control products. It also makes healthy food ingredients, such as low-GI bread and noodle premixes (GI LiTE) and a low-calorie sweetener (LOGIC). It operates in Australia, Malaysia and the US."],
+["HPC","The Hydration Pharmaceuticals Company Limited","Beverages - Non-Alcoholic",1629459,0.003,0.0,0.006,0.0,"Hydration Pharmaceuticals markets the Hydralyte range of liquid, tablet and powder hydration products (electrolyte drinks for rehydration). It sells through retail stores and online in Australia, Canada and the US."],
+["ING","Inghams Group Limited","Farm Products",795749312,2.14,0.5,2.69,4.72,"Inghams produces and sells chicken and turkey products under the Ingham's brand, mainly in Australia and New Zealand. It also makes stockfeed for the poultry and pig industries."],
+["LRK","LARK Distilling Co. Ltd.","Beverages - Wineries & Distilleries",73233144,0.68,-3.5,0.945,0.0,"Lark Distilling is a Tasmanian craft spirits maker focused on whisky. It also makes gin under the Forty Spotted brand, plus brandy and other products, and exports its spirits."],
+["MBH","Maggie Beer Holdings Limited","Packaged Foods",20159504,0.045,0.0,0.099,0.0,"Maggie Beer Holdings sells gourmet food and wine under the Maggie Beer brand, including pâtés, fruit pastes, jams and sauces. It also runs gift hamper businesses under the Hamper Emporium and Gifts Australia brands, selling through retail and online."],
+["MCA","Murray Cod Australia Limited","Farm Products",37180592,0.15,3.4,1.08,0.0,"Murray Cod Australia breeds, farms and markets freshwater fish, mainly Murray cod, for the table and exports to markets including Japan, the US and Singapore. It also sells Murray cod, Golden perch and Silver perch fingerlings for re-stocking, along with aquaculture equipment."],
+["MCP","McPherson's Limited","Household & Personal Products",21592372,0.15,0.0,0.25,0.0,"McPherson's is a health and beauty company. It sells skin, hair and beauty care, vitamins and supplements, and personal care items like wipes and cotton pads. Its brands include Dr. LeWinn's, A'kin, Manicare, Swisspers, Lady Jayne, Maseur and Fusion Health."],
+["MTS","Metcash Limited","Food Distribution",null,2.88,-0.7,3.48,6.25,"Metcash is a wholesaler and distributor supplying independent retailers. It has three segments: Food (IGA, Foodland), Liquor (Cellarbrations, IGA Liquor, the Bottle-O) and Hardware (Mitre 10, Home Hardware, Total Tools). The Hardware segment also runs some company-owned stores."],
+["NGS","Nutritional Growth Solutions Ltd.","Packaged Foods",19281852,0.02,11.1,0.029,0.0,"Nutritional Growth Solutions makes and sells protein supplements for children, in the US and internationally. Its brands include Healthy Height, Pro Up and Horlicks."],
+["NOU","Noumi Limited","Packaged Foods",34638664,0.125,null,0.135,0.0,"Noumi makes and sells plant-based and dairy milks, protein drinks and nutritional powders in Australia and export markets. Brands include MILKLAB, Australia's Own, Vital Strength and Crankt. It also makes liquid cooking stocks and on-the-go drinks such as smoothies and juices."],
+["NUC","Nuchev Limited","Packaged Foods",6429569,0.041,0.0,0.2,0.0,"Nuchev is a nutrition and wellness company. It sells goat-milk foods (Oli6), liquid vitamins (Brauer), skincare and weight-loss products. It also sells practitioner-focused supplements and herbal and homeopathic remedies under brands such as Bio-Practica and Heel, through pharmacies, grocery stores, online and health practitioners in Australia and Asia."],
+["NZK","New Zealand King Salmon Investments Limited","Farm Products",113091320,0.21,-6.7,0.235,0.0,"New Zealand King Salmon farms, processes and exports salmon. It runs freshwater hatcheries, sea farms and open-ocean farming. Products range from whole fish and fillets to smoked salmon, oil and pet treats, sold under brands such as Ora King and Regal."],
+["OMG","OMG Group Limited","Packaged Foods",7246250,0.06,9.1,0.11,0.0,"OMG Group, formerly Forbidden Foods, is a health and wellness food and drinks company. It sells Blue Dinosaur hand-baked snacks and Oat Milk Goodness oat milk through retailers, food service and food manufacturers in Australia, New Zealand, the Middle East and Europe."],
+["PFT","Pure Foods Tasmania Limited","Packaged Foods",6165802,0.018,0.0,0.04,0.0,"Pure Foods Tasmania makes and sells gourmet foods including smoked salmon and trout, pâté, ice cream and other value-added products. Its brands include Tasmanian Pâté, Woodbridge Smokehouse, Daly Potato Co. and The Cashew Creamery, sold through retail and wholesale channels."],
+["PTL","Prestal Holdings Limited","Consumer Staples",3920568,0.023,0.0,0.048,0.0,"Prestal assembles, distributes and markets gift hampers in Australia. The company was formerly Pental."],
+["RIC","Ridley Corporation Limited","Farm Products",982115072,2.62,1.9,3.06,4.08,"Ridley makes and distributes animal nutrition products, including aqua feeds, bulk stockfeeds for cattle, pigs and poultry, and animal proteins and oils. It also sells fertilisers and runs animal feed retail and specialty product distribution."],
+["S66","Star Combo Pharma Limited","Household & Personal Products",18911606,0.14,0.0,0.275,2.11,"Star Combo Pharma makes and distributes natural health supplements and skincare products in Australia and China. It does contract (OEM) manufacturing and sells its own brands, including Living Healthy, Costar, Amax and J&K. It also sells Chinese health products through its e-commerce platform."],
+["SEA","Sea Forest Limited","Farm Products",75680688,1.35,-4.9,3.4,0.0,"Sea Forest makes nature-identical bioactives, meaning lab-made versions of natural compounds. Its product SeaFeed combines active components taken from Asparagopsis seaweed with man-made bioactives."],
+["SFG","Seafarms Group Limited","Farm Products",9733499,0.002,0.0,0.003,null,"Seafarms is an aquaculture company. It farms and sells fresh and frozen prawns under the Crystal Bay Prawns brand and is developing the Sea Dragon prawn farming project in northern Australia. It also exports to New Zealand and the Netherlands."],
+["SGLLV","Ricegrowers Limited","Packaged Foods + Farm Products",1033490752,14.92,-0.4,17.8,4.69,"Ricegrowers (SunRice) is a rice food company. It receives, stores and mills paddy rice and sells rice and other grocery products under brands including SunRice, Trukai and Riviana. It also makes animal feed and pet and horse nutrition products through CopRice, and sells globally."],
+["SHV","Select Harvests Limited","Farm Products",688379072,4.94,1.9,5.21,1.82,"Select Harvests grows, processes and sells almonds from about 22,156 hectares of owned and leased orchards in Victoria, NSW and South Australia. It supplies blanched, roasted, sliced, diced and paste almond products to the bakery, confectionery, snacking and dairy sectors, and exports to China and India."],
+["SKN","Skin Elements Limited","Household & Personal Products",7693214,0.002,0.0,0.008,0.0,"Skin Elements develops natural and organic skincare and related products. These include Soléo Organics sunscreen, the plant-based hospital-grade disinfectant SuprCuvr, PapayaActivs therapeutic skincare, Elizabeth Jane cosmetics and the ECO Nurture plant bio-stimulant."],
+["SM1","Synlait Milk Limited","Packaged Foods",247311216,0.41,5.1,0.595,0.0,"Synlait makes dairy products in New Zealand. These include milk powders, infant and adult nutritional powders, UHT milk, cheese, butter and specialised ingredients such as lactoferrin. Its Dairyworks segment sells consumer brands such as Dairyworks, Rolling Meadow and Alpine, and it exports widely, especially to China and Asia."],
+["SPG","SPC Global Holdings Ltd","Packaged Foods",73985384,0.062,-1.6,0.45,0.0,"SPC Global is a food and beverage company with three segments. SPC sells canned fruit, baked beans and tomato products (SPC, Ardmona, Goulburn Valley). The Original Beverage Co sells juices and wellness shots. Nature One sells infant formula and milk powders. It also sells frozen meals and supplies fruit and vegetable ingredients to industry."],
+["SPGN","","Consumer Staples",null,null,null,null,null,""],
+["TFL","TasFoods Limited","Packaged Foods",1937952,0.005,0.0,0.009,null,"TasFoods makes Tasmanian food products. Its Poultry segment sells chicken products (Nichols Poultry, Nichols Kitchen) and its Dairy segment sells milk, cheese, cream and butter (Pyengana Dairy, Meander Valley Dairy, Betta Milk). It is now a subsidiary of RAMP Tasmania Poultry."],
+["TWE","Treasury Wine Estates Limited","Beverages - Wineries & Distilleries",5096305152,6.3,-0.9,6.54,0.0,"Treasury Wine Estates is a global winemaker. It owns vineyards and sells commercial and luxury wine under brands including Penfolds, DAOU, 19 Crimes, Wolf Blass, Beringer and Lindeman's. It sells through distributors, retailers, restaurants and bars, and directly to consumers in Australia, the US, the UK and elsewhere."],
+["WNR","Wingara AG Limited","Farm Products",1665337,0.007,0.0,0.008,null,"Wingara AG processes, stores, markets and manages logistics for agricultural products, mainly fodder (animal feed such as hay), for domestic and export markets."],
+["WNX","Wellnex Life Limited","Household & Personal Products",4089501,0.056,-3.4,0.18,0.0,"Wellnex Life develops and sells health and wellness products in Australia and New Zealand. These include Pain Away anti-inflammatory creams, Wakey Wakey energy capsules, Nighty Night sleep aids, Mr. Bright teeth whitening, Wagner Liquigesics pain relief and Pharmacy Own over-the-counter medicines. It also has a medicinal cannabis brand."],
+["WOA","Wide Open Agriculture Limited","Packaged Foods",5964375,0.008,-11.1,0.02,0.0,"Wide Open Agriculture makes lupin protein ingredients, a plant-based alternative protein. It sells lupin protein isolates, oil and fibre to food manufacturers and ingredient distributors, and offers contract (tolling) production, serving the beverage, bakery, dairy, snack and cosmetics industries."],
+["WOW","Woolworths Group Limited","Grocery Stores",null,39.17,0.3,42.955,2.48,"Woolworths runs Australia's and New Zealand's Woolworths supermarkets. It also has a B2B food distribution and supply-chain business and W Living, which sells general merchandise and pet products online. It also owns the data analytics business Quantium."],
+["YOW","Yowie Group Limited","Confectioners",3211150,0.014,0.0,0.014,null,"Yowie makes and sells chocolate and confectionery, including surprise-inside eggs and collectible series chocolates, in Australia, New Zealand and the US. It sells under the Yowie and Ernest Hillier brands and under licensed sports brands such as the NBA, NRL and AFL."]
 ];
 
 // Computed from DATA itself (not hand-maintained) so counts never drift out
@@ -567,4 +567,65 @@ updateTheadTop();
 window.addEventListener('resize', updateTheadTop);
 window.addEventListener('load', updateTheadTop);
 if (document.fonts && document.fonts.ready) { document.fonts.ready.then(updateTheadTop); }
+</script>
+<style>
+.blurb-tip{position:fixed;z-index:1000;max-width:22rem;padding:.6rem .75rem;background:var(--surface);color:var(--ink);
+  border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:.85rem;line-height:1.45;
+  pointer-events:none;opacity:0;transition:opacity .12s}
+.blurb-tip.show{opacity:1}
+.blurb-tip b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-faint);margin-bottom:.2rem}
+#matBody td.cname{cursor:help}
+.blurb-hint{margin:-.35rem 0 .6rem;font-size:.78rem;color:var(--ink-faint)}
+@media (hover:none){.blurb-hint{display:none}}
+</style>
+<script>
+(function(){
+  const BLURBS = new Map(DATA.map(r => [r[0], r[8] || '']));
+  const NAMES = new Map(DATA.map(r => [r[0], r[1] || '']));
+  const tip = document.createElement('div');
+  tip.className = 'blurb-tip';
+  tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  let timer = null, cell = null;
+  function hide(){ clearTimeout(timer); timer = null; cell = null; tip.classList.remove('show'); }
+  function show(td, tk){
+    const text = BLURBS.get(tk);
+    if(!text) return;
+    tip.innerHTML = '';
+    const head = document.createElement('b');
+    head.textContent = 'ASX:' + tk + (NAMES.get(tk) ? ' · ' + NAMES.get(tk) : '');
+    tip.appendChild(head);
+    tip.appendChild(document.createTextNode(text));
+    const r = td.getBoundingClientRect(), pad = 8;
+    tip.style.left = '0px'; tip.style.top = '0px';
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let top = r.bottom + 6;
+    if(top + h > window.innerHeight - pad) top = Math.max(pad, r.top - h - 6);
+    tip.style.left = Math.min(Math.max(pad, r.left), window.innerWidth - w - pad) + 'px';
+    tip.style.top = top + 'px';
+    tip.classList.add('show');
+  }
+  const controls = document.querySelector('.controls');
+  if(controls){
+    const hint = document.createElement('p');
+    hint.className = 'blurb-hint';
+    hint.textContent = 'ⓘ Hover over a ticker or company name to see what the company does.';
+    controls.insertAdjacentElement('afterend', hint);
+  }
+  const body = document.getElementById('matBody');
+  body.addEventListener('mouseover', e => {
+    const td = e.target.closest('td.tk, td.cname');
+    if(!td || td === cell) return;
+    hide();
+    const a = td.closest('tr').querySelector('td.tk a');
+    if(!a) return;
+    cell = td;
+    timer = setTimeout(() => show(td, a.textContent.trim()), 150);
+  });
+  body.addEventListener('mouseout', e => {
+    if(cell && !cell.contains(e.relatedTarget)) hide();
+  });
+  window.addEventListener('scroll', hide, true);
+  document.addEventListener('click', hide);
+})();
 </script>
