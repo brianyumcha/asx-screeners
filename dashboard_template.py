@@ -164,7 +164,7 @@ NAV_TOOLS_LINKS = [
     ('sector-rotation.html', 'Sector Rotation'),
     ('earnings-calendar.html', 'Earnings Calendar'),
     ('fa-catalyst-calendar.html', 'FA Catalyst Calendar'),
-    ('morning-brief.html', 'ASX Morning Brief'),
+    # ('morning-brief.html', 'ASX Morning Brief'),  # removed 2026-12-13 - its daily job was switched off; page still deployed, just unlinked
 ]
 
 
