@@ -80,6 +80,11 @@ RANGE_MAX_HEIGHT_ATR = 8.0  # ...or this many ATR(20)s, whichever is larger - a 
                             # 30% rejected most small caps, whose normal daily range
                             # alone is 5-10% (383 of ~1000 liquid names at calibration)
 RANGE_MAX_DRIFT = 10.0      # % - regression drift across the window ("flat")
+RANGE_MAX_STEP = 0.25       # if BOTH the highs and the lows of the window's second half
+                            # sit more than this fraction of the range height above the
+                            # first half's, it's a stair-step trend, not a range (ACL,
+                            # 2026-12-13: highs 3.39->3.55, lows 3.06->3.26 inside a
+                            # 30-session "range" - a stock making new highs)
 RANGE_MIN_POSITION = 0.67   # close in the top third of the range
 RANGE_MIN_UPDOWN_VOL = 1.1  # up-day volume / down-day volume
 
@@ -293,6 +298,11 @@ def detect_range(closes, highs, lows, volumes):
         mid = (hi + lo) / 2
         drift = abs(slope(closes[a:b]) * w) / mid * 100
         if drift > RANGE_MAX_DRIFT:
+            continue
+        m = (a + b) // 2
+        step_hi = (max(highs[m:b]) - max(highs[a:m])) / (hi - lo)
+        step_lo = (min(lows[m:b]) - min(lows[a:m])) / (hi - lo)
+        if step_hi > RANGE_MAX_STEP and step_lo > RANGE_MAX_STEP:
             continue
         status, gap, vol_mult = _status(closes, volumes, hi)
         if not status:
