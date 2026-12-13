@@ -94,7 +94,9 @@ def render_dashboard_html(
         f"last run {now.strftime('%Y-%m-%d %H:%M')} Sydney time"
     )
 
-    if 'Pullback' in title:
+    if 'Nightly Shortlist' in title:
+        active_href = 'nightly-shortlist.html'
+    elif 'Pullback' in title:
         active_href = 'pullback.html'
     elif 'Momentum' in title:
         active_href = 'momentum.html'
@@ -131,7 +133,6 @@ NAV_ICON_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAAk0klEQVR4nO19eaxd
 
 
 NAV_SCREENER_LINKS = [
-    ('nightly-shortlist.html', 'Nightly Shortlist'),
     ('higher-high.html', 'Higher-High'),
     ('lower-low.html', 'Lower-Low'),
     ('momentum.html', 'Momentum'),
@@ -159,6 +160,7 @@ NAV_OPTIONS_LINKS = [
     ('options-us-etf.html', 'CSP Screener (ETFs)'),
 ]
 NAV_TOOLS_LINKS = [
+    ('nightly-shortlist.html', 'Nightly Shortlist'),
     ('insider-index.html', 'Insider Buying'),
     ('red-folder-news.html', 'Red Folder News'),
     ('sector-rotation.html', 'Sector Rotation'),
@@ -664,6 +666,13 @@ const SIGNAL_LABELS = {
   stochrsi_cross_imminent: 'StochRSI cross imminent',
   obv_healthy: 'OBV healthy',
   earnings_growth: 'Earnings/Revenue growth',
+  // Nightly Shortlist's per-screener signals (build_nightly_shortlist.py)
+  hh: 'Higher-High',
+  breakout: 'Pre-Breakout (OBV)',
+  pullback: 'Pullback',
+  volume: 'Volume anomaly',
+  rsi_d: 'RSI divergence (D)',
+  rsi_w: 'RSI divergence (W)',
 };
 const allSignalKeys = [...new Set(DATA.flatMap(c => c.signals_present || []))];
 const signalRow = document.getElementById('signalRow');

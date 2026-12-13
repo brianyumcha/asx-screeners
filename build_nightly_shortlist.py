@@ -4,36 +4,36 @@ before tomorrow's open" list.
 
 Signals (each screener's own definition, read from the result files this
 same scan.yml run just wrote - no extra network calls):
-  - HH: Higher-High fired on the daily timeframe this run (hh_daily). A
+  - hh: Higher-High fired on the daily timeframe this run (hh_daily). A
     fresh new-high event by definition, so it's new every day it fires.
-  - Breakout: OBV pre-breakout screener (asx_breakout_results.html).
-  - Pullback: Pullback / Zag Zone screener (asx_pullback_results.html).
-  - Volume: Volume anomaly screener (asx_volume_anomaly_results.html).
-  - RSI D / RSI W: bullish RSI divergence, daily / weekly
-    (reversal-rsi.html). Bearish divergences are ignored.
+  - breakout: OBV pre-breakout screener (asx_breakout_results.html).
+  - pullback: Pullback / Zag Zone screener (asx_pullback_results.html).
+  - volume: Volume anomaly screener (asx_volume_anomaly_results.html).
+  - rsi_d / rsi_w: bullish (regular) RSI divergence, daily / weekly
+    (reversal-rsi.html). Bearish divergences are ignored. Not a double-up
+    with Pullback, which scores HIDDEN bullish divergence (a continuation
+    signal) inside its own retracement zone.
 
 "New today" = the screener's own streak tracker says the ticker's current
 streak started today (its card's "Since" stat reads "Today" - see each
-screener's first_seen logic and its STREAK/gap tolerance). A ticker that's
-been sitting on a list for days is left out; one that dropped off and came
-back after the gap tolerance counts as new again.
+screener's first_seen logic and its gap tolerance). A ticker that's been
+sitting on a list for days is left out; one that dropped off and came back
+after the gap tolerance counts as new again.
 
-Unlike conviction-stack.html (2+ signals, includes insider/FA), a single
-fresh signal is enough to appear here - rows are ranked by how many of
-these signals fired new today.
+Rendered with dashboard_template.render_dashboard_html, same as the
+screener pages: Charts/Table toggle, sector/size filters, and the
+signals_present filter row (one pill per signal, multi-select = must have
+all selected). Score = number of signals that fired new today x 20.
 
 Only meaningful after a full (after-close) scan.yml run: intraday runs
 don't produce the Breakout/Pullback/Volume/RSI files fresh, so scan.yml
 only runs this on full_run.
 """
-import datetime
 import json
 import re
 
-from company_blurb import TOOLTIP_HTML, blurb_js, load_blurbs
-from dashboard_template import render_nav
+from dashboard_template import render_dashboard_html
 
-TEMPLATE = "nightly_shortlist_template.html"
 OUTPUT = "nightly-shortlist.html"
 
 HH_FILE = "asx_hh_results.html"
@@ -43,6 +43,11 @@ CARD_FILES = {
     "volume": "asx_volume_anomaly_results.html",
     "rsi": "reversal-rsi.html",
 }
+SIG_ORDER = ["hh", "breakout", "pullback", "volume", "rsi_d", "rsi_w"]
+SIG_SHORT = {"hh": "HH", "breakout": "Breakout", "pullback": "Pullback",
+             "volume": "Volume", "rsi_d": "RSI D", "rsi_w": "RSI W"}
+BAR_KEYS = ("dates", "opens", "highs", "lows", "closes", "volumes")
+RSI_PERIOD = 14
 
 
 def load_json_data(path, varname="DATA"):
@@ -61,8 +66,23 @@ def stat(card, label):
     return None
 
 
-def is_new_today(card):
-    return stat(card, "Since") == "Today"
+def wilder_rsi(closes, period=RSI_PERIOD):
+    out = [None] * len(closes)
+    if len(closes) <= period:
+        return out
+    gains = losses = 0.0
+    for i in range(1, period + 1):
+        d = closes[i] - closes[i - 1]
+        gains += max(d, 0)
+        losses += max(-d, 0)
+    avg_g, avg_l = gains / period, losses / period
+    for i in range(period, len(closes)):
+        if i > period:
+            d = closes[i] - closes[i - 1]
+            avg_g = (avg_g * (period - 1) + max(d, 0)) / period
+            avg_l = (avg_l * (period - 1) + max(-d, 0)) / period
+        out[i] = 100.0 if avg_l == 0 else round(100 - 100 / (1 + avg_g / avg_l), 2)
+    return out
 
 
 def main():
@@ -71,14 +91,17 @@ def main():
     def get(r):
         t = r["ticker"]
         if t not in info:
-            info[t] = {"name": None, "sector": None, "mcap": None, "price": None,
-                       "change1d": None, "sigs": {}}
+            info[t] = {"ticker": t, "sigs": {}, "bars": None, "rsi": None}
         d = info[t]
-        d["name"] = d["name"] or r.get("name")
-        d["sector"] = d["sector"] or r.get("sector")
-        d["mcap"] = d["mcap"] or (r.get("market_cap") or None)
-        d["price"] = d["price"] if d["price"] is not None else r.get("price")
-        d["change1d"] = d["change1d"] if d["change1d"] is not None else r.get("change_1d")
+        for k in ("name", "sector", "market_cap", "price", "change_1d", "fa_badge", "ta_badge"):
+            if d.get(k) in (None, "", 0) and r.get(k) not in (None, ""):
+                d[k] = r[k]
+        # Keep the longest bar history available (screener cards carry ~260
+        # bars + volume; HH rows only ~130 and no volume).
+        if r.get("closes") and (d["bars"] is None or len(r["closes"]) > len(d["bars"]["closes"])):
+            d["bars"] = {k: r.get(k) or [0] * len(r["closes"]) for k in BAR_KEYS}
+            if r.get("rsi"):
+                d["rsi"] = r["rsi"]
         return d
 
     counts = {}
@@ -86,63 +109,84 @@ def main():
     for r in load_json_data(HH_FILE):
         if not r.get("hh_daily"):
             continue
-        bits = []
-        if r.get("high_tier"):
-            bits.append(f"{r['high_tier']} high")
-        if r.get("obv_daily"):
-            bits.append("OBV confirms")
+        bits = [b for b in (f"{r['high_tier']} high" if r.get("high_tier") else None,
+                            "OBV confirms" if r.get("obv_daily") else None) if b]
         get(r)["sigs"]["hh"] = " · ".join(bits)
         counts["hh"] = counts.get("hh", 0) + 1
 
     for key, path in CARD_FILES.items():
         for c in load_json_data(path):
-            if not is_new_today(c):
+            if stat(c, "Since") != "Today":
                 continue
             if key == "rsi":
                 if c.get("direction") != "bull":
                     continue
                 sig = "rsi_" + ("d" if c.get("timeframe") == "daily" else "w")
-                detail = f"RSI gap {stat(c, 'RSI Gap')}"
-            elif key == "breakout":
-                sig, detail = key, f"RSI {stat(c, 'RSI')} · {stat(c, 'Gap')} below high · vol {stat(c, 'Vol')}"
+                detail = f"gap {stat(c, 'RSI Gap')}"
+            elif key == "volume":
+                sig = key
+                direction = stat(c, "Signal") or ""
+                detail = f"{stat(c, 'Rel Vol')} {'▲' if 'Up' in direction else '▼' if 'Down' in direction else '·'}"
             elif key == "pullback":
-                sig, detail = key, f"{stat(c, 'Retrace')} retrace · RSI {stat(c, 'RSI')}"
+                sig, detail = key, f"{stat(c, 'Retrace')}"
             else:
-                sig, detail = key, f"{stat(c, 'Rel Vol')} rel vol · {stat(c, 'Signal')}"
+                sig, detail = key, f"{stat(c, 'Gap')} off high"
             get(c)["sigs"][sig] = detail
             counts[sig] = counts.get(sig, 0) + 1
 
     print("New-today signals:", counts or "none")
 
-    blurbs = load_blurbs()
-    rows = sorted(info.items(), key=lambda kv: (-len(kv[1]["sigs"]), kv[0]))
-    data_lines = []
-    def js(v):
-        return json.dumps(v, ensure_ascii=False).replace("<", "\\u003c")
+    cards = []
+    for d in info.values():
+        if not d["bars"]:
+            continue  # no chart data from any source - can't render a card
+        sigs = [s for s in SIG_ORDER if s in d["sigs"]]
+        labels = " · ".join(SIG_SHORT[s] for s in sigs)
+        details = " · ".join(f"{SIG_SHORT[s]} {d['sigs'][s]}".strip() for s in sigs if d["sigs"][s])
+        card = {
+            "ticker": d["ticker"],
+            "name": d.get("name") or "",
+            "sector": d.get("sector") or "Other",
+            "market_cap": int(d.get("market_cap") or 0),
+            "price": d.get("price") or d["bars"]["closes"][-1],
+            "change_1d": d.get("change_1d") or 0.0,
+            "score": min(100, 20 * len(sigs)),
+            "first_seen_ts": 0,
+            "signals_present": sigs,
+            "stats": [
+                {"label": "Signals", "value": str(len(sigs))},
+                {"label": "New today", "value": labels},
+                {"label": "Detail", "value": details or "—"},
+            ],
+            "rsi": d["rsi"] or wilder_rsi(d["bars"]["closes"]),
+            **d["bars"],
+        }
+        for k in ("fa_badge", "ta_badge"):
+            if d.get(k):
+                card[k] = d[k]
+        cards.append(card)
 
-    for tk, d in rows:
-        # Index 8 is the company-overview tooltip text (company_blurb.py's
-        # contract for every page that uses TOOLTIP_HTML).
-        fields = [
-            js(tk), js(d["name"] or ""), js(d["sector"] or "Other"), js(len(d["sigs"])),
-            js(sorted(d["sigs"])), js(int(d["mcap"]) if d["mcap"] else None), js(d["price"]),
-            js(round(d["change1d"], 1) if d["change1d"] is not None else None),
-            blurb_js(blurbs, tk), js(d["sigs"]),
-        ]
-        data_lines.append("[" + ",".join(fields) + "]")
-    print(f"{len(rows)} ticker(s) on tonight's shortlist.")
+    print(f"{len(cards)} ticker(s) on tonight's shortlist.")
 
-    with open(TEMPLATE) as f:
-        template = f.read()
-    for ph in ("<<<FULL_DATA>>>", "<<<BLURB_TOOLTIP>>>"):
-        assert ph in template, f"template placeholder {ph} missing"
-    html = template.replace("<<<FULL_DATA>>>", ",\n".join(data_lines))
-    html = html.replace("<<<BUILD_DATE>>>", datetime.date.today().strftime("%a %-d %b %Y"))
-    html = html.replace("<<<NAV_HTML>>>", render_nav(OUTPUT))
-    html = html.replace("<<<BLURB_TOOLTIP>>>", TOOLTIP_HTML)
-    with open(OUTPUT, "w") as f:
-        f.write(html)
-    print(f"Wrote {OUTPUT} ({len(html)} bytes).")
+    render_dashboard_html(
+        cards,
+        total_scanned=len(cards),
+        title="Nightly Shortlist",
+        subtitle=("Every ticker with a <b>new</b> signal today on the after-close screeners — "
+                  "Higher-High, Pre-Breakout (OBV), Pullback, Volume Anomaly and bullish RSI "
+                  "divergence (daily / weekly). Score = signals fired × 20."),
+        footer_note=("\"New\" = the ticker's streak on that screener started today; names that have "
+                     "been sitting on a list are left out. HH: fresh daily Higher-High (tier, and "
+                     "whether OBV confirmed). Breakout: OBV pre-breakout (gap below its high). "
+                     "Pullback: in the 38.2–61.8% zone (retrace %). Volume: relative-volume anomaly "
+                     "(▲ up / ▼ down day). RSI D/W: regular bullish RSI divergence, daily/weekly "
+                     "(RSI gap). Pullback's own hidden-divergence check is a different signal. "
+                     "Not financial advice."),
+        out_path=OUTPUT,
+        default_sort_key="score",
+        default_mode="table",
+    )
+    print(f"Wrote {OUTPUT}.")
 
 
 if __name__ == "__main__":
