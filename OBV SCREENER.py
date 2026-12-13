@@ -949,6 +949,7 @@ def _base_card(r, badges):
         'market_cap': r['market_cap'], 'price': r['price'], 'change_1d': r['change_1d'],
         'score': r['score'],
         'setup': r['setup'], 'status': r['status'],   # flat fields for the extra_facets filters
+        'pivot': r['pivot'],   # breakout level - read by the nightly [PB] TradingView alert sync
         'fa_badge': b.get('fa'), 'ta_badge': b.get('ta'),
         'first_seen_ts': first_seen_ts,
         'stats': [
