@@ -14,7 +14,14 @@ resistance (the "pivot") on real volume:
           flat, height-capped range of 6 weeks-6 months, price pressing
           its upper third, more volume on up days than down days.
 
-Both also require accumulation (OBV rising through the base) and price
+  Flat top - a resistance level tested 2+ times (an ascending-triangle /
+          double-top retest), each pullback since holding higher, and
+          price tightening just under the line - catches a base forming
+          into resistance that is neither contracting (VCP) nor flat
+          enough to be a Range (SHV, 2026-12-13: 5.18 / 5.17 tops, lows
+          3.84 -> 4.81, coiling at 4.94).
+
+All three also require accumulation (OBV rising through the base) and price
 within PIVOT_MAX_GAP of the pivot. Status is "setting" (still below the
 pivot) or "breaking" (closed above it today on >= BREAKOUT_VOL_MULT x the
 50-day average volume).
@@ -49,6 +56,20 @@ VCP_TOLERANCE = 1.0         # pct points - a contraction may match the previous 
                             # this closely and still count as "not expanding"
 VCP_MAX_FIRST = 40.0        # % - a deeper first pullback isn't a VCP base
 VCP_MAX_FINAL = 12.0        # % - the last contraction must be tight
+
+# Flat top
+FT_LOOKBACK = 126           # ~6 months to find the resistance level in
+FT_TOUCH_TOL = 0.03         # a swing high within 3% of the top counts as a test
+FT_FRACTAL = 5              # a swing high is the highest bar within +/- this many bars
+FT_MIN_SEPARATION = 10      # tests closer than this are one test
+FT_LAST_TEST_WITHIN = 40    # the latest test must be recent - the base is forming now
+FT_MAX_GAP = 8.0            # % below resistance a forming flat top may sit
+FT_MIN_PULLBACK = 8.0       # % - the deepest pullback between tests must be real...
+FT_MIN_PULLBACK_ATR = 2.5   # ...or this many ATRs - otherwise it's a pinned stock (CWY,
+                            # SDF, BRI at calibration: takeover-pinned, 0.5-1% wide)
+FT_TIGHT_BARS = 10          # recent action must be tight:
+FT_TIGHT_MAX = 10.0         # last FT_TIGHT_BARS sessions' range <= this %...
+FT_TIGHT_ATR = 3.0          # ...or this many ATRs, whichever is larger
 
 # Range
 RANGE_WINDOWS = (120, 90, 60, 45, 30)   # longest qualifying window wins
@@ -204,6 +225,58 @@ def detect_vcp(closes, highs, lows, volumes):
             "depths": [round(d, 1) for d in depths], "base_start": pivot_idx}
 
 
+def detect_flattop(closes, highs, lows, volumes):
+    n = len(closes)
+    if n < FT_LOOKBACK + FT_FRACTAL + 2:
+        return None
+    a, b = n - 1 - FT_LOOKBACK, n - 1          # window excludes today
+    top = max(highs[a:b])
+    # Swing highs (fractal) close enough to the top to count as tests of it.
+    tests = []
+    for i in range(a + FT_FRACTAL, b):
+        win = highs[max(a, i - FT_FRACTAL):min(b, i + FT_FRACTAL + 1)]
+        if highs[i] >= max(win) and highs[i] >= top * (1 - FT_TOUCH_TOL):
+            if tests and i - tests[-1] < FT_MIN_SEPARATION:
+                if highs[i] > highs[tests[-1]]:
+                    tests[-1] = i
+                continue
+            tests.append(i)
+    # A swing high in the last FT_FRACTAL bars can't be confirmed by the
+    # window above yet - still count it if it's the highest since then.
+    tail = max(range(b - FT_FRACTAL, b), key=lambda i: highs[i])
+    if highs[tail] >= top * (1 - FT_TOUCH_TOL) and (not tests or tail - tests[-1] >= FT_MIN_SEPARATION):
+        if highs[tail] >= max(highs[tail - FT_FRACTAL:b]):
+            tests.append(tail)
+    if len(tests) < 2 or (b - 1) - tests[-1] > FT_LAST_TEST_WITHIN:
+        return None
+    # Each pullback (between tests, and since the last one) holds higher.
+    pull_lows = [min(lows[tests[k] + 1:tests[k + 1]]) for k in range(len(tests) - 1)]
+    if tests[-1] + 1 < b:
+        pull_lows.append(min(lows[tests[-1] + 1:b]))
+    if any(pull_lows[k] < pull_lows[k - 1] * 0.99 for k in range(1, len(pull_lows))):
+        return None
+    if (b - 1) - tests[0] < MIN_BASE_BARS:
+        return None
+    atr = atr_pct(closes, highs, lows)
+    deepest = (top - min(pull_lows)) / top * 100
+    if deepest < max(FT_MIN_PULLBACK, FT_MIN_PULLBACK_ATR * atr):
+        return None
+    rh, rl = max(highs[b - FT_TIGHT_BARS:b]), min(lows[b - FT_TIGHT_BARS:b])
+    tight = (rh - rl) / rl * 100 if rl > 0 else 999
+    if tight > max(FT_TIGHT_MAX, FT_TIGHT_ATR * atr):
+        return None
+    status, gap, vol_mult = _status(closes, volumes, top)
+    if not status or (status == "setting" and gap > FT_MAX_GAP):
+        return None
+    obv = obv_series(closes, volumes)
+    if slope(obv[n - 30:n]) <= 0:
+        return None
+    return {"setup": "flattop", "status": status, "pivot": top, "gap_pct": gap,
+            "vol_mult": vol_mult, "base_bars": (n - 1) - tests[0], "tests": len(tests),
+            "pull_lows": [round(x, 4) for x in pull_lows], "tight_pct": round(tight, 1),
+            "base_start": tests[0]}
+
+
 def detect_range(closes, highs, lows, volumes):
     n = len(closes)
     max_height = max(RANGE_MAX_HEIGHT, RANGE_MAX_HEIGHT_ATR * atr_pct(closes, highs, lows))
@@ -241,8 +314,10 @@ def detect_range(closes, highs, lows, volumes):
 
 
 def detect(closes, highs, lows, volumes):
-    """VCP takes precedence when both match - it's the more specific read."""
-    return detect_vcp(closes, highs, lows, volumes) or detect_range(closes, highs, lows, volumes)
+    """Most specific read wins: VCP, then Flat top, then Range."""
+    return (detect_vcp(closes, highs, lows, volumes)
+            or detect_flattop(closes, highs, lows, volumes)
+            or detect_range(closes, highs, lows, volumes))
 
 
 def score(res, closes, volumes):

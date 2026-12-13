@@ -12,6 +12,8 @@ and their calibration notes). A ticker qualifies as one of two setups:
           contractions inside the base, each no deeper than the last, with
           rising lows, the final one <= 12%; volume drying up (10d avg <=
           0.8x 50d); OBV rising over the base's right side.
+  Flat top - a resistance level tested 2+ times, each pullback since
+          holding higher, price tightening within 8% under it.
   Range - flat, height-capped sideways range of 30-120 sessions (no prior
           uptrend needed), price in its top third, more volume on up days
           than down days, OBV rising through the range.
@@ -698,6 +700,7 @@ def analyse_ticker(ticker_raw, ticker_frame, obv_days=OBV_DAYS, lookback_days=LO
                 'base_bars':  base['base_bars'],
                 'depths':     base.get('depths'),
                 'height_pct': base.get('height_pct'),
+                'tests':      base.get('tests'),
                 'dryup':      base.get('dryup'),
             })
         legacy_res = None
@@ -933,6 +936,8 @@ def _base_card(r, badges):
     b = badges.get(r['ticker'], {})
     if r['setup'] == 'vcp':
         setup = 'VCP ' + '/'.join(f"{d:.0f}" for d in r['depths']) + '%'
+    elif r['setup'] == 'flattop':
+        setup = f"Flat top {r['pivot']:g} · {r['tests']} tests"
     else:
         setup = f"Range {r['height_pct']:.0f}% · {r['base_bars']}d"
     if r['status'] == 'breaking':
@@ -988,6 +993,7 @@ def build_html_report(results, total_scanned, out_path, rs_leaders=None):
         title='📈 ASX Pre-Breakout Screener',
         subtitle=('Stocks in a real base just under resistance, or breaking out of one on volume. '
                   '<b>VCP</b>: uptrend + shrinking pullbacks (depths shown, e.g. 25/19/15/8%). '
+                  '<b>Flat top</b>: a resistance level tested 2+ times with higher lows underneath (level · tests). '
                   '<b>Range</b>: flat accumulation range (height · length), price in its top third. '
                   'Both need OBV rising and price within 10% of the pivot - or a close above it on 1.5×+ volume.'),
         footer_note=(
@@ -995,6 +1001,8 @@ def build_html_report(results, total_scanned, out_path, rs_leaders=None):
             'VCP: close &gt; SMA50 &gt; SMA150 &gt; SMA200 (200 rising), 30%+ off the 52w low, within 25% of the 52w high; '
             '2+ contractions in the base, none deeper than the one before, lows rising (a low within 5% of an earlier one is a range retest, not a VCP), '
             'first ≤ 40%, last ≤ 12%; volume drying up (last 10 sessions ≤ 0.8× the 50-day average); OBV rising over the last 30 sessions. '
+            'Flat top: 2+ swing highs within 3% of the 6-month high, the latest in the last 40 sessions; each pullback since holds higher; '
+            'deepest pullback ≥ 8% (or 2.5 ATRs); base ≥ 20 sessions; last 10 sessions within 10% (or 3 ATRs); within 8% of the level; OBV rising (30d). '
             'Range: 30-120 sessions, 6%+ tall and no taller than 30% (or 8 ATRs for volatile names), &lt; 10% drift, '
             'top third of the range, up-day volume ≥ 1.1× down-day volume, OBV rising. '
             'Dry-up = last 10 sessions\' volume vs the 50-day average (lower = quieter base). '
@@ -1007,7 +1015,7 @@ def build_html_report(results, total_scanned, out_path, rs_leaders=None):
         default_sort_dir=-1,
         extra_facets=[
             {'key': 'setup', 'label': 'Setup', 'all_label': 'All setups',
-             'options': [['vcp', 'VCP'], ['range', 'Range']]},
+             'options': [['vcp', 'VCP'], ['flattop', 'Flat top'], ['range', 'Range']]},
             {'key': 'status', 'label': 'Status', 'all_label': 'Any status',
              'options': [['setting', 'Setting up'], ['breaking', 'Breaking out']]},
         ],

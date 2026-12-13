@@ -174,7 +174,7 @@ def main():
         total_scanned=len(cards),
         title="Nightly Shortlist",
         subtitle=("Every ticker with a <b>new</b> signal today on the after-close screeners — "
-                  "Higher-High, Pre-Breakout (VCP / range base), Pullback, Volume Anomaly and bullish RSI "
+                  "Higher-High, Pre-Breakout (VCP / flat top / range base), Pullback, Volume Anomaly and bullish RSI "
                   "divergence (daily / weekly). Score = signals fired × 20."),
         footer_note=("\"New\" = the ticker's streak on that screener started today; names that have "
                      "been sitting on a list are left out. HH: fresh daily Higher-High (tier, and "
