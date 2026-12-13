@@ -1,0 +1,1914 @@
+{
+ "14D": {
+  "applied": true,
+  "current": "Utilities - Independent Power Producers",
+  "reason": "Develops and sells thermal storage equipment for industrial heat; it does not produce power.",
+  "sector": "industrials",
+  "suggested": "Specialty Industrial Machinery"
+ },
+ "3DA": {
+  "applied": true,
+  "current": "Other Industrial Metals & Mining",
+  "reason": "Makes metal powders and components for advanced manufacturing; it does not mine.",
+  "sector": "industrials",
+  "suggested": "Metal Fabrication"
+ },
+ "6KA": {
+  "applied": true,
+  "current": "Chromium",
+  "reason": "Makes metal powders and alloy products for manufacturing; it is not a chromium miner or explorer.",
+  "sector": "materials",
+  "suggested": "Materials Processing"
+ },
+ "AAI": {
+  "applied": true,
+  "current": "Bauxite / Alumina",
+  "reason": "Aluminium smelting is one of its two reporting segments, but the current tag leaves it out.",
+  "sector": "materials",
+  "suggested": "Bauxite / Alumina + Aluminium"
+ },
+ "AAL": {
+  "applied": true,
+  "current": "Conglomerates",
+  "reason": "A focused mining equipment and steel fabrication business, not a diversified conglomerate.",
+  "sector": "industrials",
+  "suggested": "Farm & Heavy Construction Machinery + Metal Fabrication"
+ },
+ "ABR": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Its flagship project is described as a gold and antimony project.",
+  "sector": "materials",
+  "suggested": "Gold + Antimony"
+ },
+ "ADA": {
+  "applied": true,
+  "current": "Rare Earths + Copper + Zinc / Lead",
+  "reason": "Its flagship is a fluorspar project, which the current tag leaves out.",
+  "sector": "materials",
+  "suggested": "Fluorspar + Rare Earths"
+ },
+ "ADC": {
+  "applied": true,
+  "current": "Rare Earths",
+  "reason": "Its stated focus is heavy mineral sands as well as rare earths.",
+  "sector": "materials",
+  "suggested": "Rare Earths + Mineral Sands"
+ },
+ "ADS": {
+  "applied": true,
+  "current": "Gaming / Media / Entertainment + Advertising / Marketing Technology",
+  "reason": "Pure ad-trading technology; it has no gaming or media/entertainment business.",
+  "sector": "tech",
+  "suggested": "Advertising / Marketing Technology"
+ },
+ "AGT": {
+  "applied": true,
+  "current": "Specialty Business Services",
+  "reason": "Now an AI content-governance software platform, not a business services firm.",
+  "sector": "comms",
+  "suggested": "Software - Application"
+ },
+ "AHN": {
+  "applied": true,
+  "current": "Iron Ore + Copper + Nickel + Platinum Group Metals + Chromium",
+  "reason": "Summary names only the Byro Magnetite (iron ore) project; copper, nickel, PGM and chromium are not mentioned.",
+  "sector": "materials",
+  "suggested": "Iron Ore"
+ },
+ "AI1": {
+  "applied": true,
+  "current": "Cybersecurity + Data Centers / Cloud Infrastructure",
+  "reason": "Its main focus is now graphene chip interconnects; cybersecurity and data centres are only parts of the legacy managed IT services arm.",
+  "sector": "tech",
+  "suggested": "Semiconductors + IT Services / Consulting"
+ },
+ "AIM": {
+  "applied": true,
+  "current": "Gaming / Media / Entertainment + Education Technology",
+  "reason": "Its core is AI-powered captioning for broadcast and media; education is only one of several end markets.",
+  "sector": "tech",
+  "suggested": "Gaming / Media / Entertainment + Artificial Intelligence / Machine Learning"
+ },
+ "AJL": {
+  "applied": true,
+  "current": "Coking Coal",
+  "reason": "Its main business is drilling services, plus UK oil and gas; it does not produce coking coal.",
+  "sector": "industrials",
+  "suggested": "Oil & Gas Equipment & Services"
+ },
+ "ALD": {
+  "applied": true,
+  "current": "Oil & Gas",
+  "reason": "Ampol refines, wholesales and retails fuel. It does not explore for or produce oil and gas.",
+  "sector": "energy",
+  "suggested": "Refining & Marketing"
+ },
+ "AM3": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Both named projects are gold-and-antimony projects.",
+  "sector": "materials",
+  "suggested": "Gold + Antimony"
+ },
+ "AM5": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Copper is listed first among its targets, and the Mt Isa North and Quinns copper-zinc projects are as prominent as its gold projects.",
+  "sector": "materials",
+  "suggested": "Gold + Copper"
+ },
+ "AMA": {
+  "applied": true,
+  "current": "Auto & Truck Dealerships",
+  "reason": "A collision repair and parts business; it does not sell vehicles.",
+  "sector": "industrials",
+  "suggested": "Personal Services + Auto Parts"
+ },
+ "AMD": {
+  "applied": true,
+  "current": "Bauxite / Alumina",
+  "reason": "Its main held asset is the Simandou North iron project; bauxite is only an option to acquire.",
+  "sector": "materials",
+  "suggested": "Iron Ore"
+ },
+ "AMX": {
+  "applied": true,
+  "current": "Software - Application",
+  "reason": "Mainly aerial survey and mapping services; software (MetroMap) is only part of the business.",
+  "sector": "industrials",
+  "suggested": "Specialty Business Services + Software - Application"
+ },
+ "ANO": {
+  "applied": true,
+  "current": "Aluminium",
+  "reason": "Mainly makes zinc oxide UV filters for sunscreens and skincare; the alumina powder is a minor cosmetic product line, not an aluminium business.",
+  "sector": "materials",
+  "suggested": "Chemicals"
+ },
+ "ANT": {
+  "applied": true,
+  "current": "Gold + Silver + Copper + Lithium + Molybdenum + Antimony",
+  "reason": "Renamed company with an antimony flagship; lithium and molybdenum aren't mentioned in the summary.",
+  "sector": "materials",
+  "suggested": "Antimony"
+ },
+ "APC": {
+  "applied": true,
+  "current": "Potash / Fertiliser",
+  "reason": "Moved away from potash after the 2024 rename; its main focus is now the Laverton Downs gold project.",
+  "sector": "materials",
+  "suggested": "Gold"
+ },
+ "APX": {
+  "applied": true,
+  "current": "HR / Workforce Software",
+  "reason": "Appen provides AI training data and model evaluation; it does not sell HR or workforce software.",
+  "sector": "tech",
+  "suggested": "Artificial Intelligence / Machine Learning"
+ },
+ "AQ1": {
+  "applied": true,
+  "current": "Industrials",
+  "reason": "The generic 'Industrials' tag should be the specific labour hire and recruitment category.",
+  "sector": "industrials",
+  "suggested": "Staffing & Employment Services"
+ },
+ "AT1": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "Its products are rapid blood diagnostic tests and HIV self-tests, not general medical devices.",
+  "sector": "healthcare",
+  "suggested": "Diagnostics & Pathology"
+ },
+ "AT4": {
+  "applied": true,
+  "current": "Tungsten",
+  "reason": "The flagship is an antimony project and antimony is listed first in the summary; a Tungsten-only tag leaves out the main focus.",
+  "sector": "materials",
+  "suggested": "Antimony + Tungsten"
+ },
+ "ATA": {
+  "applied": true,
+  "current": "Cybersecurity + Artificial Intelligence / Machine Learning",
+  "reason": "It is a broad IT consulting and managed services firm; cybersecurity and AI are just two of many service lines.",
+  "sector": "tech",
+  "suggested": "IT Services / Consulting"
+ },
+ "ATC": {
+  "applied": true,
+  "current": "Bauxite / Alumina + Graphite + Kaolin",
+  "reason": "Renamed to Altech Batteries in 2023 and now focused on battery technology; graphite isn't mentioned in the summary, and alumina is a secondary HPA operation.",
+  "sector": "materials",
+  "suggested": "Batteries + Kaolin"
+ },
+ "ATV": {
+  "applied": true,
+  "current": "IT Services / Consulting",
+  "reason": "Its main business is network orchestration software and SaaS, not IT consulting.",
+  "sector": "tech",
+  "suggested": "Software / Technology + Telecommunications / Connectivity"
+ },
+ "AVA": {
+  "applied": true,
+  "current": "Cybersecurity",
+  "reason": "Its products are physical security and intrusion-detection hardware, not cybersecurity software.",
+  "sector": "tech",
+  "suggested": "IoT / Hardware"
+ },
+ "AVD": {
+  "applied": true,
+  "current": "Infrastructure Operations",
+  "reason": "A traffic control services contractor; it does not own or operate infrastructure.",
+  "sector": "industrials",
+  "suggested": "Specialty Business Services"
+ },
+ "AVE": {
+  "applied": true,
+  "current": "Medicinal Cannabis",
+  "reason": "Its main business is making and selling its TPM drug delivery platform; cannabis is one pipeline product.",
+  "sector": "healthcare",
+  "suggested": "Pharmaceutical Manufacturing + Medicinal Cannabis"
+ },
+ "AVH": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "The summary describes it as a therapeutic acute wound care company focused on burns and skin defects.",
+  "sector": "healthcare",
+  "suggested": "Wound Care / Regenerative Medicine"
+ },
+ "BAP": {
+  "applied": true,
+  "current": "Specialty Retail",
+  "reason": "Main business is distributing auto parts to trade workshops; consumer retail stores are only part of it.",
+  "sector": "discretionary",
+  "suggested": "Auto Parts + Specialty Retail"
+ },
+ "BCA": {
+  "applied": true,
+  "current": "Manganese + Copper + Cobalt",
+  "reason": "The summary lists manganese, copper and iron targets. It does not mention cobalt.",
+  "sector": "materials",
+  "suggested": "Manganese + Copper"
+ },
+ "BCI": {
+  "applied": true,
+  "current": "Potash / Fertiliser",
+  "reason": "Mardie is mainly a salt project, and potash (SOP) is a byproduct. The current tag leaves out the main product.",
+  "sector": "materials",
+  "suggested": "Salt + Potash / Fertiliser"
+ },
+ "BEO": {
+  "applied": true,
+  "current": "Advertising / Marketing Technology + Education Technology",
+  "reason": "Its core is AI visitor analytics for venues; education is only one of many customer segments.",
+  "sector": "tech",
+  "suggested": "Artificial Intelligence / Machine Learning + Advertising / Marketing Technology"
+ },
+ "BHI": {
+  "applied": true,
+  "current": "Communication Services",
+  "reason": "Generic sector tag; the business is B2B weather alerting software and services, the same as its AER listing.",
+  "sector": "comms",
+  "suggested": "Software - Application"
+ },
+ "BIM": {
+  "applied": true,
+  "current": "Copper",
+  "reason": "Flagship asset is the Ravni Gold Project; copper is only one of several secondary targets.",
+  "sector": "materials",
+  "suggested": "Gold + Copper"
+ },
+ "BIO": {
+  "applied": true,
+  "current": "Packaged Foods",
+  "reason": "Sells probiotic and complementary medicines through pharmacies, which is closer to health/supplement products than packaged food",
+  "sector": "staples",
+  "suggested": "Household & Personal Products"
+ },
+ "BJY": {
+  "applied": true,
+  "current": "Financials",
+  "reason": "Summary describes a pure investment manager; the generic 'Financials' tag is too broad.",
+  "sector": "financials",
+  "suggested": "Asset Management"
+ },
+ "BM8": {
+  "applied": true,
+  "current": "Lithium + Gallium + Gold + Zinc / Lead + Silver + Copper",
+  "reason": "Flagship asset is the Bleiberg zinc-lead-germanium project; lithium is secondary.",
+  "sector": "materials",
+  "suggested": "Zinc / Lead + Lithium"
+ },
+ "BMM": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Summary leads with rare earths and EV metals; gold alone understates the focus.",
+  "sector": "materials",
+  "suggested": "Rare Earths + Gold"
+ },
+ "BOL": {
+  "applied": true,
+  "current": "Specialty Business Services",
+  "reason": "Its core business is supplying cranes and lifting equipment for hire.",
+  "sector": "industrials",
+  "suggested": "Rental & Leasing Services"
+ },
+ "BPM": {
+  "applied": true,
+  "current": "Gold + Silver + Copper + Nickel + Cobalt",
+  "reason": "Summary names only gold and nickel; silver, copper and cobalt aren't supported.",
+  "sector": "materials",
+  "suggested": "Gold + Nickel"
+ },
+ "BUR": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Summary names iron alongside lithium as a target commodity.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Lithium"
+ },
+ "C79": {
+  "applied": true,
+  "current": "Software - Application",
+  "reason": "PhotonAssay is mineral-analysis technology supplied to mining, not application software.",
+  "sector": "industrials",
+  "suggested": "Specialty Industrial Machinery"
+ },
+ "C7A": {
+  "applied": true,
+  "current": "Coal",
+  "reason": "Flagship asset is the Mareeba Gold Project. Coal is the Ashford coking (metallurgical) coal project.",
+  "sector": "materials",
+  "suggested": "Gold + Met Coal"
+ },
+ "CC5": {
+  "applied": true,
+  "current": "Infectious Disease",
+  "reason": "Makes laboratory automation and imaging for microbiology testing, not infectious-disease treatments.",
+  "sector": "healthcare",
+  "suggested": "Diagnostics & Pathology"
+ },
+ "CCM": {
+  "applied": true,
+  "current": "Kaolin + Bauxite / Alumina + Potash / Fertiliser",
+  "reason": "Summary names alumina (HPA flagship) and potash. Kaolin is not mentioned.",
+  "sector": "materials",
+  "suggested": "Bauxite / Alumina + Potash / Fertiliser"
+ },
+ "CCR": {
+  "applied": true,
+  "current": "IT Services / Consulting",
+  "reason": "It is a tech-enabled debt collection and receivables business, not an IT services provider.",
+  "sector": "tech",
+  "suggested": "Fintech / Payments"
+ },
+ "CG1": {
+  "applied": true,
+  "current": "Materials Processing",
+  "reason": "Makes and sells activated carbon products for pollution control, which is a specialty chemicals business rather than generic materials processing.",
+  "sector": "materials",
+  "suggested": "Chemicals"
+ },
+ "CGO": {
+  "applied": true,
+  "current": "Telecommunications / Connectivity",
+  "reason": "It is a general IT consultancy. Telecoms is only one of the sectors it serves.",
+  "sector": "tech",
+  "suggested": "IT Services / Consulting"
+ },
+ "CMD": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "The summary doesn't mention lithium. The flagship is a limestone (industrial minerals) project in Madagascar.",
+  "sector": "materials",
+  "suggested": "Materials"
+ },
+ "CMP": {
+  "applied": true,
+  "current": "Neurological / CNS",
+  "reason": "Sleep diagnostics is its lead product line alongside neurology/EEG; the current tag leaves out sleep.",
+  "sector": "healthcare",
+  "suggested": "Sleep Disorders + Neurological / CNS"
+ },
+ "CMX": {
+  "applied": true,
+  "current": "Bauxite / Alumina",
+  "reason": "The company has no significant operations. Its high-purity alumina work is a past activity.",
+  "sector": "materials",
+  "suggested": "Materials"
+ },
+ "CNQ": {
+  "applied": true,
+  "current": "Utilities - Regulated Water",
+  "reason": "It is a water treatment and metals recovery technology provider, not a regulated water utility.",
+  "sector": "industrials",
+  "suggested": "Pollution & Treatment Controls"
+ },
+ "COG": {
+  "applied": true,
+  "current": "Capital Markets",
+  "reason": "Its main businesses are finance broking and aggregation, lending and salary packaging, not capital markets activity.",
+  "sector": "financials",
+  "suggested": "Credit Services"
+ },
+ "COS": {
+  "applied": true,
+  "current": "Fintech / Payments",
+  "reason": "Its 'asset management' means physical assets and infrastructure systems, not financial assets or payments.",
+  "sector": "tech",
+  "suggested": "IT Services / Consulting"
+ },
+ "CPM": {
+  "applied": true,
+  "current": "Copper",
+  "reason": "The flagship is the Pyramid Gold project, so gold should lead the tag rather than copper alone.",
+  "sector": "materials",
+  "suggested": "Gold + Copper"
+ },
+ "CPN": {
+  "applied": true,
+  "current": "Gold + Nickel + Copper + Platinum Group Metals + Tin",
+  "reason": "The flagship is the Bygoo tin project, but the current tag lists tin last.",
+  "sector": "materials",
+  "suggested": "Tin + Gold"
+ },
+ "CSL": {
+  "applied": true,
+  "current": "Cardiovascular + Renal / Kidney",
+  "reason": "Plasma products (Behring) and flu vaccines (Seqirus) are the core businesses; cardiovascular/renal is only the Vifor segment.",
+  "sector": "healthcare",
+  "suggested": "Pharmaceutical Manufacturing + Infectious Disease"
+ },
+ "CTE": {
+  "applied": true,
+  "current": "Diagnostics & Pathology",
+  "reason": "Provides clinical trial storage and logistics, not diagnostic or pathology testing.",
+  "sector": "healthcare",
+  "suggested": "Medical Distribution"
+ },
+ "CUL": {
+  "applied": true,
+  "current": "Gold + Lithium + Nickel + Copper + Iron Ore",
+  "reason": "Summary lists no lithium. Its targets are gold, nickel, copper, iron ore, antimony and PGEs.",
+  "sector": "materials",
+  "suggested": "Gold + Nickel + Copper + Iron Ore"
+ },
+ "CUV": {
+  "applied": true,
+  "current": "Neurological / CNS",
+  "reason": "The lead drug SCENESSE treats EPP, a rare genetic light-sensitivity disorder; neurology is only a pipeline program.",
+  "sector": "healthcare",
+  "suggested": "Rare / Genetic Disease + Dermatology / Skin"
+ },
+ "CX8": {
+  "applied": true,
+  "current": "Artificial Intelligence / Machine Learning + Logistics / Supply Chain Technology",
+  "reason": "It makes edge hardware and AI control systems for industrial sites. Ports and logistics are just one of several end markets.",
+  "sector": "tech",
+  "suggested": "Artificial Intelligence / Machine Learning + IoT / Hardware"
+ },
+ "CXL": {
+  "applied": true,
+  "current": "Magnesium",
+  "reason": "Calix is mainly a decarbonisation and processing technology business (Leilac, SusPro, electric calcination, low-emissions cement and lime). Magnesia products are only one of its three segments.",
+  "sector": "materials",
+  "suggested": "Materials Processing + Magnesium"
+ },
+ "CYP": {
+  "applied": true,
+  "current": "Renal / Kidney",
+  "reason": "This is a stem cell platform whose most advanced product treats osteoarthritis; kidney transplant is a secondary program.",
+  "sector": "healthcare",
+  "suggested": "Wound Care / Regenerative Medicine + Bone / Orthopaedic"
+ },
+ "CYQ": {
+  "applied": true,
+  "current": "Leisure",
+  "reason": "Main products are bike cameras and lights, which are consumer electronics hardware rather than a leisure service.",
+  "sector": "discretionary",
+  "suggested": "Consumer Electronics"
+ },
+ "CZR": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Summary lists iron ore and magnetite first. A gold-only tag leaves out its main iron ore focus.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Gold"
+ },
+ "DAF": {
+  "applied": true,
+  "current": "Lithium + Tin + Silver + Gold + Copper",
+  "reason": "Summary describes only gold and silver exploration. There is no lithium, tin or copper.",
+  "sector": "materials",
+  "suggested": "Gold + Silver"
+ },
+ "DAL": {
+  "applied": true,
+  "current": "Zinc / Lead + Copper + Nickel + Platinum Group Metals",
+  "reason": "Summary lists gold first and adds critical minerals and rare earths. The current base-metals/PGM tag doesn't capture its main focus.",
+  "sector": "materials",
+  "suggested": "Gold + Rare Earths"
+ },
+ "DBI": {
+  "applied": true,
+  "current": "Integrated Freight & Logistics",
+  "reason": "It owns and operates a single coal export terminal, which is infrastructure rather than freight and logistics.",
+  "sector": "industrials",
+  "suggested": "Infrastructure Operations"
+ },
+ "DBO": {
+  "applied": true,
+  "current": "Copper",
+  "reason": "Summary and Yahoo industry put gold first. Copper is listed last.",
+  "sector": "materials",
+  "suggested": "Gold"
+ },
+ "DDR": {
+  "applied": true,
+  "current": "IoT / Hardware + Cybersecurity",
+  "reason": "It is a broad IT hardware and software distributor. Cybersecurity is just one of many product lines it sells.",
+  "sector": "tech",
+  "suggested": "IoT / Hardware"
+ },
+ "DGH": {
+  "applied": true,
+  "current": "Real Estate Services",
+  "reason": "Main business is property development and investment, with services as a secondary segment.",
+  "sector": "realestate",
+  "suggested": "Real Estate - Diversified"
+ },
+ "DLY": {
+  "applied": true,
+  "current": "Copper",
+  "reason": "Summary describes base minerals exploration led by fluorite, zinc, barium and lead. Copper is listed last.",
+  "sector": "materials",
+  "suggested": "Base Metals"
+ },
+ "DTL": {
+  "applied": true,
+  "current": "Data Centers / Cloud Infrastructure + IoT / Hardware",
+  "reason": "It is mainly a reseller and IT services provider, not a data centre operator or hardware maker.",
+  "sector": "tech",
+  "suggested": "IT Services / Consulting"
+ },
+ "DVP": {
+  "applied": true,
+  "current": "Mining Services",
+  "reason": "Summary leads with copper/zinc exploration and development (Woodlawn); mining services is only a secondary line.",
+  "sector": "materials",
+  "suggested": "Zinc / Lead + Mining Services"
+ },
+ "DWG": {
+  "applied": true,
+  "current": "Gaming / Media / Entertainment",
+  "reason": "It makes secure data software and gambling self-exclusion registers. It is not a gaming or entertainment business.",
+  "sector": "tech",
+  "suggested": "Software / Technology"
+ },
+ "DXB": {
+  "applied": true,
+  "current": "Gastrointestinal + Renal / Kidney",
+  "reason": "Both programs target kidney disease; the summary mentions no gastrointestinal program.",
+  "sector": "healthcare",
+  "suggested": "Renal / Kidney"
+ },
+ "EDE": {
+  "applied": true,
+  "current": "Hydrogen + Oil & Gas",
+  "reason": "Main business is carbon-nanotube concrete additives; hydrogen tech is secondary, and it has no oil & gas production or exploration.",
+  "sector": "energy",
+  "suggested": "Hydrogen"
+ },
+ "EDV": {
+  "applied": true,
+  "current": "Beverages - Wineries & Distilleries",
+  "reason": "Main business is liquor retailing (Dan Murphy's, BWS) and hotels/pubs, not wine or spirits production",
+  "sector": "staples",
+  "suggested": "Liquor Retail + Hotels"
+ },
+ "EGH": {
+  "applied": true,
+  "current": "Real Estate Services",
+  "reason": "It mainly owns and operates rental villages; services are secondary.",
+  "sector": "realestate",
+  "suggested": "Real Estate - Diversified"
+ },
+ "EMA": {
+  "applied": true,
+  "current": "Iron Ore + Lithium + Rare Earths",
+  "reason": "Summary lists only iron ore and rare earths as primary targets; lithium isn't mentioned.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Rare Earths"
+ },
+ "EMU": {
+  "applied": true,
+  "current": "Copper + Gold + Nickel + Silver + Tungsten",
+  "reason": "Tungsten isn't mentioned in the summary.",
+  "sector": "materials",
+  "suggested": "Copper + Gold + Nickel + Silver"
+ },
+ "EOL": {
+  "applied": true,
+  "current": "Logistics / Supply Chain Technology",
+  "reason": "It makes energy trading and risk management software. Logistics is only a minor feature of a few products.",
+  "sector": "tech",
+  "suggested": "Enterprise Software / ERP"
+ },
+ "EPM": {
+  "applied": true,
+  "current": "Uranium",
+  "reason": "Flagship is the Ivigtût critical minerals project in Greenland; uranium is one of many target commodities and the company dropped 'Uranium' from its name in 2012.",
+  "sector": "energy",
+  "suggested": "Critical Minerals"
+ },
+ "ERL": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Flagship Yuinmery is a copper-gold project, so copper is a main focus too.",
+  "sector": "materials",
+  "suggested": "Gold + Copper"
+ },
+ "EZL": {
+  "applied": true,
+  "current": "Asset Management",
+  "reason": "Stockbroking and equity capital markets work is one of its two core segments, next to private wealth.",
+  "sector": "financials",
+  "suggested": "Capital Markets + Asset Management"
+ },
+ "EZZ": {
+  "applied": true,
+  "current": "Biotechnology",
+  "reason": "The summary describes consumer wellness and skincare products, not biotechnology research or drug development.",
+  "sector": "discretionary",
+  "suggested": "Household & Personal Products"
+ },
+ "FBR": {
+  "applied": true,
+  "current": "Real Estate Services",
+  "reason": "Develops construction and welding robots; has no real estate services business.",
+  "sector": "industrials",
+  "suggested": "Specialty Industrial Machinery"
+ },
+ "FCL": {
+  "applied": true,
+  "current": "Fintech / Payments + Education Technology",
+  "reason": "It makes core insurance administration software. Its 'training and education' is only customer product training, not edtech.",
+  "sector": "tech",
+  "suggested": "Enterprise Software / ERP + Fintech / Payments"
+ },
+ "FCT": {
+  "applied": true,
+  "current": "Cybersecurity",
+  "reason": "Most of its product suite is network monitoring and management software. Cybersecurity is a secondary line.",
+  "sector": "tech",
+  "suggested": "Software / Technology + Cybersecurity"
+ },
+ "FGR": {
+  "applied": true,
+  "current": "Graphite",
+  "reason": "It makes graphene additive products rather than mining or exploring for graphite.",
+  "sector": "materials",
+  "suggested": "Chemicals"
+ },
+ "FNX": {
+  "applied": true,
+  "current": "Capital Markets",
+  "reason": "The summary leads with private credit lending as its main focus; stockbroking is now secondary.",
+  "sector": "financials",
+  "suggested": "Credit Services + Capital Markets"
+ },
+ "FRE": {
+  "applied": true,
+  "current": "Pharmaceutical Manufacturing",
+  "reason": "Firebrick sells a common-cold nasal and throat spray; nothing in the summary describes pharmaceutical manufacturing.",
+  "sector": "healthcare",
+  "suggested": "Infectious Disease + Respiratory"
+ },
+ "FXG": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Summary names antimony first, alongside gold, as its primary focus.",
+  "sector": "materials",
+  "suggested": "Antimony + Gold"
+ },
+ "GAS": {
+  "applied": true,
+  "current": "Oil & Gas",
+  "reason": "Flagship and only named project is the Rolleston West coal seam gas project.",
+  "sector": "energy",
+  "suggested": "Coal Seam Gas / CBM"
+ },
+ "GCM": {
+  "applied": true,
+  "current": "Graphite",
+  "reason": "The renamed company now leads with making heat sinks and cooling products; graphite exploration is secondary.",
+  "sector": "materials",
+  "suggested": "Thermal Management + Graphite"
+ },
+ "GCR": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Flagship is the Copper Hill project, and the summary describes the company as gold and copper focused.",
+  "sector": "materials",
+  "suggested": "Copper + Gold"
+ },
+ "GDF": {
+  "applied": true,
+  "current": "Real Estate Services",
+  "reason": "It is an industrial property investor and developer, not a services business.",
+  "sector": "realestate",
+  "suggested": "REIT - Industrial"
+ },
+ "GMN": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Flagship project is the Down Under Rare Earths Project; gold is only one of several commodities explored.",
+  "sector": "materials",
+  "suggested": "Rare Earths"
+ },
+ "GNM": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Summary describes gold, silver and copper exploration only; lithium is not mentioned.",
+  "sector": "materials",
+  "suggested": "Gold + Silver"
+ },
+ "GRX": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Summary says it primarily explores for copper (also antimony and gold) and Yahoo classes it as Copper; Gold alone misses the main focus.",
+  "sector": "materials",
+  "suggested": "Copper + Gold"
+ },
+ "GTE": {
+  "applied": true,
+  "current": "Potash / Fertiliser",
+  "reason": "Summary describes gold, copper and base metal exploration; there is no mention of potash or fertiliser.",
+  "sector": "materials",
+  "suggested": "Gold + Copper"
+ },
+ "GTI": {
+  "applied": true,
+  "current": "Software / Technology",
+  "reason": "Loyalty, rewards and promotional programs are marketing technology, not general software.",
+  "sector": "tech",
+  "suggested": "Advertising / Marketing Technology"
+ },
+ "H3E": {
+  "applied": true,
+  "current": "Oil & Gas + Hydrogen",
+  "reason": "Summary lists helium alongside hydrocarbons and natural hydrogen as explored commodities.",
+  "sector": "energy",
+  "suggested": "Oil & Gas + Hydrogen + Helium"
+ },
+ "HAL": {
+  "applied": false,
+  "current": "Asset Management",
+  "reason": "It sells research and portfolio tools to investors rather than managing client funds.",
+  "sector": "financials",
+  "skip_reason": "hand-confirmed manual override in HH SCREENER",
+  "suggested": "Financial Data & Stock Exchanges"
+ },
+ "HAR": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Its largest project is the Saraya uranium project; Gold alone misses the uranium focus.",
+  "sector": "materials",
+  "suggested": "Uranium + Gold"
+ },
+ "HAV": {
+  "applied": true,
+  "current": "Iron Ore + Gold + Copper + Cobalt",
+  "reason": "Summary lists copper and gold first and iron ore last; leading with Iron Ore misstates the main focus.",
+  "sector": "materials",
+  "suggested": "Copper + Gold + Cobalt + Iron Ore"
+ },
+ "HAW": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "The named projects are Trouser Legs and the Mt Bevan magnetite project. Lithium comes only through a 34% minority JV, and Yahoo classifies the company as Gold.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Gold"
+ },
+ "HE8": {
+  "applied": true,
+  "current": "Oil & Gas + Thermal Coal",
+  "reason": "No current coal activity; the coal link is only its former name (New Horizon Coal, changed in 2010).",
+  "sector": "energy",
+  "suggested": "Oil & Gas"
+ },
+ "HMD": {
+  "applied": true,
+  "current": "Women's Health / Fertility + Cardiovascular",
+  "reason": "HeraBEAT monitors heart rate in pregnancy and is not a cardiovascular disease product. HeraCARE is a digital health platform.",
+  "sector": "healthcare",
+  "suggested": "Women's Health / Fertility + Digital Health / Health IT"
+ },
+ "HMX": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Its main asset is the 3,000 sq km Mount Isa copper-cobalt-gold project. Gold alone understates the copper focus.",
+  "sector": "materials",
+  "suggested": "Copper + Gold"
+ },
+ "HPC": {
+  "applied": true,
+  "current": "Food Distribution",
+  "reason": "Markets its own hydration drink brand (Hydralyte) rather than acting as a food distributor",
+  "sector": "staples",
+  "suggested": "Beverages - Non-Alcoholic"
+ },
+ "HPR": {
+  "applied": true,
+  "current": "Oil & Gas + Geothermal",
+  "reason": "Summary describes only oil and gas royalties; there is no geothermal activity.",
+  "sector": "energy",
+  "suggested": "Oil & Gas"
+ },
+ "HSN": {
+  "applied": true,
+  "current": "Enterprise Software / ERP + Gaming / Media / Entertainment",
+  "reason": "Its media exposure is billing software for telcos and pay-TV providers, not entertainment content.",
+  "sector": "tech",
+  "suggested": "Enterprise Software / ERP + Telecommunications / Connectivity"
+ },
+ "HYD": {
+  "applied": true,
+  "current": "Healthcare Technology",
+  "reason": "Its core business is engineering and design consulting. Healthcare is one segment alongside its services work.",
+  "sector": "tech",
+  "suggested": "IT Services / Consulting + Healthcare Technology"
+ },
+ "HZR": {
+  "applied": true,
+  "current": "Hydrogen + Graphite + Gas + Iron Ore",
+  "reason": "Gas and iron ore are only inputs to its process (feedstock and catalyst). Hydrogen and graphite are its products.",
+  "sector": "materials",
+  "suggested": "Hydrogen + Graphite"
+ },
+ "ICE": {
+  "applied": true,
+  "current": "Artificial Intelligence / Machine Learning + Education Technology",
+  "reason": "Education is just one customer group. The product is AI security and surveillance software, not education technology.",
+  "sector": "tech",
+  "suggested": "Artificial Intelligence / Machine Learning + Cybersecurity"
+ },
+ "IDT": {
+  "applied": true,
+  "current": "Medicinal Cannabis",
+  "reason": "IDT is mainly a contract manufacturer of APIs and finished medicines. Medicinal cannabis is only one of its product areas.",
+  "sector": "healthcare",
+  "suggested": "Pharmaceutical Manufacturing"
+ },
+ "IKE": {
+  "applied": true,
+  "current": "Artificial Intelligence / Machine Learning",
+  "reason": "The core business is a pole-measurement device and analysis software for utilities. AI is an add-on feature, not the main business.",
+  "sector": "tech",
+  "suggested": "IoT / Hardware + Software / Technology"
+ },
+ "IMU": {
+  "applied": true,
+  "current": "Cancer + Respiratory",
+  "reason": "Imugene's whole pipeline is oncology. The lung program is for non-small cell lung cancer, not a respiratory disease.",
+  "sector": "healthcare",
+  "suggested": "Cancer"
+ },
+ "IPG": {
+  "applied": true,
+  "current": "Specialty Industrial Machinery",
+  "reason": "Core business is distributing third-party electrical equipment, not making machinery.",
+  "sector": "industrials",
+  "suggested": "Industrial Distribution"
+ },
+ "IPX": {
+  "applied": true,
+  "current": "Mineral Sands",
+  "reason": "Now produces titanium metal powders. The Titan mineral sands project is only part of the business.",
+  "sector": "materials",
+  "suggested": "Materials Processing + Mineral Sands"
+ },
+ "IRI": {
+  "applied": true,
+  "current": "Fintech / Payments + Telecommunications / Connectivity",
+  "reason": "It makes IT performance-monitoring software. Payments and telecom are customer environments it monitors, not its business.",
+  "sector": "tech",
+  "suggested": "Software / Technology"
+ },
+ "IS3": {
+  "applied": true,
+  "current": "Advertising / Marketing Technology + Data Centers / Cloud Infrastructure",
+  "reason": "The main business is affiliate marketing. AI cloud infrastructure is only a strategic collaboration, not a current main line.",
+  "sector": "tech",
+  "suggested": "Advertising / Marketing Technology"
+ },
+ "ITS": {
+  "applied": true,
+  "current": "Cybersecurity + IoT / Hardware",
+  "reason": "IoT is a minor line item. Its secondary business is managed IT services, not hardware.",
+  "sector": "tech",
+  "suggested": "Cybersecurity + IT Services / Consulting"
+ },
+ "JNS": {
+  "applied": true,
+  "current": "Utilities - Renewable",
+  "reason": "Its main business is converting heavy trucks to electric and running battery-swap stations, not renewable power generation.",
+  "sector": "utilities",
+  "suggested": "EV Truck Conversion & Charging"
+ },
+ "KFM": {
+  "applied": true,
+  "current": "Copper + Gold + Lithium + Base Metals + Rare Earths",
+  "reason": "The summary doesn't mention lithium.",
+  "sector": "materials",
+  "suggested": "Copper + Gold + Base Metals + Rare Earths"
+ },
+ "KLS": {
+  "applied": true,
+  "current": "Railroads",
+  "reason": "Runs buses and ferries; the summary mentions no rail operations.",
+  "sector": "industrials",
+  "suggested": "Bus & Ferry Transport + Travel Services"
+ },
+ "KTA": {
+  "applied": true,
+  "current": "Gold + Copper + Lithium + Rare Earths + Base Metals",
+  "reason": "Flagship is the Zopkhito Antimony-Gold project in Georgia; the current tag leaves out antimony and lists lithium and rare earths first.",
+  "sector": "materials",
+  "suggested": "Antimony + Gold"
+ },
+ "L1M": {
+  "applied": true,
+  "current": "Lithium + Gold + Nickel",
+  "reason": "The only named project is the Mt Turner Gold Project, so gold should lead the tag.",
+  "sector": "materials",
+  "suggested": "Gold + Lithium"
+ },
+ "LDX": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "Its business is point-of-care diagnostic tests, not general medical devices.",
+  "sector": "healthcare",
+  "suggested": "Diagnostics & Pathology"
+ },
+ "LED": {
+  "applied": true,
+  "current": "Real Estate Services",
+  "reason": "It is a REIT that owns office buildings, not a real estate services provider.",
+  "sector": "realestate",
+  "suggested": "REIT - Office"
+ },
+ "LIB": {
+  "applied": true,
+  "current": "Uranium + Zinc / Lead + Cobalt + Copper + Rare Earths",
+  "reason": "The summary describes mineral sands, rare earth and gold projects in Brazil and Guyana; it mentions no uranium, zinc/lead, cobalt or copper.",
+  "sector": "materials",
+  "suggested": "Mineral Sands + Rare Earths + Gold"
+ },
+ "LIT": {
+  "applied": true,
+  "current": "Lithium + Chemicals + Potash / Fertiliser + Manganese",
+  "reason": "Its segments are Battery Recycling, Lithium Chemicals and Battery Materials; nothing in the summary relates to potash or fertiliser.",
+  "sector": "materials",
+  "suggested": "Battery Recycling + Lithium"
+ },
+ "LM8": {
+  "applied": true,
+  "current": "Nickel + Gold + Silver",
+  "reason": "\"Silver Lake\" is a place name; the company explores only for nickel and gold.",
+  "sector": "materials",
+  "suggested": "Nickel + Gold"
+ },
+ "MAP": {
+  "applied": true,
+  "current": "Autoimmune / Inflammatory",
+  "reason": "Its main segment is gut microbiome testing and supplements. The autoimmune drug work is a smaller R&D segment.",
+  "sector": "healthcare",
+  "suggested": "Diagnostics & Pathology + Gastrointestinal"
+ },
+ "MCM": {
+  "applied": true,
+  "current": "Thermal Coal",
+  "reason": "Flagship Makhado is a steelmaking hard coking coal project, not thermal coal.",
+  "sector": "energy",
+  "suggested": "Metallurgical Coal + Thermal Coal"
+ },
+ "MDX": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Its flagship is the Mt Forrest Iron project, and iron ore is one of its two segments. Gold alone leaves out the main asset.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Gold"
+ },
+ "MEG": {
+  "applied": true,
+  "current": "Rare Earths",
+  "reason": "Its flagship is the Iberian copper project. Rare earths are only one of several commodities it explores for.",
+  "sector": "materials",
+  "suggested": "Copper"
+ },
+ "MEM": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "Its lead products are sperm separation and handling devices for fertility treatment.",
+  "sector": "healthcare",
+  "suggested": "Women's Health / Fertility"
+ },
+ "MHC": {
+  "applied": true,
+  "current": "Uranium",
+  "reason": "Renamed to Manhattan Gold; flagship Hook Lake is a gold/VMS project, and uranium is secondary.",
+  "sector": "energy",
+  "suggested": "Gold"
+ },
+ "MIO": {
+  "applied": true,
+  "current": "Diamonds",
+  "reason": "The Diamonds tag comes from its old name (MacArthur Diamonds). It now explores for gold, lithium, iron ore, cobalt and nickel.",
+  "sector": "materials",
+  "suggested": "Gold + Lithium"
+ },
+ "MLG": {
+  "applied": true,
+  "current": "Building Materials",
+  "reason": "It is mainly a contractor providing haulage, crushing and civil work at mine sites. Aggregate production is only a small side business.",
+  "sector": "materials",
+  "suggested": "Mining Services"
+ },
+ "MML": {
+  "applied": true,
+  "current": "Silica",
+  "reason": "Since renaming from Allup Silica, its flagship is a titanium project. Silica sand is now secondary.",
+  "sector": "materials",
+  "suggested": "Mineral Sands + Silica"
+ },
+ "MMS": {
+  "applied": true,
+  "current": "Staffing & Employment Services",
+  "reason": "Main business is salary packaging admin and vehicle leasing, not staffing or recruitment.",
+  "sector": "industrials",
+  "suggested": "Specialty Business Services + Rental & Leasing Services"
+ },
+ "MNO": {
+  "applied": true,
+  "current": "Materials",
+  "reason": "Manganese is its main exploration target. The generic Materials label doesn't say what it explores for.",
+  "sector": "materials",
+  "suggested": "Manganese"
+ },
+ "MOH": {
+  "applied": true,
+  "current": "Gold + Nickel + Copper",
+  "reason": "The summary lists only gold and silver. Nickel and copper are no longer mentioned.",
+  "sector": "materials",
+  "suggested": "Gold + Silver"
+ },
+ "MPW": {
+  "applied": true,
+  "current": "Other Industrial Metals & Mining",
+  "reason": "Makes metal powders for 3D printing; it does not mine.",
+  "sector": "industrials",
+  "suggested": "Metal Fabrication"
+ },
+ "MSG": {
+  "applied": true,
+  "current": "Security & Protection Services",
+  "reason": "Traffic management is a contracted site service, not security or protection.",
+  "sector": "industrials",
+  "suggested": "Specialty Business Services"
+ },
+ "MTM": {
+  "applied": true,
+  "current": "Gold + Niobium + Lithium",
+  "reason": "Summary now leads with metal-recovery technology (flash joule heating) alongside exploration; current tag reflects exploration only.",
+  "sector": "materials",
+  "suggested": "Materials Processing + Gold"
+ },
+ "MX1": {
+  "applied": true,
+  "current": "Neurological / CNS",
+  "reason": "It makes X-ray imaging hardware for healthcare and security. It is not a neurology drug or therapy company, and stroke imaging is only one product.",
+  "sector": "healthcare",
+  "suggested": "Medical Devices (General)"
+ },
+ "MYG": {
+  "applied": true,
+  "current": "Communication Equipment",
+  "reason": "The business is mainly power and electrical equipment, not communications hardware.",
+  "sector": "industrials",
+  "suggested": "Electrical Equipment & Parts"
+ },
+ "NGY": {
+  "applied": true,
+  "current": "Oil & Gas + Coal Seam Gas / CBM",
+  "reason": "Business is purely coal bed methane; no oil activities.",
+  "sector": "energy",
+  "suggested": "Coal Seam Gas / CBM"
+ },
+ "NH3": {
+  "applied": true,
+  "current": "Graphite + Gold + Nickel + Copper + Base Metals",
+  "reason": "Flagship is now the WAH2 low-emissions ammonia project; the current tag lists only legacy exploration commodities.",
+  "sector": "materials",
+  "suggested": "Hydrogen + Graphite"
+ },
+ "NHC": {
+  "applied": true,
+  "current": "Thermal Coal + Oil & Gas",
+  "reason": "Summary describes only coal mining, port, agriculture and marketing, with no oil & gas activity.",
+  "sector": "energy",
+  "suggested": "Thermal Coal"
+ },
+ "NIM": {
+  "applied": true,
+  "current": "Copper + Silver + Cobalt + Molybdenum + Platinum Group Metals",
+  "reason": "Summary lists gallium first among target commodities, but the current tag omits it.",
+  "sector": "materials",
+  "suggested": "Gallium + Copper"
+ },
+ "NL8": {
+  "applied": true,
+  "current": "Communication Services",
+  "reason": "Generic sector tag; the business is enterprise AI data-routing and governance infrastructure software.",
+  "sector": "comms",
+  "suggested": "Software - Infrastructure"
+ },
+ "NMT": {
+  "applied": true,
+  "current": "Lithium + Vanadium + Gold + Chemicals",
+  "reason": "Summary describes the main business as recycling and recovering critical materials from waste streams; the current tag reads as a commodity miner.",
+  "sector": "materials",
+  "suggested": "Materials Processing + Vanadium"
+ },
+ "NOR": {
+  "applied": true,
+  "current": "Cybersecurity",
+  "reason": "The core business is voice and messaging services for consumers and telcos. Fraud and scam detection is only one feature.",
+  "sector": "tech",
+  "suggested": "Telecommunications / Connectivity"
+ },
+ "NWH": {
+  "applied": true,
+  "current": "Conglomerates",
+  "reason": "All of its segments are contracting, construction and mining services, not unrelated businesses.",
+  "sector": "industrials",
+  "suggested": "Engineering & Construction"
+ },
+ "NX1": {
+  "applied": true,
+  "current": "Cancer + Mental Health",
+  "reason": "IRX-211 manages cancer pain rather than treating cancer. The rest of the pipeline is panic disorder and depression.",
+  "sector": "healthcare",
+  "suggested": "Pain Management + Mental Health"
+ },
+ "NYM": {
+  "applied": true,
+  "current": "Lithium + Nickel + Copper + Platinum Group Metals + Rare Earths",
+  "reason": "The summary does not mention nickel or platinum group metals. Lithium, copper and rare earths are the commodities it lists first.",
+  "sector": "materials",
+  "suggested": "Lithium + Copper + Rare Earths"
+ },
+ "OB1": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "The summary describes only gold exploration, and its flagship is a gold project. Lithium is not mentioned.",
+  "sector": "materials",
+  "suggested": "Gold"
+ },
+ "OBL": {
+  "applied": true,
+  "current": "Asset Management",
+  "reason": "The summary describes litigation and dispute finance, not managing investment funds for clients.",
+  "sector": "financials",
+  "suggested": "Capital Markets"
+ },
+ "OCA": {
+  "applied": true,
+  "current": "Aged Care + Neurological / CNS",
+  "reason": "It runs retirement villages and aged care homes. Dementia care is one service within aged care, not a separate neurology business.",
+  "sector": "healthcare",
+  "suggested": "Aged Care"
+ },
+ "OCL": {
+  "applied": true,
+  "current": "Education Technology",
+  "reason": "It sells information governance and regulatory software to government and finance. Education is only a minor services line.",
+  "sector": "tech",
+  "suggested": "Enterprise Software / ERP"
+ },
+ "OCN": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "It renamed from Oceana Lithium and acquired a rare earths and niobium project, so its focus is now wider than lithium alone.",
+  "sector": "materials",
+  "suggested": "Rare Earths + Niobium + Lithium"
+ },
+ "OFX": {
+  "applied": true,
+  "current": "Capital Markets",
+  "reason": "OFX's core business is cross-border payments and FX transfers, which fits Fintech / Payments better than Capital Markets.",
+  "sector": "financials",
+  "suggested": "Fintech / Payments"
+ },
+ "OM1": {
+  "applied": true,
+  "current": "Copper + Gold + Nickel + Platinum Group Metals + Lithium",
+  "reason": "The summary does not mention platinum group metals. Antimony appears early in its commodity list.",
+  "sector": "materials",
+  "suggested": "Copper + Antimony + Gold + Nickel + Lithium"
+ },
+ "ORT": {
+  "applied": true,
+  "current": "Materials",
+  "reason": "Summary describes a pure silica sand explorer; the generic 'Materials' tag hides this.",
+  "sector": "materials",
+  "suggested": "Silica"
+ },
+ "OSS": {
+  "applied": true,
+  "current": "Pharmaceutical Manufacturing",
+  "reason": "Mainly sells seaweed-based food, supplement and cosmetic products and ingredients, not pharmaceutical manufacturing.",
+  "sector": "healthcare",
+  "suggested": "Consumer Health & Wellness"
+ },
+ "P1E": {
+  "applied": true,
+  "current": "Oil & Gas + Hydrogen",
+  "reason": "Now a hydrogen/electric vehicle and charging business; summary has no oil & gas activity.",
+  "sector": "energy",
+  "suggested": "Hydrogen"
+ },
+ "PAT": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Renamed from Patriot Lithium; the portfolio now leads with silver-gold (Peru) and copper (Zambia), with lithium only one of three projects.",
+  "sector": "materials",
+  "suggested": "Copper + Silver + Gold + Lithium"
+ },
+ "PCP": {
+  "applied": true,
+  "current": "Asset Management",
+  "reason": "The summary describes capital raising and M&A advisory services, not managing investment funds.",
+  "sector": "financials",
+  "suggested": "Capital Markets"
+ },
+ "PFE": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Renamed from Pantera Lithium; the summary now describes only silver-antimony exploration in Arkansas, with no lithium.",
+  "sector": "materials",
+  "suggested": "Silver + Antimony"
+ },
+ "PGM": {
+  "applied": true,
+  "current": "Platinum Group Metals + Gold + Zinc / Lead",
+  "reason": "Summary says it explores only for gold; nothing supports the PGM or zinc/lead parts of the tag.",
+  "sector": "materials",
+  "suggested": "Gold"
+ },
+ "PIL": {
+  "applied": true,
+  "current": "Info Tech",
+  "reason": "Main business is mobile banking, payments and remittance platforms.",
+  "sector": "tech",
+  "suggested": "Fintech / Payments"
+ },
+ "PIM": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Lithium is just one of three projects; the summary lists mineral sands and rare earths/uranium projects first.",
+  "sector": "materials",
+  "suggested": "Mineral Sands + Rare Earths + Lithium"
+ },
+ "PKO": {
+  "applied": true,
+  "current": "Gold + Lithium + Rare Earths",
+  "reason": "The flagship Eastman project is a PGE project, which the current tag leaves out.",
+  "sector": "materials",
+  "suggested": "Platinum Group Metals + Gold + Lithium + Rare Earths"
+ },
+ "PKY": {
+  "applied": true,
+  "current": "Semiconductors",
+  "reason": "It makes AI software for chip design and clinical trials. It does not make semiconductors.",
+  "sector": "tech",
+  "suggested": "Artificial Intelligence / Machine Learning"
+ },
+ "PNN": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Flagship project is the Morro do Ferro rare earths project, not lithium.",
+  "sector": "materials",
+  "suggested": "Rare Earths"
+ },
+ "PNV": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "Main products are NovoSorb dermal matrices for burns and wounds, which fits wound care better than general devices.",
+  "sector": "healthcare",
+  "suggested": "Wound Care / Regenerative Medicine"
+ },
+ "PPK": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Makes LFP batteries and energy storage systems; it does not mine or explore for lithium.",
+  "sector": "materials",
+  "suggested": "Battery Storage"
+ },
+ "PR1": {
+  "applied": true,
+  "current": "Nickel + Gold + Copper + Lithium",
+  "reason": "Its focus is now the Garnet Hills graphite and garnet project. The summary does not mention nickel, gold, copper or lithium.",
+  "sector": "materials",
+  "suggested": "Graphite"
+ },
+ "PRM": {
+  "applied": true,
+  "current": "Oil & Gas",
+  "reason": "Flagship project is helium and natural hydrogen, not oil and gas.",
+  "sector": "energy",
+  "suggested": "Helium + Hydrogen"
+ },
+ "PRO": {
+  "applied": true,
+  "current": "Software / Technology",
+  "reason": "Its lead product, Snare, is a security analytics and log management platform.",
+  "sector": "tech",
+  "suggested": "Cybersecurity"
+ },
+ "PTL": {
+  "applied": true,
+  "current": "Household & Personal Products",
+  "reason": "The only business listed is gift hampers. It no longer makes household or personal products.",
+  "sector": "staples",
+  "suggested": "Consumer Staples"
+ },
+ "PTR": {
+  "applied": true,
+  "current": "Copper",
+  "reason": "Flagship is a titanium project within a mineral sands project; copper is a secondary target.",
+  "sector": "materials",
+  "suggested": "Mineral Sands"
+ },
+ "PXX": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "The main focus is copper (copper is listed first, and all three properties are copper or copper-gold); gold alone understates it.",
+  "sector": "materials",
+  "suggested": "Copper + Gold"
+ },
+ "R8R": {
+  "applied": true,
+  "current": "Gold + Silver + Copper + Lithium + Rare Earths",
+  "reason": "Summary lists gold, silver, zinc, lead, copper and antimony; lithium and rare earths are not mentioned.",
+  "sector": "materials",
+  "suggested": "Gold + Silver + Zinc / Lead"
+ },
+ "RAC": {
+  "applied": true,
+  "current": "Cancer + Respiratory",
+  "reason": "All programs are cancer treatments; lung cancer belongs under Cancer, not Respiratory.",
+  "sector": "healthcare",
+  "suggested": "Cancer"
+ },
+ "RAP": {
+  "applied": true,
+  "current": "Silver + Copper + Gold + Zinc / Lead + Cobalt",
+  "reason": "Flagship is the Chester Copper project; cobalt is not mentioned in the summary.",
+  "sector": "materials",
+  "suggested": "Copper + Silver + Zinc / Lead"
+ },
+ "RCL": {
+  "applied": true,
+  "current": "Education Technology + Logistics / Supply Chain Technology",
+  "reason": "Logistics is only one of the training courses it offers. It is not a logistics technology business.",
+  "sector": "tech",
+  "suggested": "Education Technology"
+ },
+ "REG": {
+  "applied": true,
+  "current": "Aged Care + Neurological / CNS",
+  "reason": "Dementia care is one of its aged care services; it is not a neurological/CNS business.",
+  "sector": "healthcare",
+  "suggested": "Aged Care"
+ },
+ "RIC": {
+  "applied": true,
+  "current": "Packaged Foods",
+  "reason": "Its business is animal feed and fertilisers, which are farm inputs, not packaged foods for people.",
+  "sector": "staples",
+  "suggested": "Farm Products"
+ },
+ "RKN": {
+  "applied": true,
+  "current": "Fintech / Payments",
+  "reason": "Its core business is accounting and payroll software. Payments is a smaller add-on.",
+  "sector": "tech",
+  "suggested": "Enterprise Software / ERP + Fintech / Payments"
+ },
+ "RLC": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Summary lists iron ore and magnetite first and calls Burracoppin a gold and iron project, so gold alone is incomplete.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Gold"
+ },
+ "RML": {
+  "applied": true,
+  "current": "Gold + Copper + Nickel + Cobalt + Iron Ore",
+  "reason": "Summary lists antimony, gold, tungsten, copper and silver; nickel, cobalt and iron ore are not mentioned (cobalt reflects its former name, Northern Cobalt).",
+  "sector": "materials",
+  "suggested": "Antimony + Gold + Tungsten"
+ },
+ "RND": {
+  "applied": true,
+  "current": "Silver",
+  "reason": "Summary lists gold alongside silver, and Yahoo classifies it as Gold; silver alone understates the gold exposure.",
+  "sector": "materials",
+  "suggested": "Gold + Silver"
+ },
+ "RTH": {
+  "applied": true,
+  "current": "Software - Infrastructure",
+  "reason": "It sells data and software for racing and wagering, which is application software, not infrastructure software.",
+  "sector": "industrials",
+  "suggested": "Software - Application"
+ },
+ "S32": {
+  "applied": true,
+  "current": "Manganese + Aluminium",
+  "reason": "Half its segments (Sierra Gorda, Cannington, Hermosa) and its exploration are in copper, silver, lead and zinc, which the current tag omits.",
+  "sector": "materials",
+  "suggested": "Base Metals + Manganese + Aluminium"
+ },
+ "SBK": {
+  "applied": true,
+  "current": "Oil & Gas",
+  "reason": "Mineral explorer (nickel, tin, lithium, copper, gold). No oil and gas activity described.",
+  "sector": "energy",
+  "suggested": "Metals Exploration"
+ },
+ "SBZ": {
+  "applied": true,
+  "current": "Asset Management",
+  "reason": "Renamed company now mainly makes and sells schoolwear; investment management is secondary.",
+  "sector": "industrials",
+  "suggested": "Apparel Manufacturing + Asset Management"
+ },
+ "SCX": {
+  "applied": true,
+  "current": "IT Services / Consulting",
+  "reason": "It runs an AI inference infrastructure platform. It is not an IT consulting firm.",
+  "sector": "tech",
+  "suggested": "Artificial Intelligence / Machine Learning + Data Centers / Cloud Infrastructure"
+ },
+ "SDR": {
+  "applied": true,
+  "current": "Fintech / Payments",
+  "reason": "It mainly sells hotel distribution and booking software. Payments is one add-on product.",
+  "sector": "tech",
+  "suggested": "Software / Technology"
+ },
+ "SEA": {
+  "applied": true,
+  "current": "Packaged Foods",
+  "reason": "SeaFeed is a seaweed-based bioactive feed additive, not a packaged consumer food.",
+  "sector": "staples",
+  "suggested": "Farm Products"
+ },
+ "SEN": {
+  "applied": true,
+  "current": "Cybersecurity + Gaming / Media / Entertainment",
+  "reason": "Gaming is just one customer industry. Senetas is not a media or entertainment business.",
+  "sector": "tech",
+  "suggested": "Cybersecurity"
+ },
+ "SGLLV": {
+  "applied": true,
+  "current": "Farm Products",
+  "reason": "Most of its business is branded consumer rice and grocery products, alongside bulk rice and animal feed.",
+  "sector": "staples",
+  "suggested": "Packaged Foods + Farm Products"
+ },
+ "SHM": {
+  "applied": true,
+  "current": "Specialty Retail",
+  "reason": "Shriro is a distributor and brand owner of appliances, BBQs and bathware, not a retailer.",
+  "sector": "discretionary",
+  "suggested": "Furnishings, Fixtures & Appliances"
+ },
+ "SHO": {
+  "applied": true,
+  "current": "Internet Content & Information",
+  "reason": "Its main products are now gaming platforms (HeroPlay casual gaming and the GV Game Pass subscription); the football content app is secondary.",
+  "sector": "comms",
+  "suggested": "Electronic Gaming & Multimedia + Internet Content & Information"
+ },
+ "SHV": {
+  "applied": true,
+  "current": "Packaged Foods",
+  "reason": "It is mainly an almond orchard grower and processor that sells nuts as ingredients.",
+  "sector": "staples",
+  "suggested": "Farm Products"
+ },
+ "SIS": {
+  "applied": true,
+  "current": "Logistics / Supply Chain Technology",
+  "reason": "It sells energy and carbon reporting software. Logistics is only one customer industry.",
+  "sector": "tech",
+  "suggested": "Software / Technology"
+ },
+ "SIX": {
+  "applied": true,
+  "current": "Auto Parts",
+  "reason": "Sprintex's main focus is now electric compressors and blowers for fuel-cell and industrial use, with superchargers only a secondary segment.",
+  "sector": "discretionary",
+  "suggested": "Specialty Industrial Machinery"
+ },
+ "SK1": {
+  "applied": true,
+  "current": "Luxury Goods",
+  "reason": "Skinkandy is a mass-market piercing and jewellery retailer, similar to Lovisa, not a luxury goods brand.",
+  "sector": "discretionary",
+  "suggested": "Specialty Retail + Personal Services"
+ },
+ "SKM": {
+  "applied": true,
+  "current": "Copper",
+  "reason": "Flagship asset is the Zaranou Gold Project; copper is only one of several secondary commodities.",
+  "sector": "materials",
+  "suggested": "Gold"
+ },
+ "SKS": {
+  "applied": true,
+  "current": "Electrical Equipment & Parts",
+  "reason": "Mainly a design-and-install contractor for AV, electrical and cabling systems, not a maker of electrical equipment.",
+  "sector": "industrials",
+  "suggested": "Engineering & Construction"
+ },
+ "SKY": {
+  "applied": true,
+  "current": "Gold + Copper + Tungsten + Indium + Nickel",
+  "reason": "Flagship Tallebung is a tin-tungsten-silver project; tin is missing from the tag and indium/nickel aren't mentioned.",
+  "sector": "materials",
+  "suggested": "Tin + Tungsten"
+ },
+ "SLB": {
+  "applied": true,
+  "current": "Lithium + Copper + Cobalt + Gold",
+  "reason": "Main focus is the Hill of Leaders Tungsten Project; tungsten isn't in the current tag and cobalt isn't mentioned.",
+  "sector": "materials",
+  "suggested": "Tungsten"
+ },
+ "SLD": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "Its only product, Evoke, is a spinal cord stimulator for chronic pain; 'General' devices undersells that focus.",
+  "sector": "healthcare",
+  "suggested": "Pain Management"
+ },
+ "SLX": {
+  "applied": true,
+  "current": "Semiconductors",
+  "reason": "Its main application is laser uranium enrichment for nuclear fuel; silicon for quantum computing is secondary.",
+  "sector": "industrials",
+  "suggested": "Uranium + Semiconductors"
+ },
+ "SOC": {
+  "applied": true,
+  "current": "Enterprise Software / ERP + Artificial Intelligence / Machine Learning",
+  "reason": "It is a consultancy that implements Microsoft products. It does not develop its own ERP or AI software.",
+  "sector": "tech",
+  "suggested": "IT Services / Consulting"
+ },
+ "SOM": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "Its whole product range treats sleep apnea and other sleep-related disorders, and 'Sleep Disorders' is an existing label.",
+  "sector": "healthcare",
+  "suggested": "Sleep Disorders"
+ },
+ "SP3": {
+  "applied": true,
+  "current": "Cybersecurity",
+  "reason": "It makes physical security cameras and connected devices. It is not a cybersecurity company.",
+  "sector": "tech",
+  "suggested": "IoT / Hardware"
+ },
+ "SPN": {
+  "applied": true,
+  "current": "Graphite",
+  "reason": "Develops graphene additive materials and photocatalytic hydrogen technology rather than mining graphite.",
+  "sector": "materials",
+  "suggested": "Chemicals + Hydrogen"
+ },
+ "SSL": {
+  "applied": true,
+  "current": "Real Estate Services",
+  "reason": "It is a diversified property and securities investor with unrelated operating businesses, not a real estate services provider.",
+  "sector": "realestate",
+  "suggested": "Real Estate - Diversified"
+ },
+ "STH": {
+  "applied": true,
+  "current": "Enterprise Software / ERP + Cybersecurity",
+  "reason": "It is mainly an SAP consultancy. Cybersecurity is one secondary service.",
+  "sector": "tech",
+  "suggested": "IT Services / Consulting + Enterprise Software / ERP"
+ },
+ "STV": {
+  "applied": true,
+  "current": "Entertainment",
+  "reason": "It is now an enterprise tech company: a SaaS platform with its own hardware plus network, Wi-Fi and satellite installation. It is not mainly an entertainment content business.",
+  "sector": "comms",
+  "suggested": "Software - Application + Information Technology Services"
+ },
+ "SVA": {
+  "applied": true,
+  "current": "Materials",
+  "reason": "The generic 'Materials' label hides a gold-led polymetallic explorer that also targets silver, zinc and lead.",
+  "sector": "materials",
+  "suggested": "Gold + Zinc / Lead"
+ },
+ "TAL": {
+  "applied": true,
+  "current": "IoT / Hardware + Artificial Intelligence / Machine Learning",
+  "reason": "Its main market is aged care and disability care technology, which the current tag misses.",
+  "sector": "tech",
+  "suggested": "Healthcare Technology + IoT / Hardware"
+ },
+ "TEE": {
+  "applied": true,
+  "current": "Oil & Gas + Helium",
+  "reason": "Named projects are natural hydrogen (Serpentine) and Beetaloo. No specific helium project is described.",
+  "sector": "energy",
+  "suggested": "Oil & Gas + Hydrogen"
+ },
+ "TEM": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "The summary doesn't mention lithium as a target; the Lithium label likely comes from its former name. The current projects are iron ore (Yalgoo) and the Mount Magnet gold field.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Gold"
+ },
+ "THR": {
+  "applied": true,
+  "current": "Uranium + Vanadium + Tungsten + Molybdenum + Gold",
+  "reason": "The flagship is now the HY-Range natural hydrogen and helium project, which the current tag leaves out.",
+  "sector": "materials",
+  "suggested": "Hydrogen + Uranium"
+ },
+ "TIO": {
+  "applied": true,
+  "current": "Chemicals",
+  "reason": "It explores for iron-titanium-vanadium in Quebec. The Chemicals tag likely comes from its former name, Clean Earth Chemical Corp.",
+  "sector": "materials",
+  "suggested": "Iron Ore + Vanadium"
+ },
+ "TLX": {
+  "applied": true,
+  "current": "Cancer + Renal / Kidney",
+  "reason": "Its kidney-related products (TLX250, TLX252) treat kidney cancer, not kidney disease, so the 'Renal / Kidney' label is misleading.",
+  "sector": "healthcare",
+  "suggested": "Cancer"
+ },
+ "TMK": {
+  "applied": true,
+  "current": "Thermal Coal + Coal Seam Gas / CBM",
+  "reason": "Pure coal seam gas explorer. No thermal coal mining is described.",
+  "sector": "energy",
+  "suggested": "Coal Seam Gas / CBM"
+ },
+ "TNM": {
+  "applied": true,
+  "current": "Graphite",
+  "reason": "The flagship is now the Nielle Gold Project; graphite is a secondary target.",
+  "sector": "materials",
+  "suggested": "Gold + Graphite"
+ },
+ "TPW": {
+  "applied": true,
+  "current": "Specialty Retail",
+  "reason": "Pure online retailer per summary; Internet Retail fits better than Specialty Retail.",
+  "sector": "discretionary",
+  "suggested": "Internet Retail"
+ },
+ "TRJ": {
+  "applied": true,
+  "current": "Medical Devices (General)",
+  "reason": "It makes analytical, lab-sampling and pathology consumables, not general medical devices.",
+  "sector": "healthcare",
+  "suggested": "Diagnostics & Pathology"
+ },
+ "TSK": {
+  "applied": true,
+  "current": "Rare Earths + Niobium + Copper + Nickel",
+  "reason": "The flagship is a rutile/heavy mineral sands project. The summary doesn't mention copper or nickel.",
+  "sector": "materials",
+  "suggested": "Mineral Sands + Rare Earths"
+ },
+ "TXR": {
+  "applied": true,
+  "current": "Silver",
+  "reason": "Gold projects (Viking, Blair North) are listed first, and the Botswana project is mainly zinc/lead. Silver is only a by-product commodity.",
+  "sector": "materials",
+  "suggested": "Gold + Zinc / Lead"
+ },
+ "TYX": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Its named projects are gold (Chinguar) and rare earths/niobium (Coola). No lithium project is listed.",
+  "sector": "materials",
+  "suggested": "Gold + Rare Earths"
+ },
+ "TZL": {
+  "applied": true,
+  "current": "Data Centers / Cloud Infrastructure + Logistics / Supply Chain Technology",
+  "reason": "It makes access control and smart locker hardware. It does not run data centres or logistics.",
+  "sector": "tech",
+  "suggested": "IoT / Hardware"
+ },
+ "UBN": {
+  "applied": true,
+  "current": "HR / Workforce Software + Education Technology",
+  "reason": "Sells strata and facilities management software. HR and education are only customer sectors, not what it does.",
+  "sector": "tech",
+  "suggested": "Enterprise Software / ERP"
+ },
+ "UCM": {
+  "applied": true,
+  "current": "Respiratory",
+  "reason": "Its lead products (USCOM 1A and BP+) are cardiovascular monitors, alongside its respiratory spirometers.",
+  "sector": "healthcare",
+  "suggested": "Cardiovascular + Respiratory"
+ },
+ "VAN": {
+  "applied": true,
+  "current": "Zinc / Lead + Lithium + Copper + Gold + Silver",
+  "reason": "The summary does not mention lithium.",
+  "sector": "materials",
+  "suggested": "Zinc / Lead + Copper + Gold + Silver"
+ },
+ "VEA": {
+  "applied": true,
+  "current": "Oil & Gas",
+  "reason": "A refiner and fuel retailer/distributor, not an oil and gas producer.",
+  "sector": "energy",
+  "suggested": "Refining & Marketing"
+ },
+ "VFX": {
+  "applied": true,
+  "current": "Aged Care",
+  "reason": "Its main business is telehealth and remote-diagnostics technology. Aged care facilities are only one of its customer groups.",
+  "sector": "healthcare",
+  "suggested": "Digital Health / Health IT"
+ },
+ "VFY": {
+  "applied": true,
+  "current": "Digital Health / Health IT",
+  "reason": "Its main products are cryopreservation hardware (freezers and thawers). The software only supports that hardware.",
+  "sector": "healthcare",
+  "suggested": "Medical Devices (General)"
+ },
+ "VKA": {
+  "applied": true,
+  "current": "Gold",
+  "reason": "Canegrass is a battery-minerals project listed first, with vanadium as the first commodity named. Gold is the secondary project.",
+  "sector": "materials",
+  "suggested": "Vanadium + Gold"
+ },
+ "VLS": {
+  "applied": true,
+  "current": "Pharmaceutical Manufacturing",
+  "reason": "It is a vitamins and supplements brand business, not a pharmaceutical manufacturer.",
+  "sector": "healthcare",
+  "suggested": "Consumer Health & Wellness"
+ },
+ "VMS": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "The only project with a named commodity is Needles Gold, and lithium is one of several target commodities.",
+  "sector": "materials",
+  "suggested": "Gold + Lithium"
+ },
+ "VR1": {
+  "applied": true,
+  "current": "Artificial Intelligence / Machine Learning + Education Technology",
+  "reason": "Its main business is AR/VR enterprise software. Education is just one of many customer sectors.",
+  "sector": "tech",
+  "suggested": "Software / Technology + Artificial Intelligence / Machine Learning"
+ },
+ "VSR": {
+  "applied": true,
+  "current": "Uranium",
+  "reason": "Multi-commodity battery and precious metals explorer led by lithium. Uranium is one of many targets.",
+  "sector": "energy",
+  "suggested": "Battery Metals Exploration"
+ },
+ "VUL": {
+  "applied": true,
+  "current": "Lithium",
+  "reason": "Geothermal energy is a core part of the business alongside lithium.",
+  "sector": "materials",
+  "suggested": "Lithium + Geothermal"
+ },
+ "WBT": {
+  "applied": true,
+  "current": "IoT / Hardware + Artificial Intelligence / Machine Learning",
+  "reason": "It develops ReRAM memory chip technology. IoT and AI are only some of its target markets.",
+  "sector": "tech",
+  "suggested": "Semiconductors"
+ },
+ "WCN": {
+  "applied": true,
+  "current": "Lithium + Rare Earths + Gold + Copper + Silver",
+  "reason": "Summary describes only copper-silver exploration (Rae project in Nunavut); lithium, rare earths and gold are not mentioned.",
+  "sector": "materials",
+  "suggested": "Copper + Silver"
+ },
+ "WHK": {
+  "applied": true,
+  "current": "Cybersecurity + Logistics / Supply Chain Technology",
+  "reason": "Its 'supply chain' product assesses suppliers' cyber risk. It is not logistics technology.",
+  "sector": "tech",
+  "suggested": "Cybersecurity"
+ },
+ "WIN": {
+  "applied": true,
+  "current": "Nickel + Lithium + Gold",
+  "reason": "Company has pivoted from nickel (renamed from Widgie Nickel) to a gold focus with a gold processing plant, so Gold should lead.",
+  "sector": "materials",
+  "suggested": "Gold + Nickel + Lithium"
+ },
+ "WNX": {
+  "applied": true,
+  "current": "Packaged Foods",
+  "reason": "It sells pain relief, sleep aids, over-the-counter medicines and teeth whitening, not packaged foods.",
+  "sector": "staples",
+  "suggested": "Household & Personal Products"
+ },
+ "WSI": {
+  "applied": true,
+  "current": "Steel",
+  "reason": "It is an engineering, construction and maintenance contractor, not a steel producer; steel fabrication is just one of its services.",
+  "sector": "materials",
+  "suggested": "Mining Services"
+ },
+ "WTL": {
+  "applied": true,
+  "current": "Asset Management",
+  "reason": "Its main business is licensing and supporting financial advice practices and advising clients directly, not managing investment funds.",
+  "sector": "financials",
+  "suggested": "Financial Advice & Licensee Services"
+ },
+ "X2M": {
+  "applied": true,
+  "current": "Artificial Intelligence / Machine Learning",
+  "reason": "Its main business is connected monitoring and control for utilities. AI data collection is a secondary activity.",
+  "sector": "tech",
+  "suggested": "IoT / Hardware"
+ },
+ "XEN": {
+  "applied": true,
+  "current": "Department Stores",
+  "reason": "Now a brand distributor of infant formula, supplements and health products, not a department store operator.",
+  "sector": "discretionary",
+  "suggested": "Packaged Foods"
+ },
+ "XPD": {
+  "applied": true,
+  "current": "Uranium + Lithium + Copper + Antimony + Gold",
+  "reason": "Summary lists antimony, gold and silver as its current focus; uranium, lithium and copper are not mentioned.",
+  "sector": "materials",
+  "suggested": "Gold + Antimony"
+ },
+ "XPN": {
+  "applied": true,
+  "current": "Gaming / Media / Entertainment + Education Technology",
+  "reason": "Its main business is marketing technology and data. Media and education are only customer industries.",
+  "sector": "tech",
+  "suggested": "Advertising / Marketing Technology"
+ },
+ "XRA": {
+  "applied": true,
+  "current": "Gold + Uranium + Lithium + Copper + Zinc / Lead",
+  "reason": "Summary lists only lithium, copper and zinc; gold and uranium are not mentioned.",
+  "sector": "materials",
+  "suggested": "Lithium + Copper + Zinc / Lead"
+ },
+ "XRF": {
+  "applied": true,
+  "current": "Conglomerates",
+  "reason": "A focused maker of lab instruments and consumables, not a diversified conglomerate.",
+  "sector": "industrials",
+  "suggested": "Scientific & Technical Instruments"
+ },
+ "ZEU": {
+  "applied": true,
+  "current": "Uranium",
+  "reason": "The summary names lithium and potash as its main focus. Uranium is only one of many target metals, and the company dropped 'Uranium' from its name in 2011.",
+  "sector": "energy",
+  "suggested": "Lithium / Potash + Uranium"
+ }
+}

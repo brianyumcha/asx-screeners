@@ -18,6 +18,7 @@ import time
 
 import yfinance as yf
 from dashboard_template import render_nav
+from company_blurb import TOOLTIP_HTML, blurb_js, load_blurbs
 
 CATEGORY_CACHE = "comms_category_cache.json"
 TEMPLATE = "comms_index_template.html"
@@ -29,7 +30,7 @@ def fetch_one(ticker):
         info = yf.Ticker(ticker + ".AX").get_info()
     except Exception:
         return {"name": None, "mcap": None, "change1d": None,
-                "high52w": None, "price": None, "yield": None}
+                "high52w": None, "price": None, "yield": None, "summary": None}
     return {
         "name": info.get("longName") or info.get("shortName"),
         "mcap": info.get("marketCap") or info.get("nonDilutedMarketCap"),
@@ -37,6 +38,7 @@ def fetch_one(ticker):
         "high52w": info.get("fiftyTwoWeekHigh"),
         "price": info.get("currentPrice") or info.get("regularMarketPrice"),
         "yield": info.get("dividendYield"),
+        "summary": info.get("longBusinessSummary"),
     }
 
 
@@ -51,10 +53,13 @@ def main():
         category = json.load(f)
 
     rows = []
+    summaries = {}
+    blurbs = load_blurbs()
     total = len(category)
     for i, ticker in enumerate(sorted(category), 1):
         label = category[ticker]
         info = fetch_one(ticker)
+        summaries[ticker] = info.get("summary")
         mcap = info.get("mcap")
         change1d = info.get("change1d")
         price = info.get("price")
@@ -77,17 +82,19 @@ def main():
         high52w_s = str(high52w) if high52w is not None else "null"
         yield_s = str(round(yld, 2)) if yld is not None else "null"
         data_lines.append(
-            f'["{esc_js(ticker)}","{esc_js(name)}","{esc_js(label)}",{mcap_s},{price_s},{chg_s},{high52w_s},{yield_s}]'
+            f'["{esc_js(ticker)}","{esc_js(name)}","{esc_js(label)}",{mcap_s},{price_s},{chg_s},{high52w_s},{yield_s},{blurb_js(blurbs, ticker, summaries.get(ticker))}]'
         )
     data_block = ",\n".join(data_lines)
 
     with open(TEMPLATE) as f:
         template = f.read()
     assert "<<<FULL_DATA>>>" in template, "template placeholder missing"
+    assert "<<<BLURB_TOOLTIP>>>" in template, "tooltip placeholder missing"
     html = template.replace("<<<FULL_DATA>>>", data_block)
     build_date = datetime.date.today().strftime("%-d %b %Y")
     html = html.replace("<<<BUILD_DATE>>>", build_date)
     html = html.replace("<<<NAV_HTML>>>", render_nav(OUTPUT))
+    html = html.replace("<<<BLURB_TOOLTIP>>>", TOOLTIP_HTML)
 
     with open(OUTPUT, "w") as f:
         f.write(html)
