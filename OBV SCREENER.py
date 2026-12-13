@@ -1003,7 +1003,7 @@ def build_html_report(results, total_scanned, out_path, rs_leaders=None):
             'first ≤ 40%, last ≤ 12%; volume drying up (last 10 sessions ≤ 0.8× the 50-day average); OBV rising over the last 30 sessions. '
             'Flat top: 2+ swing highs within 3% of the 6-month high, the latest in the last 40 sessions; each pullback since holds higher; '
             'deepest pullback ≥ 8% (or 2.5 ATRs); base ≥ 20 sessions; last 10 sessions within 10% (or 3 ATRs); within 8% of the level; OBV rising (30d). '
-            'Range: 30-120 sessions, 6%+ tall and no taller than 30% (or 8 ATRs for volatile names), &lt; 10% drift, '
+            'Range: 30-120 sessions, 6%+ tall and no taller than 30% (or 8 ATRs for volatile names), ≤ 6% drift, no stair-stepping highs and lows, '
             'top third of the range, up-day volume ≥ 1.1× down-day volume, OBV rising. '
             'Dry-up = last 10 sessions\' volume vs the 50-day average (lower = quieter base). '
             'Score = OBV accumulation (40) + volume dry-up (30) + closeness to pivot / breakout volume (30). '

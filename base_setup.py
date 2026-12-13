@@ -79,7 +79,13 @@ RANGE_MAX_HEIGHT = 30.0     # % from range low to range high...
 RANGE_MAX_HEIGHT_ATR = 8.0  # ...or this many ATR(20)s, whichever is larger - a flat
                             # 30% rejected most small caps, whose normal daily range
                             # alone is 5-10% (383 of ~1000 liquid names at calibration)
-RANGE_MAX_DRIFT = 10.0      # % - regression drift across the window ("flat")
+RANGE_MAX_DRIFT = 6.0       # % - regression drift across the window ("flat"). Was 10%;
+                            # tightened 2026-12-13 after ACL/AUC/ANN/EWC (all +7.9 to
+                            # +8.8%) read as ranges but are slow uptrends on the chart -
+                            # the clearly flat ones sat under ~5% (EGH 2.6, WQG 2.7)
+RANGE_VOL_CAP = 5.0         # cap any one day at this many x the window's median volume
+                            # in the up/down volume ratio - EWC's 12 Nov block trade
+                            # (967M shares, ~840x normal) alone made it read 26.7x
 RANGE_MAX_STEP = 0.25       # if BOTH the highs and the lows of the window's second half
                             # sit more than this fraction of the range height above the
                             # first half's, it's a stair-step trend, not a range (ACL,
@@ -310,8 +316,9 @@ def detect_range(closes, highs, lows, volumes):
         position = (closes[-1] - lo) / (hi - lo) if hi > lo else 0
         if status == "setting" and position < RANGE_MIN_POSITION:
             continue
-        up = sum(volumes[i] for i in range(a + 1, b) if closes[i] > closes[i - 1])
-        down = sum(volumes[i] for i in range(a + 1, b) if closes[i] < closes[i - 1])
+        cap = RANGE_VOL_CAP * (sorted(volumes[a:b])[(b - a) // 2] or 1)
+        up = sum(min(volumes[i], cap) for i in range(a + 1, b) if closes[i] > closes[i - 1])
+        down = sum(min(volumes[i], cap) for i in range(a + 1, b) if closes[i] < closes[i - 1])
         if down and up / down < RANGE_MIN_UPDOWN_VOL:
             continue
         obv = obv_series(closes, volumes)
