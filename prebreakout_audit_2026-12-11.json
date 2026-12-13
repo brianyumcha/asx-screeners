@@ -1,0 +1,1065 @@
+{
+ "as_of": "2026-12-11",
+ "excluded": {
+  "ACL": {
+   "close": 3.48,
+   "high_30d": 3.55,
+   "high_6m": 3.55,
+   "reason": "Range rejected: stair-step uptrend (user call)"
+  },
+  "AI1": {
+   "close": 0.075,
+   "high_30d": 0.084,
+   "high_6m": 0.22,
+   "reason": "Never qualified: 30d range 5.6-8.4c is 50% tall, 10.7% below top"
+  },
+  "ANN": {
+   "close": 46.82,
+   "high_30d": 49.13,
+   "high_6m": 49.13,
+   "reason": "Range rejected: drift +8.8% (user: uptrend)"
+  },
+  "AUC": {
+   "close": 1.345,
+   "high_30d": 1.39,
+   "high_6m": 1.51,
+   "reason": "Range rejected: drift +8.0% (user: uptrend)"
+  },
+  "BRI": {
+   "close": 1.585,
+   "high_30d": 1.59,
+   "high_6m": 1.59,
+   "reason": "Flat top rejected: pinned 1% wide"
+  },
+  "CAF": {
+   "close": 0.41,
+   "high_30d": 0.41,
+   "high_6m": 0.41,
+   "pivot": 0.41,
+   "reason": "VCP label rejected: whole-base contractions not shrinking (now Flat top)",
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "CGS": {
+   "close": 3.74,
+   "high_30d": 3.92,
+   "high_6m": 3.98,
+   "reason": "VCP label rejected: contractions 19/14/9/12/7% expanded mid-base, flat lows (now Range)"
+  },
+  "CPN": {
+   "close": 0.1,
+   "high_30d": 0.105,
+   "high_6m": 0.15,
+   "reason": "Range rejected: drift +6.1%"
+  },
+  "CWY": {
+   "close": 3.03,
+   "high_30d": 3.04,
+   "high_6m": 3.04,
+   "reason": "Range/Flat top rejected: takeover-pinned, 1.7% tall"
+  },
+  "EWC": {
+   "close": 0.077,
+   "high_30d": 0.08,
+   "high_6m": 0.08,
+   "reason": "Range rejected: drift +7.9% + 12 Nov block-trade volume outlier (user: uptrend-ish)"
+  },
+  "FPH": {
+   "close": 39.79,
+   "high_30d": 42.11,
+   "high_6m": 42.11,
+   "reason": "Flat top rejected: base only 11 sessions"
+  },
+  "GLS": {
+   "close": 1.95,
+   "high_30d": 2.01,
+   "high_6m": 2.17,
+   "reason": "Range rejected: drift +7.0% (6% limit)"
+  },
+  "KGN": {
+   "close": 4.51,
+   "high_30d": 4.8,
+   "high_6m": 4.8,
+   "pivot": 4.8,
+   "reason": "VCP rejected: volume 1.02x not drying up; now Flat top 4.80",
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "SDF": {
+   "close": 5.81,
+   "high_30d": 5.83,
+   "high_6m": 5.85,
+   "reason": "Flat top rejected: pinned 0.5% wide (still a Range on 90d)"
+  },
+  "SHV": {
+   "close": 4.94,
+   "high_30d": 5.17,
+   "high_6m": 5.18,
+   "reason": "VCP rejected: volume rising 1.42x, marginal 3.8% undercut; now Flat top 5.18"
+  },
+  "SKG": {
+   "close": 1.15,
+   "high_30d": 1.185,
+   "high_6m": 1.395,
+   "reason": "Range rejected: stair-step check"
+  },
+  "WHC": {
+   "close": 7.92,
+   "high_30d": 8.1,
+   "high_6m": 9.07,
+   "reason": "Range rejected: drift +8.2%"
+  },
+  "WHF": {
+   "close": 5.13,
+   "high_30d": 5.34,
+   "high_6m": 5.34,
+   "reason": "Range rejected: stair-step check"
+  }
+ },
+ "legacy": {
+  "5GN": {
+   "close": 0.086,
+   "high_30d": 0.1,
+   "high_6m": 0.1
+  },
+  "AAR": {
+   "close": 0.165,
+   "high_30d": 0.185,
+   "high_6m": 0.215
+  },
+  "AI1": {
+   "close": 0.075,
+   "high_30d": 0.084,
+   "high_6m": 0.22
+  },
+  "AIA": {
+   "close": 7.48,
+   "high_30d": 7.67,
+   "high_6m": 7.67
+  },
+  "AIM": {
+   "close": 0.23,
+   "high_30d": 0.235,
+   "high_6m": 0.32
+  },
+  "ALK": {
+   "close": 1.805,
+   "high_30d": 1.95,
+   "high_6m": 2.015
+  },
+  "ALV": {
+   "close": 0.085,
+   "high_30d": 0.098,
+   "high_6m": 0.11
+  },
+  "ALX": {
+   "close": 4.08,
+   "high_30d": 4.18,
+   "high_6m": 5.235
+  },
+  "AMI": {
+   "close": 0.475,
+   "high_30d": 0.5,
+   "high_6m": 0.53
+  },
+  "APA": {
+   "close": 11.5,
+   "high_30d": 11.62,
+   "high_6m": 11.62
+  },
+  "AUC": {
+   "close": 1.345,
+   "high_30d": 1.39,
+   "high_6m": 1.51
+  },
+  "AVL": {
+   "close": 0.22,
+   "high_30d": 0.225,
+   "high_6m": 0.29
+  },
+  "BC8": {
+   "close": 0.665,
+   "high_30d": 0.6975,
+   "high_6m": 1.1975
+  },
+  "BGA": {
+   "close": 6.83,
+   "high_30d": 6.93,
+   "high_6m": 6.93
+  },
+  "BH6": {
+   "close": 0.155,
+   "high_30d": 0.16,
+   "high_6m": 0.21
+  },
+  "BMN": {
+   "close": 3.7,
+   "high_30d": 3.98,
+   "high_6m": 4.88
+  },
+  "BOE": {
+   "close": 1.495,
+   "high_30d": 1.665,
+   "high_6m": 1.855
+  },
+  "BVS": {
+   "close": 3.6,
+   "high_30d": 3.76,
+   "high_6m": 3.76
+  },
+  "C79": {
+   "close": 7.05,
+   "high_30d": 7.35,
+   "high_6m": 8.11
+  },
+  "CDA": {
+   "close": 61.41,
+   "high_30d": 62.87,
+   "high_6m": 70.14
+  },
+  "CGS": {
+   "close": 3.74,
+   "high_30d": 3.92,
+   "high_6m": 3.98
+  },
+  "CLG": {
+   "close": 0.053,
+   "high_30d": 0.059,
+   "high_6m": 0.059
+  },
+  "CPN": {
+   "close": 0.1,
+   "high_30d": 0.105,
+   "high_6m": 0.15
+  },
+  "CRS": {
+   "close": 0.073,
+   "high_30d": 0.083,
+   "high_6m": 0.096
+  },
+  "CTN": {
+   "close": 0.058,
+   "high_30d": 0.065,
+   "high_6m": 0.065
+  },
+  "CYL": {
+   "close": 4.7,
+   "high_30d": 5.14,
+   "high_6m": 7.1
+  },
+  "DBI": {
+   "close": 5.66,
+   "high_30d": 5.75,
+   "high_6m": 6.01
+  },
+  "DJW": {
+   "close": 3.04,
+   "high_30d": 3.1,
+   "high_6m": 3.1
+  },
+  "DUR": {
+   "close": 2.17,
+   "high_30d": 2.34,
+   "high_6m": 2.93
+  },
+  "EBR": {
+   "close": 0.17,
+   "high_30d": 0.2,
+   "high_6m": 0.45
+  },
+  "EGH": {
+   "close": 0.63,
+   "high_30d": 0.64,
+   "high_6m": 0.795
+  },
+  "EGR": {
+   "close": 0.235,
+   "high_30d": 0.265,
+   "high_6m": 0.345
+  },
+  "EM3": {
+   "close": 0.115,
+   "high_30d": 0.13,
+   "high_6m": 0.22
+  },
+  "EPI": {
+   "close": 0.27,
+   "high_30d": 0.29,
+   "high_6m": 0.47
+  },
+  "EQR": {
+   "close": 0.31,
+   "high_30d": 0.325,
+   "high_6m": 0.545
+  },
+  "EQU": {
+   "close": 0.4,
+   "high_30d": 0.41,
+   "high_6m": 0.44
+  },
+  "EVN": {
+   "close": 12.68,
+   "high_30d": 14.14,
+   "high_6m": 16.2
+  },
+  "EWC": {
+   "close": 0.077,
+   "high_30d": 0.08,
+   "high_6m": 0.08
+  },
+  "EXR": {
+   "close": 0.065,
+   "high_30d": 0.071,
+   "high_6m": 0.14
+  },
+  "EYE": {
+   "close": 0.155,
+   "high_30d": 0.165,
+   "high_6m": 0.165
+  },
+  "FFM": {
+   "close": 1.415,
+   "high_30d": 1.585,
+   "high_6m": 2.06
+  },
+  "FHE": {
+   "close": 0.195,
+   "high_30d": 0.21,
+   "high_6m": 0.26
+  },
+  "GCI": {
+   "close": 2.0,
+   "high_30d": 2.01,
+   "high_6m": 2.09
+  },
+  "GEM": {
+   "close": 0.17,
+   "high_30d": 0.2025,
+   "high_6m": 0.2025
+  },
+  "GHM": {
+   "close": 0.57,
+   "high_30d": 0.615,
+   "high_6m": 0.67
+  },
+  "GLS": {
+   "close": 1.95,
+   "high_30d": 2.01,
+   "high_6m": 2.17
+  },
+  "HUM": {
+   "close": 0.485,
+   "high_30d": 0.54,
+   "high_6m": 0.6
+  },
+  "IFN": {
+   "close": 0.63,
+   "high_30d": 0.635,
+   "high_6m": 0.66
+  },
+  "IFT": {
+   "close": 10.96,
+   "high_30d": 11.3,
+   "high_6m": 13.23
+  },
+  "ING": {
+   "close": 2.14,
+   "high_30d": 2.29,
+   "high_6m": 2.33
+  },
+  "IPG": {
+   "close": 5.63,
+   "high_30d": 5.86,
+   "high_6m": 6.51
+  },
+  "JMS": {
+   "close": 0.25,
+   "high_30d": 0.265,
+   "high_6m": 0.29
+  },
+  "KCN": {
+   "close": 4.33,
+   "high_30d": 4.67,
+   "high_6m": 6.06
+  },
+  "KOA": {
+   "close": 5.89,
+   "high_30d": 6.185,
+   "high_6m": 6.185
+  },
+  "LAC": {
+   "close": 0.33,
+   "high_30d": 0.36,
+   "high_6m": 0.44
+  },
+  "LNW": {
+   "close": 121.99,
+   "high_30d": 129.96,
+   "high_6m": 139.155
+  },
+  "LSA": {
+   "close": 0.085,
+   "high_30d": 0.093,
+   "high_6m": 0.1625
+  },
+  "MCA": {
+   "close": 0.15,
+   "high_30d": 0.18,
+   "high_6m": 0.2
+  },
+  "MEK": {
+   "close": 0.087,
+   "high_30d": 0.09,
+   "high_6m": 0.14
+  },
+  "MFF": {
+   "close": 5.36,
+   "high_30d": 5.39,
+   "high_6m": 5.5
+  },
+  "MMI": {
+   "close": 0.95,
+   "high_30d": 1.02,
+   "high_6m": 1.83
+  },
+  "MVP": {
+   "close": 0.42,
+   "high_30d": 0.455,
+   "high_6m": 0.54
+  },
+  "NEM": {
+   "close": 163.4,
+   "high_30d": 181.3,
+   "high_6m": 188.99
+  },
+  "NHF": {
+   "close": 7.25,
+   "high_30d": 7.5,
+   "high_6m": 7.73
+  },
+  "NVX": {
+   "close": 0.083,
+   "high_30d": 0.091,
+   "high_6m": 0.195
+  },
+  "NWH": {
+   "close": 7.1,
+   "high_30d": 7.46,
+   "high_6m": 8.43
+  },
+  "NWS": {
+   "close": 45.56,
+   "high_30d": 49.8,
+   "high_6m": 49.8
+  },
+  "NYR": {
+   "close": 0.525,
+   "high_30d": 0.585,
+   "high_6m": 0.845
+  },
+  "OCC": {
+   "close": 0.725,
+   "high_30d": 0.8,
+   "high_6m": 0.91
+  },
+  "OCL": {
+   "close": 6.8,
+   "high_30d": 6.96,
+   "high_6m": 10.94
+  },
+  "PME": {
+   "close": 213.85,
+   "high_30d": 222.09,
+   "high_6m": 222.09
+  },
+  "PPS": {
+   "close": 0.595,
+   "high_30d": 0.67,
+   "high_6m": 0.79
+  },
+  "QAL": {
+   "close": 2.59,
+   "high_30d": 2.87,
+   "high_6m": 3.6
+  },
+  "REP": {
+   "close": 0.46,
+   "high_30d": 0.48,
+   "high_6m": 0.48
+  },
+  "RRL": {
+   "close": 6.72,
+   "high_30d": 7.34,
+   "high_6m": 8.8
+  },
+  "SBM": {
+   "close": 0.78,
+   "high_30d": 0.865,
+   "high_6m": 0.93
+  },
+  "SDF": {
+   "close": 5.81,
+   "high_30d": 5.83,
+   "high_6m": 5.85
+  },
+  "SHV": {
+   "close": 4.94,
+   "high_30d": 5.17,
+   "high_6m": 5.18
+  },
+  "SIQ": {
+   "close": 11.98,
+   "high_30d": 12.41,
+   "high_6m": 13.65
+  },
+  "SKG": {
+   "close": 1.15,
+   "high_30d": 1.185,
+   "high_6m": 1.395
+  },
+  "SMR": {
+   "close": 2.71,
+   "high_30d": 2.79,
+   "high_6m": 3.235
+  },
+  "SOL": {
+   "close": 47.74,
+   "high_30d": 49.35,
+   "high_6m": 49.43
+  },
+  "SRL": {
+   "close": 14.06,
+   "high_30d": 16.2,
+   "high_6m": 23.65
+  },
+  "SXE": {
+   "close": 4.03,
+   "high_30d": 4.25,
+   "high_6m": 5.41
+  },
+  "TCG": {
+   "close": 0.795,
+   "high_30d": 0.845,
+   "high_6m": 0.935
+  },
+  "TWE": {
+   "close": 6.3,
+   "high_30d": 6.54,
+   "high_6m": 6.54
+  },
+  "TYR": {
+   "close": 0.82,
+   "high_30d": 0.835,
+   "high_6m": 0.91
+  },
+  "WQG": {
+   "close": 2.01,
+   "high_30d": 2.09,
+   "high_6m": 2.26
+  },
+  "YAL": {
+   "close": 6.09,
+   "high_30d": 6.28,
+   "high_6m": 6.56
+  }
+ },
+ "legacy_only": [
+  "5GN",
+  "AAR",
+  "AI1",
+  "AIM",
+  "ALK",
+  "ALV",
+  "ALX",
+  "AMI",
+  "APA",
+  "AUC",
+  "BC8",
+  "BMN",
+  "BOE",
+  "CGS",
+  "CLG",
+  "CPN",
+  "CRS",
+  "CTN",
+  "CYL",
+  "DBI",
+  "DUR",
+  "EBR",
+  "EGR",
+  "EM3",
+  "EPI",
+  "EQR",
+  "EQU",
+  "EVN",
+  "EWC",
+  "EXR",
+  "EYE",
+  "FFM",
+  "FHE",
+  "GCI",
+  "GEM",
+  "GHM",
+  "GLS",
+  "HUM",
+  "IFN",
+  "IFT",
+  "ING",
+  "IPG",
+  "JMS",
+  "KCN",
+  "KOA",
+  "LAC",
+  "LNW",
+  "LSA",
+  "MCA",
+  "MEK",
+  "MMI",
+  "MVP",
+  "NEM",
+  "NVX",
+  "NWH",
+  "NWS",
+  "NYR",
+  "OCC",
+  "PME",
+  "PPS",
+  "QAL",
+  "RRL",
+  "SBM",
+  "SKG",
+  "SMR",
+  "SRL",
+  "SXE",
+  "TCG",
+  "TWE",
+  "TYR"
+ ],
+ "new": {
+  "ABB": {
+   "close": 4.43,
+   "high_30d": 4.64,
+   "high_6m": 5.3,
+   "pivot": 4.64,
+   "setup": "range",
+   "status": "setting"
+  },
+  "AFI": {
+   "close": 7.07,
+   "high_30d": 7.12,
+   "high_6m": 7.12,
+   "pivot": 7.12,
+   "setup": "range",
+   "status": "setting"
+  },
+  "AGL": {
+   "close": 9.2,
+   "high_30d": 9.3,
+   "high_6m": 9.3,
+   "pivot": 9.3,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "AIA": {
+   "close": 7.48,
+   "high_30d": 7.67,
+   "high_6m": 7.67,
+   "pivot": 7.67,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "ALL": {
+   "close": 67.67,
+   "high_30d": 69.0,
+   "high_6m": 69.0,
+   "pivot": 69.0,
+   "setup": "range",
+   "status": "setting"
+  },
+  "ANG": {
+   "close": 0.23,
+   "high_30d": 0.225,
+   "high_6m": 0.225,
+   "pivot": 0.225,
+   "setup": "range",
+   "status": "breaking"
+  },
+  "ARG": {
+   "close": 9.61,
+   "high_30d": 9.72,
+   "high_6m": 9.72,
+   "pivot": 9.72,
+   "setup": "range",
+   "status": "setting"
+  },
+  "AS1": {
+   "close": 0.135,
+   "high_30d": 0.135,
+   "high_6m": 0.175,
+   "pivot": 0.135,
+   "setup": "range",
+   "status": "setting"
+  },
+  "ASX": {
+   "close": 70.17,
+   "high_30d": 70.98,
+   "high_6m": 70.98,
+   "pivot": 70.98,
+   "setup": "range",
+   "status": "setting"
+  },
+  "AUI": {
+   "close": 12.33,
+   "high_30d": 12.7,
+   "high_6m": 12.7,
+   "pivot": 12.7,
+   "setup": "range",
+   "status": "setting"
+  },
+  "AVL": {
+   "close": 0.22,
+   "high_30d": 0.225,
+   "high_6m": 0.29,
+   "pivot": 0.225,
+   "setup": "range",
+   "status": "setting"
+  },
+  "BGA": {
+   "close": 6.83,
+   "high_30d": 6.93,
+   "high_6m": 6.93,
+   "pivot": 6.93,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "BH6": {
+   "close": 0.155,
+   "high_30d": 0.16,
+   "high_6m": 0.21,
+   "pivot": 0.165,
+   "setup": "range",
+   "status": "setting"
+  },
+  "BSL": {
+   "close": 32.88,
+   "high_30d": 34.88,
+   "high_6m": 35.26,
+   "pivot": 35.26,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "BVS": {
+   "close": 3.6,
+   "high_30d": 3.76,
+   "high_6m": 3.76,
+   "pivot": 3.76,
+   "setup": "range",
+   "status": "setting"
+  },
+  "BWN": {
+   "close": 0.29,
+   "high_30d": 0.29,
+   "high_6m": 0.35,
+   "pivot": 0.29,
+   "setup": "range",
+   "status": "setting"
+  },
+  "BWP": {
+   "close": 3.81,
+   "high_30d": 3.87,
+   "high_6m": 4.01,
+   "pivot": 3.87,
+   "setup": "range",
+   "status": "setting"
+  },
+  "C79": {
+   "close": 7.05,
+   "high_30d": 7.35,
+   "high_6m": 8.11,
+   "pivot": 7.4,
+   "setup": "range",
+   "status": "setting"
+  },
+  "CAF": {
+   "close": 0.41,
+   "high_30d": 0.41,
+   "high_6m": 0.41,
+   "pivot": 0.41,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "CAR": {
+   "close": 26.49,
+   "high_30d": 27.3,
+   "high_6m": 30.1,
+   "pivot": 27.3,
+   "setup": "range",
+   "status": "setting"
+  },
+  "CBA": {
+   "close": 167.19,
+   "high_30d": 176.74,
+   "high_6m": 181.4,
+   "pivot": 181.4,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "CDA": {
+   "close": 61.41,
+   "high_30d": 62.87,
+   "high_6m": 70.14,
+   "pivot": 62.87,
+   "setup": "range",
+   "status": "setting"
+  },
+  "CNU": {
+   "close": 7.19,
+   "high_30d": 7.23,
+   "high_6m": 8.28,
+   "pivot": 7.23,
+   "setup": "range",
+   "status": "setting"
+  },
+  "COF": {
+   "close": 0.905,
+   "high_30d": 0.9425,
+   "high_6m": 0.9425,
+   "pivot": 0.9425,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "CQR": {
+   "close": 4.12,
+   "high_30d": 4.17,
+   "high_6m": 4.24,
+   "pivot": 4.24,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "CUP": {
+   "close": 1.67,
+   "high_30d": 1.745,
+   "high_6m": 1.745,
+   "pivot": 1.745,
+   "setup": "range",
+   "status": "setting"
+  },
+  "DJW": {
+   "close": 3.04,
+   "high_30d": 3.1,
+   "high_6m": 3.1,
+   "pivot": 3.1,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "DWG": {
+   "close": 0.14,
+   "high_30d": 0.14,
+   "high_6m": 0.16,
+   "pivot": 0.145,
+   "setup": "range",
+   "status": "setting"
+  },
+  "DXC": {
+   "close": 2.82,
+   "high_30d": 2.86,
+   "high_6m": 2.86,
+   "pivot": 2.86,
+   "setup": "range",
+   "status": "setting"
+  },
+  "DXS": {
+   "close": 6.3,
+   "high_30d": 6.37,
+   "high_6m": 6.37,
+   "pivot": 6.37,
+   "setup": "range",
+   "status": "setting"
+  },
+  "EGH": {
+   "close": 0.63,
+   "high_30d": 0.64,
+   "high_6m": 0.795,
+   "pivot": 0.64,
+   "setup": "range",
+   "status": "setting"
+  },
+  "HCW": {
+   "close": 0.77,
+   "high_30d": 0.795,
+   "high_6m": 0.805,
+   "pivot": 0.805,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "IMD": {
+   "close": 3.5,
+   "high_30d": 3.79,
+   "high_6m": 4.39,
+   "pivot": 3.79,
+   "setup": "range",
+   "status": "setting"
+  },
+  "KGN": {
+   "close": 4.51,
+   "high_30d": 4.8,
+   "high_6m": 4.8,
+   "pivot": 4.8,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "MFF": {
+   "close": 5.36,
+   "high_30d": 5.39,
+   "high_6m": 5.5,
+   "pivot": 5.39,
+   "setup": "range",
+   "status": "setting"
+  },
+  "MGR": {
+   "close": 1.88,
+   "high_30d": 1.975,
+   "high_6m": 1.975,
+   "pivot": 1.975,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "MPL": {
+   "close": 5.34,
+   "high_30d": 5.5,
+   "high_6m": 5.5,
+   "pivot": 5.5,
+   "setup": "range",
+   "status": "setting"
+  },
+  "MYS": {
+   "close": 5.0,
+   "high_30d": 5.25,
+   "high_6m": 5.25,
+   "pivot": 5.25,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "NHF": {
+   "close": 7.25,
+   "high_30d": 7.5,
+   "high_6m": 7.73,
+   "pivot": 7.55,
+   "setup": "range",
+   "status": "setting"
+  },
+  "OCL": {
+   "close": 6.8,
+   "high_30d": 6.96,
+   "high_6m": 10.94,
+   "pivot": 6.96,
+   "setup": "range",
+   "status": "setting"
+  },
+  "PPC": {
+   "close": 1.7,
+   "high_30d": 1.775,
+   "high_6m": 2.04,
+   "pivot": 1.775,
+   "setup": "range",
+   "status": "setting"
+  },
+  "REP": {
+   "close": 0.46,
+   "high_30d": 0.48,
+   "high_6m": 0.48,
+   "pivot": 0.48,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "SDF": {
+   "close": 5.81,
+   "high_30d": 5.83,
+   "high_6m": 5.85,
+   "pivot": 5.85,
+   "setup": "range",
+   "status": "setting"
+  },
+  "SHV": {
+   "close": 4.94,
+   "high_30d": 5.17,
+   "high_6m": 5.18,
+   "pivot": 5.18,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "SIQ": {
+   "close": 11.98,
+   "high_30d": 12.41,
+   "high_6m": 13.65,
+   "pivot": 12.41,
+   "setup": "range",
+   "status": "setting"
+  },
+  "SOL": {
+   "close": 47.74,
+   "high_30d": 49.35,
+   "high_6m": 49.43,
+   "pivot": 49.43,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "SPK": {
+   "close": 1.84,
+   "high_30d": 1.845,
+   "high_6m": 1.845,
+   "pivot": 1.845,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "SPL": {
+   "close": 0.465,
+   "high_30d": 0.485,
+   "high_6m": 0.875,
+   "pivot": 0.485,
+   "setup": "range",
+   "status": "setting"
+  },
+  "TCL": {
+   "close": 15.14,
+   "high_30d": 15.49,
+   "high_6m": 15.49,
+   "pivot": 15.49,
+   "setup": "flattop",
+   "status": "setting"
+  },
+  "TPG": {
+   "close": 4.28,
+   "high_30d": 4.31,
+   "high_6m": 4.31,
+   "pivot": 4.31,
+   "setup": "range",
+   "status": "setting"
+  },
+  "WDS": {
+   "close": 33.22,
+   "high_30d": 34.51,
+   "high_6m": 34.51,
+   "pivot": 34.51,
+   "setup": "range",
+   "status": "setting"
+  },
+  "WQG": {
+   "close": 2.01,
+   "high_30d": 2.09,
+   "high_6m": 2.26,
+   "pivot": 2.09,
+   "setup": "range",
+   "status": "setting"
+  },
+  "YAL": {
+   "close": 6.09,
+   "high_30d": 6.28,
+   "high_6m": 6.56,
+   "pivot": 6.35,
+   "setup": "range",
+   "status": "setting"
+  }
+ },
+ "note": "Pre-Breakout rebuild audit. Check later: did names in legacy_only or excluded break out (close above high_30d/high_6m/pivot on volume) while new-list names did not?"
+}
