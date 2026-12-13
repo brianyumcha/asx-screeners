@@ -36,6 +36,8 @@ VCP_REVERSAL_ATR = 1.5      # ...or this many ATR(20)s, whichever is larger - a
                             # (calibration 2026-12-13: depth sequences like
                             # [9,5,9,8,23,10,5,...] - no base ever looked shrinking)
 VCP_MIN_CONTRACTIONS = 2
+VCP_RETEST = 0.03          # a new low within 3% of an earlier one is a retest of
+                            # flat support (range), not a deeper contraction
 VCP_TOLERANCE = 1.0         # pct points - a contraction may match the previous one
                             # this closely and still count as "not expanding"
 VCP_MAX_FIRST = 40.0        # % - a deeper first pullback isn't a VCP base
@@ -87,10 +89,11 @@ def atr_pct(closes, highs, lows, n=20):
     return sum(trs) / n / closes[-1] * 100 if closes[-1] else 0.0
 
 
-def contractions(highs, lows, start, end, rev=VCP_MIN_REVERSAL):
+def contractions(highs, lows, start, end, rev=VCP_MIN_REVERSAL, with_lows=False):
     """Zigzag over bars [start, end) beginning at the pivot high (start).
     Returns the depth (%) of each successive pullback - the last entry is
-    the contraction still in progress if price hasn't reversed up out of it."""
+    the contraction still in progress if price hasn't reversed up out of it.
+    with_lows=True returns (depth, swing_low, swing_high) tuples instead."""
     depths = []
     swing_high = highs[start]
     swing_low = swing_high
@@ -100,7 +103,7 @@ def contractions(highs, lows, start, end, rev=VCP_MIN_REVERSAL):
             if lows[i] < swing_low:
                 swing_low = lows[i]
             elif highs[i] >= swing_low * (1 + rev):
-                depths.append((swing_high - swing_low) / swing_high * 100)
+                depths.append(((swing_high - swing_low) / swing_high * 100, swing_low, swing_high))
                 falling, swing_high = False, highs[i]
         else:
             if highs[i] > swing_high:
@@ -108,8 +111,8 @@ def contractions(highs, lows, start, end, rev=VCP_MIN_REVERSAL):
             elif lows[i] <= swing_high * (1 - rev):
                 falling, swing_low = True, lows[i]
     if falling and swing_low < swing_high:
-        depths.append((swing_high - swing_low) / swing_high * 100)
-    return depths
+        depths.append(((swing_high - swing_low) / swing_high * 100, swing_low, swing_high))
+    return depths if with_lows else [d[0] for d in depths]
 
 
 def _status(closes, volumes, pivot):
@@ -146,14 +149,27 @@ def detect_vcp(closes, highs, lows, volumes):
     pivot = highs[pivot_idx]
 
     rev = max(VCP_MIN_REVERSAL, VCP_REVERSAL_ATR * atr_pct(closes, highs, lows) / 100)
-    all_depths = contractions(highs, lows, pivot_idx, n - 1, rev)
-    # The VCP is the latest run of non-expanding contractions (a base can
-    # have an untidy left side) - walk back from the most recent one.
-    depths = all_depths[-1:]
-    for d in reversed(all_depths[:-1]):
-        if d + VCP_TOLERANCE < depths[0]:
-            break
-        depths.insert(0, d)
+    # Merge a pullback into the one before it when its low decisively
+    # undercuts that earlier low - the earlier leg wasn't the bottom, so
+    # together they're one deeper contraction (KGN 2026-12-13: 4.80->3.62
+    # then 3.86->3.14 is really one 35% contraction, then 15%, 8% with
+    # rising lows - a textbook VCP). A low that only RETESTS an earlier
+    # one (within VCP_RETEST) is flat support - range behaviour, not a VCP
+    # (CGS: lows 3.24/3.29/3.22/3.27 - a sideways range it reported as
+    # "VCP 12/7%" before this).
+    merged = []   # [swing_high, swing_low]
+    for _, low, high in contractions(highs, lows, pivot_idx, n - 1, rev, with_lows=True):
+        while merged and low < merged[-1][1]:
+            if low >= merged[-1][1] * (1 - VCP_RETEST):
+                return None
+            high = merged.pop()[0]
+        merged.append([high, low])
+    depths = [(h - l) / h * 100 for h, l in merged]
+    # Every contraction across the whole base must be no deeper than the
+    # one before (within VCP_TOLERANCE) - judging only the latest run of
+    # shrinking pullbacks let expanding bases through.
+    if any(depths[i] > depths[i - 1] + VCP_TOLERANCE for i in range(1, len(depths))):
+        return None
     if len(depths) < VCP_MIN_CONTRACTIONS:
         return None
     if depths[0] > VCP_MAX_FIRST or depths[-1] > VCP_MAX_FINAL:
