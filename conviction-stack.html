@@ -243,96 +243,6 @@ document.addEventListener('keydown', function(e){
 });
 </script>
 
-<script>
-document.querySelectorAll('.sitenav-drop').forEach(function(drop){
-  var toggle = drop.querySelector('.sitenav-toggle');
-  toggle.addEventListener('click', function(e){
-    e.stopPropagation();
-    var willOpen = !drop.classList.contains('open');
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (willOpen) drop.classList.add('open');
-  });
-});
-var sitenavEl = document.querySelector('.sitenav');
-var navburgerEl = document.querySelector('.navburger');
-if (navburgerEl && sitenavEl) {
-  navburgerEl.addEventListener('click', function(e){
-    e.stopPropagation();
-    sitenavEl.classList.toggle('menu-open');
-  });
-}
-document.addEventListener('click', function(){
-  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-  if (sitenavEl) sitenavEl.classList.remove('menu-open');
-});
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (sitenavEl) sitenavEl.classList.remove('menu-open');
-  }
-});
-</script>
-
-<script>
-document.querySelectorAll('.sitenav-drop').forEach(function(drop){
-  var toggle = drop.querySelector('.sitenav-toggle');
-  toggle.addEventListener('click', function(e){
-    e.stopPropagation();
-    var willOpen = !drop.classList.contains('open');
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (willOpen) drop.classList.add('open');
-  });
-});
-var sitenavEl = document.querySelector('.sitenav');
-var navburgerEl = document.querySelector('.navburger');
-if (navburgerEl && sitenavEl) {
-  navburgerEl.addEventListener('click', function(e){
-    e.stopPropagation();
-    sitenavEl.classList.toggle('menu-open');
-  });
-}
-document.addEventListener('click', function(){
-  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-  if (sitenavEl) sitenavEl.classList.remove('menu-open');
-});
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (sitenavEl) sitenavEl.classList.remove('menu-open');
-  }
-});
-</script>
-
-<script>
-document.querySelectorAll('.sitenav-drop').forEach(function(drop){
-  var toggle = drop.querySelector('.sitenav-toggle');
-  toggle.addEventListener('click', function(e){
-    e.stopPropagation();
-    var willOpen = !drop.classList.contains('open');
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (willOpen) drop.classList.add('open');
-  });
-});
-var sitenavEl = document.querySelector('.sitenav');
-var navburgerEl = document.querySelector('.navburger');
-if (navburgerEl && sitenavEl) {
-  navburgerEl.addEventListener('click', function(e){
-    e.stopPropagation();
-    sitenavEl.classList.toggle('menu-open');
-  });
-}
-document.addEventListener('click', function(){
-  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-  if (sitenavEl) sitenavEl.classList.remove('menu-open');
-});
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (sitenavEl) sitenavEl.classList.remove('menu-open');
-  }
-});
-</script>
-
 
 <div class="wrap">
   <div class="topbar">
@@ -346,7 +256,7 @@ document.addEventListener('keydown', function(e){
       <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
     </div>
   </div>
-  <div class="session">Rebuilt after each screener run — last rebuilt 11 Dec 2026.</div>
+  <div class="session">Rebuilt after each screener run — last rebuilt 14 Dec 2026.</div>
 
   <div class="notice">⚠ Each signal has its own independent definition and lookback window (see footer) — this page doesn't judge whether they agree for the same reason, just that they agree at all. A high count means several unrelated methods currently point at the same ticker, not that it's a stronger buy than a 1-signal ticker outside this list. Not financial advice.</div>
 
@@ -400,12 +310,12 @@ document.addEventListener('keydown', function(e){
 
 <script>
 const DATA = [
-["MCA","MURRAY COD AUSTRALIA LIMITED","Consumer Staples",4,true,false,true,true,true,35941236,0.15,3.5,"2026-11-30",null,null],
+["EPI","EPIMINDER LIMITED","Healthcare",4,true,false,true,true,true,58501346,0.28,3.7,"2026-10-01",null,"1M"],
 ["AIM","Ai-Media Technologies Limited","Info Tech",3,true,false,false,true,true,46386332,0.23,0.0,"2026-10-23",null,null],
 ["DUR","Duratec Limited","Industrials",3,true,false,false,true,true,608124096,2.17,-1.8,"2026-10-27",null,null],
-["EPI","Epiminder Limited","Healthcare",3,true,false,false,true,true,58501348,0.27,0.0,"2026-10-01",null,null],
 ["EYE","Nova Eye Medical Limited","Healthcare",3,true,false,false,true,true,41314572,0.155,3.3,"2026-11-19",null,null],
 ["GHM","Golden Horse Minerals Limited","Materials",3,true,false,false,true,true,137513040,0.57,-1.7,"2026-10-29",null,null],
+["MCA","Murray Cod Australia Limited","Consumer Staples",3,true,false,false,true,true,35941236,0.15,3.5,"2026-11-30",null,null],
 ["5GN","5G Networks Limited","Info Tech",2,true,false,false,true,false,23769038,0.086,6.2,"2026-09-29",null,null],
 ["AAR","Astral Resources NL","Materials",2,true,false,false,true,false,283539488,0.165,-5.7,"2026-11-19",null,null],
 ["AIH","Advanced Innergy Holdings Limited","Other",2,true,false,false,false,true,185821072,0.39,-4.9,"2026-11-27",null,null],
@@ -418,8 +328,6 @@ const DATA = [
 ["AVL","","Materials",2,false,false,false,true,true,null,0.22,0.0,null,null,null],
 ["AXQ","Aura Consolidated Group, Inc.","Other",2,true,false,false,false,true,607602496,2.44,-8.3,"2026-08-20",null,null],
 ["BC8","Black Cat Syndicate Limited","Materials",2,true,false,false,true,false,488416416,0.665,0.0,"2026-10-02",null,null],
-["BCN","BEACON MINERALS LIMITED","Materials",2,true,false,true,false,false,291749315,2.59,3.6,"2026-11-10",null,null],
-["BFG","BELL FINANCIAL GROUP LIMITED","Financials",2,false,false,true,false,true,428193171,1.385,3.8,null,null,null],
 ["BGA","Bega Cheese Limited","Consumer Staples",2,true,false,false,true,false,2094891136,6.83,1.2,"2026-08-26",null,null],
 ["BKI","BKI Investment Company Limited","Other",2,true,false,false,false,true,1424591872,1.77,-1.1,"2026-08-04",null,null],
 ["BMN","","Energy",2,false,false,false,true,true,null,3.7,-3.9,null,null,null],
@@ -464,14 +372,12 @@ const DATA = [
 ["MIN","Mineral Resources Limited","Other",2,true,false,false,false,true,8365643264,39.48,-4.0,"2026-07-01",null,null],
 ["MMI","Metro Mining Limited","Materials",2,true,false,false,true,false,293329472,0.95,-1.6,"2026-11-04",null,null],
 ["MYG","Mayfield Group Holdings Limited","Other",2,true,false,false,false,true,208272176,1.765,-3.5,"2026-10-27",null,null],
-["NAN","NANOSONICS LIMITED","Healthcare",2,true,false,true,false,false,862404270,3.01,4.5,"2026-09-10",null,"1M"],
 ["NHF","nib holdings limited","Financials",2,true,false,false,true,false,3557512505,7.25,-1.6,"2026-08-28",null,null],
 ["NST","Northern Star Resources Limited","Other",2,true,false,false,false,true,38102126592,23.66,-3.4,"2026-10-29",null,null],
 ["NWS","","Communication Services",2,false,false,false,true,true,null,45.56,-1.0,null,null,null],
 ["NYR","Nyrada Inc.","Healthcare",2,true,false,false,true,false,137723440,0.525,0.0,"2026-10-30",null,null],
 ["OCC","Orthocell Limited","Healthcare",2,true,false,false,true,false,179779840,0.725,-3.3,"2026-11-10",null,null],
 ["PGL","Pilbara Gold Limited","Other",2,true,false,false,false,true,85415856,0.4,0.0,"2026-07-13",null,null],
-["PL3","PATAGONIA LITHIUM LTD","Materials",2,true,false,true,false,false,21302593,0.076,16.9,"2026-10-27",null,"1M"],
 ["PME","","Healthcare",2,false,false,false,true,true,null,213.85,-2.2,null,null,null],
 ["PNC","Pioneer Credit Limited","Other",2,true,false,false,false,true,101761584,0.505,-5.6,"2026-06-17",null,null],
 ["PPS","Praemium Limited","Info Tech",2,true,false,false,true,false,287608736,0.595,-0.8,"2026-10-29",null,null],
@@ -492,6 +398,7 @@ const DATA = [
 ["TNE","Technology One Limited","Other",2,true,false,false,false,true,10393951232,30.56,-2.4,"2026-11-23",null,null],
 ["TWE","Treasury Wine Estates Limited","Consumer Staples",2,true,false,false,true,false,5169108992,6.3,-0.9,"2026-10-22",null,null],
 ["TYR","Tyro Payments Limited","Financials",2,true,false,false,true,false,434578400,0.82,0.6,"2026-09-23",null,null],
+["VGN","VIRGIN AUSTRALIA HOLDINGS LIMITED.","Industrials",2,false,false,true,false,true,2078214389,2.76,3.8,null,null,null],
 ["WAR","WAM Strategic Value Limited","Other",2,true,false,false,false,true,192734576,1.075,-0.5,"2026-11-16",null,null],
 ["WCN","White Cliff Minerals Limited","Other",2,true,false,false,false,true,92148872,0.455,-6.2,"2026-08-05",null,null],
 ["WES","Wesfarmers Limited","Other",2,true,false,false,false,true,86983548928,73.33,-2.1,"2026-08-28",null,null],
