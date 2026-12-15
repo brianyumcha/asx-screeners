@@ -239,96 +239,6 @@ document.addEventListener('keydown', function(e){
 });
 </script>
 
-<script>
-document.querySelectorAll('.sitenav-drop').forEach(function(drop){
-  var toggle = drop.querySelector('.sitenav-toggle');
-  toggle.addEventListener('click', function(e){
-    e.stopPropagation();
-    var willOpen = !drop.classList.contains('open');
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (willOpen) drop.classList.add('open');
-  });
-});
-var sitenavEl = document.querySelector('.sitenav');
-var navburgerEl = document.querySelector('.navburger');
-if (navburgerEl && sitenavEl) {
-  navburgerEl.addEventListener('click', function(e){
-    e.stopPropagation();
-    sitenavEl.classList.toggle('menu-open');
-  });
-}
-document.addEventListener('click', function(){
-  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-  if (sitenavEl) sitenavEl.classList.remove('menu-open');
-});
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (sitenavEl) sitenavEl.classList.remove('menu-open');
-  }
-});
-</script>
-
-<script>
-document.querySelectorAll('.sitenav-drop').forEach(function(drop){
-  var toggle = drop.querySelector('.sitenav-toggle');
-  toggle.addEventListener('click', function(e){
-    e.stopPropagation();
-    var willOpen = !drop.classList.contains('open');
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (willOpen) drop.classList.add('open');
-  });
-});
-var sitenavEl = document.querySelector('.sitenav');
-var navburgerEl = document.querySelector('.navburger');
-if (navburgerEl && sitenavEl) {
-  navburgerEl.addEventListener('click', function(e){
-    e.stopPropagation();
-    sitenavEl.classList.toggle('menu-open');
-  });
-}
-document.addEventListener('click', function(){
-  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-  if (sitenavEl) sitenavEl.classList.remove('menu-open');
-});
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (sitenavEl) sitenavEl.classList.remove('menu-open');
-  }
-});
-</script>
-
-<script>
-document.querySelectorAll('.sitenav-drop').forEach(function(drop){
-  var toggle = drop.querySelector('.sitenav-toggle');
-  toggle.addEventListener('click', function(e){
-    e.stopPropagation();
-    var willOpen = !drop.classList.contains('open');
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (willOpen) drop.classList.add('open');
-  });
-});
-var sitenavEl = document.querySelector('.sitenav');
-var navburgerEl = document.querySelector('.navburger');
-if (navburgerEl && sitenavEl) {
-  navburgerEl.addEventListener('click', function(e){
-    e.stopPropagation();
-    sitenavEl.classList.toggle('menu-open');
-  });
-}
-document.addEventListener('click', function(){
-  document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-  if (sitenavEl) sitenavEl.classList.remove('menu-open');
-});
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.sitenav-drop.open').forEach(function(d){ d.classList.remove('open'); });
-    if (sitenavEl) sitenavEl.classList.remove('menu-open');
-  }
-});
-</script>
-
 
 <div class="wrap">
   <div class="topbar">
@@ -341,7 +251,7 @@ document.addEventListener('keydown', function(e){
       <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
     </div>
   </div>
-  <div class="session">Rebuilt daily — last rebuilt 13 Dec 2026, 5:59PM Sydney time.</div>
+  <div class="session">Rebuilt daily — last rebuilt 15 Dec 2026, 3:20PM Sydney time.</div>
 
   <div class="notice">⚠ "Red folder" is ForexFactory's own term for its highest ("High") impact tier — the events most likely to move price on release. This page shows the full Sunday-Saturday calendar week, sourced from the same feed ForexFactory's own site exports — no month-ahead feed exists (checked directly against forexfactory.com). Already-released events this week are shown dimmed for context — this feed has no "actual" outcome field, so only forecast/previous are ever shown either way. All times are Sydney local (AEST/AEDT), computed at build time — not your browser's timezone.</div>
 
@@ -381,20 +291,20 @@ document.addEventListener('keydown', function(e){
 
 <script>
 const DATA = [
-[1797255000,"Tue 15 Dec","12:30am","CAD","CPI m/m","-0.4%","0.2%",false,false],
-[1797255000,"Tue 15 Dec","12:30am","CAD","Median CPI y/y","2.1%","2.0%",false,false],
-[1797255000,"Tue 15 Dec","12:30am","CAD","Trimmed CPI y/y","1.9%","1.8%",false,false],
-[1797318000,"Tue 15 Dec","6:00pm","GBP","Unemployment Rate","4.6%","4.6%",false,false],
-[1797341400,"Wed 16 Dec","12:30am","USD","Core PPI m/m","0.2%","0.3%",true,false],
-[1797341400,"Wed 16 Dec","12:30am","USD","PPI m/m","-0.2%","0.3%",true,false],
-[1797404400,"Wed 16 Dec","6:00pm","GBP","CPI y/y","3.7%","3.6%",false,false],
+[1797255000,"Today","12:30am","CAD","CPI m/m","-0.4%","0.2%",false,true],
+[1797255000,"Today","12:30am","CAD","Median CPI y/y","2.1%","2.0%",false,true],
+[1797255000,"Today","12:30am","CAD","Trimmed CPI y/y","1.9%","1.8%",false,true],
+[1797318000,"Today","6:00pm","GBP","Unemployment Rate","4.6%","4.6%",false,false],
+[1797341400,"Tomorrow","12:30am","USD","Core PPI m/m","0.2%","0.3%",true,false],
+[1797341400,"Tomorrow","12:30am","USD","PPI m/m","-0.1%","0.3%",true,false],
+[1797404400,"Tomorrow","6:00pm","GBP","CPI y/y","3.7%","3.6%",false,false],
 [1797427800,"Thu 17 Dec","12:30am","USD","Core Retail Sales m/m","-0.1%","0.6%",false,false],
 [1797427800,"Thu 17 Dec","12:30am","USD","Retail Sales m/m","0.0%","0.2%",false,false],
 [1797457500,"Thu 17 Dec","8:45am","NZD","GDP q/q","0.5%","0.2%",false,false],
-[1797467400,"Thu 17 Dec","11:30am","AUD","Employment Change","20.5K","-43.5K",false,false],
+[1797467400,"Thu 17 Dec","11:30am","AUD","Employment Change","23.0K","-43.5K",false,false],
 [1797467400,"Thu 17 Dec","11:30am","AUD","Unemployment Rate","4.9%","4.9%",false,false],
 [1797508800,"Thu 17 Dec","11:00pm","GBP","Monetary Policy Summary","","",false,false],
-[1797508800,"Thu 17 Dec","11:00pm","GBP","MPC Official Bank Rate Votes","6-0-3","9-0-0",false,false],
+[1797508800,"Thu 17 Dec","11:00pm","GBP","MPC Official Bank Rate Votes","5-0-4","9-0-0",false,false],
 [1797508800,"Thu 17 Dec","11:00pm","GBP","Official Bank Rate","4.25%","4.00%",false,false],
 [1797513300,"Fri 18 Dec","12:15am","EUR","Main Refinancing Rate","2.90%","2.65%",false,false],
 [1797513300,"Fri 18 Dec","12:15am","EUR","Monetary Policy Statement","","",false,false],
