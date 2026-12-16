@@ -1,23 +1,35 @@
 {
   "ABB": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
+  },
+  "AEU": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
   },
   "AFI": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "AGL": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "AIA": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
+  },
+  "AIM": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "ALK": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
   },
   "ALL": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "ANG": {
     "first_seen": "2026-12-11",
@@ -29,7 +41,7 @@
   },
   "AS1": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "ASX": {
     "first_seen": "2026-12-11",
@@ -45,15 +57,19 @@
   },
   "BGA": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "BH6": {
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-11"
   },
+  "BOE": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "BSL": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "BVS": {
     "first_seen": "2026-12-11",
@@ -65,19 +81,19 @@
   },
   "BWP": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "C79": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "CAF": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "CAR": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "CBA": {
     "first_seen": "2026-12-11",
@@ -93,19 +109,23 @@
   },
   "COF": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
+  },
+  "COH": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
   },
   "CQR": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "CUP": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "DJW": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "DWG": {
     "first_seen": "2026-12-11",
@@ -113,7 +133,7 @@
   },
   "DXC": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "DXS": {
     "first_seen": "2026-12-11",
@@ -123,17 +143,41 @@
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-11"
   },
+  "ELD": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "EPI": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "EVT": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "FPH": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "HCW": {
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-11"
+  },
+  "IFT": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
   },
   "IMD": {
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-11"
   },
+  "KCN": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "KGN": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "MFF": {
     "first_seen": "2026-12-11",
@@ -141,7 +185,7 @@
   },
   "MGR": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "MPL": {
     "first_seen": "2026-12-11",
@@ -177,7 +221,7 @@
   },
   "SIQ": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "SOL": {
     "first_seen": "2026-12-11",
