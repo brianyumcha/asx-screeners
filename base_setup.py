@@ -93,6 +93,13 @@ RANGE_MAX_STEP = 0.25       # if BOTH the highs and the lows of the window's sec
                             # 30-session "range" - a stock making new highs)
 RANGE_MIN_POSITION = 0.67   # close in the top third of the range
 RANGE_MIN_UPDOWN_VOL = 1.1  # up-day volume / down-day volume
+RANGE_FRESH_BARS = 5        # a range's ceiling must be an established level: if the
+RANGE_FRESH_TOL = 2.0       # window high was made in its last 5 sessions and sits more
+                            # than max(2%, 1 ATR) above the high before them, the window
+                            # ended in a breakout/run, not a range - skip it. (COH, 16 Dec
+                            # 2026: ran 143.8 -> 164.2 out of a 150-157 range; the 30d
+                            # window took yesterday's 164.21 as the "range high" and
+                            # flagged a post-breakout pullback as setting up.)
 
 
 def sma(xs, n, end=None):
@@ -300,6 +307,9 @@ def detect_range(closes, highs, lows, volumes):
             continue
         height = (hi - lo) / lo * 100
         if height > max_height or height < RANGE_MIN_HEIGHT:
+            continue
+        prior_hi = max(highs[a:b - RANGE_FRESH_BARS])
+        if hi > prior_hi * (1 + max(RANGE_FRESH_TOL, atr_pct(closes, highs, lows)) / 100):
             continue
         mid = (hi + lo) / 2
         drift = abs(slope(closes[a:b]) * w) / mid * 100
