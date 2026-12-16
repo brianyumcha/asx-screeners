@@ -42,6 +42,15 @@ else:
     season, full = SLOTS.get(schedule, (None, False))
     should_run = season is None or season == current_season
     full_run = should_run and full
+    # GitHub's cron can run many hours late (Dec 2026: ~18h - Monday's 5pm full
+    # run started 11am Tuesday and built every screener from partial bars). A
+    # late full-run slot landing in market hours would overwrite good pages, so
+    # it drops to an HH/LL-only run there. The on-time full run is triggered
+    # locally at 4:45pm via workflow_dispatch (launchd, ScanTrigger).
+    now = datetime.now(ZoneInfo("Australia/Sydney"))
+    if full_run and now.weekday() < 5 and 1000 <= now.hour * 100 + now.minute < 1640:
+        full_run = False
+        print(f"late full-run slot at {now:%a %H:%M} Sydney (market hours) - HH/LL only")
 
 print(f"event={event_name} schedule={schedule!r} current_season={current_season} "
       f"should_run={should_run} full_run={full_run}")
