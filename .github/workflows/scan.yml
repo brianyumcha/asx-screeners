@@ -52,6 +52,12 @@ jobs:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: python3 .github/workflows/dst_gate.py
 
+      - name: Full run - force one fresh price tail per job
+        # intraday HH runs cache partial bars for today; without this the
+        # full run treats those tickers as already fresh (see price_cache.py)
+        if: steps.gate.outputs.full_run == 'true'
+        run: echo "PRICE_CACHE_FORCE_TAIL=1" >> "$GITHUB_ENV"
+
       - name: Install dependencies
         if: steps.gate.outputs.should_run == 'true'
         run: pip install -r requirements.txt

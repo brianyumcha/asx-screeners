@@ -100,6 +100,61 @@ def _fetch_one(yahoo_sym, period, verbose=False):
     return df
 
 
+TV_BARS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tv_latest_bars.json")
+TV_BARS_MAX_AGE_HOURS = 36
+FORCE_TAIL_MARKER = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), ".price_cache_tail_forced")
+
+
+def merge_tv_bars(cache):
+    """Overlay the latest daily bar per ticker from TradingView.
+
+    Added 2026-12-16: Yahoo's ASX daily bars arrive late - at 8pm only ~55%
+    of tickers had the day's bar, and some it did have were early-session
+    snapshots (DOW: 208k shares vs 1.74M actually traded, close 7.845 vs
+    7.86, which hid a real HH breakout). The local scan trigger pulls the
+    day's final bars from the user's own TradingView app (scanner request,
+    one call for the whole exchange) and commits them as tv_latest_bars.json
+    before dispatching the full scan.
+
+    Only touches a ticker already in the cache (history stays Yahoo's), and
+    only when the TradingView bar's date is the same as or newer than the
+    ticker's latest cached date - TradingView wins on that day, everything
+    older is left alone. A missing, unreadable or stale (>36h) file is
+    ignored, so Yahoo is the fallback for everything.
+    """
+    import json
+    from datetime import datetime, timezone
+    if cache.empty or not os.path.isfile(TV_BARS_PATH):
+        return cache, 0
+    try:
+        with open(TV_BARS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        made = datetime.fromisoformat(data["generated_at"].replace("Z", "+00:00"))
+        if (datetime.now(timezone.utc) - made).total_seconds() > TV_BARS_MAX_AGE_HOURS * 3600:
+            print(f"   TradingView bars file is stale ({data['generated_at']}) - using Yahoo only")
+            return cache, 0
+        bars = data["bars"]
+    except Exception as e:
+        print(f"   Could not read {os.path.basename(TV_BARS_PATH)} ({e}) - using Yahoo only")
+        return cache, 0
+    latest = cache.groupby("ticker")["date"].max()
+    rows = []
+    for t, b in bars.items():
+        if t not in latest.index:
+            continue
+        d = pd.Timestamp(b["date"])
+        if d < latest[t] or not all(isinstance(b.get(k), (int, float)) for k in ("o", "h", "l", "c")):
+            continue
+        rows.append({"ticker": t, "date": d, "open": b["o"], "high": b["h"], "low": b["l"],
+                     "close": b["c"], "volume": b.get("v") or 0})
+    if not rows:
+        return cache, 0
+    cache = pd.concat([cache, pd.DataFrame(rows)], ignore_index=True)
+    cache = cache.sort_values(["ticker", "date"]).drop_duplicates(["ticker", "date"], keep="last")
+    print(f"   TradingView bars merged: {len(rows)} tickers (file {data['generated_at']})")
+    return cache, len(rows)
+
+
 def refresh_cache(tickers, workers=15, max_history="3y"):
     """
     Ensures the on-disk cache has reasonably fresh, sufficiently-deep data
@@ -136,6 +191,14 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
         # makes the throttling worse, not better). Skip anything that's
         # already current AND already deep enough for this caller's needs.
         if cache_max_date is None or needs_full_fetch(t) or t not in latest_by_ticker.index:
+            return False
+        # Full (after-close) runs set PRICE_CACHE_FORCE_TAIL: an intraday HH
+        # run earlier that day cached PARTIAL bars for today, which made
+        # every such ticker look "fresh" so the full run never re-fetched
+        # it (DOW, 16 Dec 2026, stuck on an early-session bar). Force one
+        # tail re-fetch per job - the marker stops the job's later
+        # screeners repeating it.
+        if os.environ.get("PRICE_CACHE_FORCE_TAIL") == "1" and not os.path.exists(FORCE_TAIL_MARKER):
             return False
         return latest_by_ticker[t] >= cache_max_date
 
@@ -196,6 +259,11 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
         # same ticker+date (handles corrections without a separate lookup)
         cache = pd.concat([cache, incoming], ignore_index=True)
         cache = cache.sort_values(["ticker", "date"]).drop_duplicates(["ticker", "date"], keep="last")
+
+    if os.environ.get("PRICE_CACHE_FORCE_TAIL") == "1" and not os.path.exists(FORCE_TAIL_MARKER):
+        open(FORCE_TAIL_MARKER, "w").close()
+
+    cache, _ = merge_tv_bars(cache)
 
     if not cache.empty:
         cutoff = pd.Timestamp.now().normalize() - pd.Timedelta(days=MAX_HISTORY_DAYS)
