@@ -87,7 +87,7 @@ STREAK_GAP_DAYS = 5      # trading-day gap before a repeat sighting counts as a 
 # higher low - about coin-flip for the stop/target distances involved - and
 # RSI divergence into the lower low did NOT improve it (if anything worse).
 # So divergence is shown as a tag, never required or scored.
-HL_PIVOT = {"daily": 5, "weekly": 3}      # bars each side for the swing pivots
+HL_PIVOT = {"daily": 3, "weekly": 3}      # bars each side for the swing pivots (daily 5 -> 3, user 16 Dec)
 HL_MAX_AGE = {"daily": 10, "weekly": 4}   # bars since the higher low was confirmed
 HL_MIN_TURNOVER = 100_000  # $/day, median of the last 30 sessions - low on purpose so
                            # small caps stay in; only drops the truly untradeable
@@ -232,7 +232,8 @@ def detect_higher_low(closes, rsi, timeframe, daily_closes=None):
     # 2026, ~490 daily setups): near/above the 200-day MA after a shallow
     # (<15%) downtrend broke the trigger first 53% vs 37% for deep ones
     # (>20% below the 200MA or a >30% decline). With the no-prior-higher-high
-    # rule: 70% vs 38% (n=43 vs 103). Small samples - a tilt, not proof.
+    # rule: 70% vs 38% (n=43 vs 103) with 5-bar pivots; 55% vs 43% (n=83 vs
+    # 129) with the 3-bar daily pivots now used. Small samples - a tilt.
     # 200-day MA always from DAILY closes (weekly cards pass theirs in). The
     # depth/200MA thresholds were tested on daily setups only.
     dc = v if timeframe == "daily" else (daily_closes or [])
