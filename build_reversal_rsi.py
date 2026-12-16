@@ -217,6 +217,13 @@ def detect_higher_low(closes, rsi, timeframe, daily_closes=None):
     if not between or len(before) < 2 or not (v[before[-1]] < v[before[-2]]):
         return None
     trig = max(v[h] for h in between)
+    # The bounce must not already have cleared the last lower high - if it
+    # did, the trend flipped (a higher high) BEFORE this higher low, so it's
+    # an uptrend pullback, not a reversal off a downtrend. (RHC, Dec 2026:
+    # lower lows Apr-Jun, then a 6-month rally to new highs with no weekly
+    # pivot low in between, so a Nov pullback read as "the" higher low.)
+    if trig > v[before[-1]]:
+        return None
     after = v[l2 + 1:]
     if any(c < v[l2] for c in after) or any(c > trig for c in after):
         return None
@@ -224,7 +231,8 @@ def detect_higher_low(closes, rsi, timeframe, daily_closes=None):
     # Trend context - the one factor that held up in the edge test (Dec
     # 2026, ~490 daily setups): near/above the 200-day MA after a shallow
     # (<15%) downtrend broke the trigger first 53% vs 37% for deep ones
-    # (>20% below the 200MA or a >30% decline). Modest, small samples.
+    # (>20% below the 200MA or a >30% decline). With the no-prior-higher-high
+    # rule: 70% vs 38% (n=43 vs 103). Small samples - a tilt, not proof.
     # 200-day MA always from DAILY closes (weekly cards pass theirs in). The
     # depth/200MA thresholds were tested on daily setups only.
     dc = v if timeframe == "daily" else (daily_closes or [])
