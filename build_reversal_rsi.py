@@ -218,6 +218,21 @@ def detect_higher_low(closes, rsi, timeframe):
     if any(c < v[l2] for c in after) or any(c > trig for c in after):
         return None
     last = v[-1]
+    # Trend context - the one factor that held up in the edge test (Dec
+    # 2026, ~490 daily setups): near/above the 200-day MA after a shallow
+    # (<15%) downtrend broke the trigger first 53% vs 37% for deep ones
+    # (>20% below the 200MA or a >30% decline). Modest, small samples.
+    ma200 = sum(v[-200:]) / 200 if (timeframe == "daily" and n >= 200) else None
+    vs200 = (last / ma200 - 1) * 100 if ma200 else None
+    depth = (v[lm] / v[l1] - 1) * 100
+    if vs200 is None:
+        context = None
+    elif vs200 > -5 and depth < 15:
+        context = "pullback"
+    elif vs200 <= -20 or depth >= 30:
+        context = "deep"
+    else:
+        context = "downtrend"
     div = (rsi[l1] is not None and rsi[l0] is not None and rsi[l1] > rsi[l0])
     return {
         "p1_idx": l1, "p2_idx": l2,
@@ -228,6 +243,9 @@ def detect_higher_low(closes, rsi, timeframe):
         "div": bool(div),
         "rsi_gap": round(rsi[l1] - rsi[l0], 1) if div else None,
         "age_bars": (n - 1 - l2) - k,
+        "context": context,
+        "vs200": round(vs200, 1) if vs200 is not None else None,
+        "depth": round(depth, 1),
     }
 
 
@@ -388,6 +406,7 @@ def hl_score_for(d, timeframe):
     # Weekly swings are naturally ~3x wider, so distance counts a third.
     per_pct = 3 if timeframe == 'daily' else 1
     raw = 80 - d['to_trigger_pct'] * per_pct - d['age_bars'] * 2
+    raw += {'pullback': 15, 'deep': -15}.get(d.get('context'), 0)
     return max(0, min(100, round(raw)))
 
 
@@ -430,6 +449,12 @@ def build_cards(results, history, today):
                     {'label': 'Trigger', 'value': f"{d['trigger']:g} ({d['to_trigger_pct']:.1f}% above)"},
                     {'label': 'Stop', 'value': f"HL {d['p2_val']:g} ({d['stop_pct']:.1f}% below)"},
                     {'label': 'Div into low', 'value': f"Yes +{d['rsi_gap']:.1f}" if d['div'] else 'No'},
+                ] + ([{
+                    'label': 'Context',
+                    'value': {'pullback': 'Pullback in uptrend', 'deep': 'Deep downtrend', 'downtrend': 'Downtrend'}[d['context']]
+                             + f" · {d['vs200']:+.0f}% vs 200MA",
+                    'cls': {'pullback': 'stat-good', 'deep': 'stat-bad'}.get(d['context'], ''),
+                }] if d.get('context') else []) + [
                     {'label': 'Since', 'value': since_label},
                 ] if is_hl else [
                     {
