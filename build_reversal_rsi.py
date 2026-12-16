@@ -63,6 +63,7 @@ unaffected), and drawChart() draws an RSI sub-panel only when a card sets
 import importlib.util
 import json
 import os
+import statistics
 import sys
 from datetime import date, datetime, timedelta
 
@@ -88,6 +89,8 @@ STREAK_GAP_DAYS = 5      # trading-day gap before a repeat sighting counts as a 
 # So divergence is shown as a tag, never required or scored.
 HL_PIVOT = {"daily": 5, "weekly": 3}      # bars each side for the swing pivots
 HL_MAX_AGE = {"daily": 10, "weekly": 4}   # bars since the higher low was confirmed
+HL_MIN_TURNOVER = 100_000  # $/day, median of the last 30 sessions - low on purpose so
+                           # small caps stay in; only drops the truly untradeable
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORY_FILENAME = 'seen_tickers_reversal.json'
@@ -190,7 +193,7 @@ def detect_divergence(pivot_idxs, closes, rsi, direction):
     }
 
 
-def detect_higher_low(closes, rsi, timeframe):
+def detect_higher_low(closes, rsi, timeframe, daily_closes=None):
     """Confirmed higher low after a downtrend, still below its trigger.
     Swing pivots are closing-price fractals with HL_PIVOT bars each side.
     Downtrend = the three lows before the higher low step down (2 lower
@@ -222,8 +225,11 @@ def detect_higher_low(closes, rsi, timeframe):
     # 2026, ~490 daily setups): near/above the 200-day MA after a shallow
     # (<15%) downtrend broke the trigger first 53% vs 37% for deep ones
     # (>20% below the 200MA or a >30% decline). Modest, small samples.
-    ma200 = sum(v[-200:]) / 200 if (timeframe == "daily" and n >= 200) else None
-    vs200 = (last / ma200 - 1) * 100 if ma200 else None
+    # 200-day MA always from DAILY closes (weekly cards pass theirs in). The
+    # depth/200MA thresholds were tested on daily setups only.
+    dc = v if timeframe == "daily" else (daily_closes or [])
+    ma200 = sum(dc[-200:]) / 200 if len(dc) >= 200 else None
+    vs200 = (dc[-1] / ma200 - 1) * 100 if ma200 else None
     depth = (v[lm] / v[l1] - 1) * 100
     if vs200 is None:
         context = None
@@ -285,7 +291,7 @@ def analyse_ticker(ticker, frame):
     if weekly is not None:
         out["bull_weekly"] = detect_divergence(w_lows, w_closes, w_rsi, "bullish")
         out["bear_weekly"] = detect_divergence(w_highs, w_closes, w_rsi, "bearish")
-        out["hl_weekly"] = detect_higher_low(w_closes, w_rsi, "weekly")
+        out["hl_weekly"] = detect_higher_low(w_closes, w_rsi, "weekly", d_closes)
 
         def _dateify(d, frame_dates):
             if d is None:
@@ -310,6 +316,9 @@ def analyse_ticker(ticker, frame):
     out["bull_daily"] = _dateify_daily(out["bull_daily"])
     out["bear_daily"] = _dateify_daily(out["bear_daily"])
     out["hl_daily"] = _dateify_daily(out["hl_daily"])
+    turnover = statistics.median(c * v for c, v in zip(d_closes[-30:], frame["volume"].tolist()[-30:]))
+    if turnover < HL_MIN_TURNOVER:
+        out["hl_daily"] = out["hl_weekly"] = None
 
     if not any(out.values()):
         return None
