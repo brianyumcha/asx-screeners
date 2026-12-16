@@ -78,6 +78,16 @@ MAX_PIVOT_AGE = 8
 MIN_DAILY_HISTORY = 300  # enough for weekly resample + pivots on both timeframes
 CHART_TRIM_BARS = 260    # trailing daily bars embedded per card for the mini chart
 STREAK_GAP_DAYS = 5      # trading-day gap before a repeat sighting counts as a new streak
+# Higher-low setup (added 2026-12-16, user request): a confirmed swing higher
+# low after a downtrend (2 lower lows + a lower high), not yet broken out
+# above the bounce high between the last lower low and the higher low.
+# A CHART-REVIEW LIST, not a signal: a backtest of ~2y of ASX data (liquid
+# names) found ~45-50% break the bounce high before closing back below the
+# higher low - about coin-flip for the stop/target distances involved - and
+# RSI divergence into the lower low did NOT improve it (if anything worse).
+# So divergence is shown as a tag, never required or scored.
+HL_PIVOT = {"daily": 5, "weekly": 3}      # bars each side for the swing pivots
+HL_MAX_AGE = {"daily": 10, "weekly": 4}   # bars since the higher low was confirmed
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORY_FILENAME = 'seen_tickers_reversal.json'
@@ -180,6 +190,47 @@ def detect_divergence(pivot_idxs, closes, rsi, direction):
     }
 
 
+def detect_higher_low(closes, rsi, timeframe):
+    """Confirmed higher low after a downtrend, still below its trigger.
+    Swing pivots are closing-price fractals with HL_PIVOT bars each side.
+    Downtrend = the three lows before the higher low step down (2 lower
+    lows) and the last two swing highs before the lower low step down.
+    Trigger = highest swing high between the lower low and the higher low;
+    the setup drops off once price closes above it (broke out) or below the
+    higher low (failed)."""
+    k = HL_PIVOT[timeframe]
+    highs, lows = find_pivots(closes, k, k)
+    if len(lows) < 4:
+        return None
+    n = len(closes)
+    l2, l1, l0, lm = lows[-1], lows[-2], lows[-3], lows[-4]
+    v = closes
+    if not (v[l2] > v[l1] and v[l1] < v[l0] < v[lm]):
+        return None
+    if (n - 1 - l2) - k > HL_MAX_AGE[timeframe]:
+        return None
+    between = [h for h in highs if l1 < h < l2]
+    before = [h for h in highs if h < l1]
+    if not between or len(before) < 2 or not (v[before[-1]] < v[before[-2]]):
+        return None
+    trig = max(v[h] for h in between)
+    after = v[l2 + 1:]
+    if any(c < v[l2] for c in after) or any(c > trig for c in after):
+        return None
+    last = v[-1]
+    div = (rsi[l1] is not None and rsi[l0] is not None and rsi[l1] > rsi[l0])
+    return {
+        "p1_idx": l1, "p2_idx": l2,
+        "p1_val": round(v[l1], 4), "p2_val": round(v[l2], 4),
+        "trigger": round(trig, 4),
+        "to_trigger_pct": round((trig / last - 1) * 100, 1),
+        "stop_pct": round((last / v[l2] - 1) * 100, 1),
+        "div": bool(div),
+        "rsi_gap": round(rsi[l1] - rsi[l0], 1) if div else None,
+        "age_bars": (n - 1 - l2) - k,
+    }
+
+
 def resample_weekly(frame):
     df = frame.set_index(pd.to_datetime(frame["date"]))
     weekly = df.resample("W-FRI").agg(
@@ -210,10 +261,13 @@ def analyse_ticker(ticker, frame):
         "bear_daily": detect_divergence(d_highs, d_closes, d_rsi, "bearish"),
         "bull_weekly": None,
         "bear_weekly": None,
+        "hl_daily": detect_higher_low(d_closes, d_rsi, "daily"),
+        "hl_weekly": None,
     }
     if weekly is not None:
         out["bull_weekly"] = detect_divergence(w_lows, w_closes, w_rsi, "bullish")
         out["bear_weekly"] = detect_divergence(w_highs, w_closes, w_rsi, "bearish")
+        out["hl_weekly"] = detect_higher_low(w_closes, w_rsi, "weekly")
 
         def _dateify(d, frame_dates):
             if d is None:
@@ -225,6 +279,7 @@ def analyse_ticker(ticker, frame):
 
         out["bull_weekly"] = _dateify(out["bull_weekly"], weekly["date"].tolist())
         out["bear_weekly"] = _dateify(out["bear_weekly"], weekly["date"].tolist())
+        out["hl_weekly"] = _dateify(out["hl_weekly"], weekly["date"].tolist())
 
     def _dateify_daily(d):
         if d is None:
@@ -236,6 +291,7 @@ def analyse_ticker(ticker, frame):
 
     out["bull_daily"] = _dateify_daily(out["bull_daily"])
     out["bear_daily"] = _dateify_daily(out["bear_daily"])
+    out["hl_daily"] = _dateify_daily(out["hl_daily"])
 
     if not any(out.values()):
         return None
@@ -326,6 +382,15 @@ def score_for(rsi_gap, age_bars):
     return max(0, min(100, round(raw)))
 
 
+def hl_score_for(d, timeframe):
+    # Ranking for review only (no tested edge - see HL_PIVOT note): closer
+    # to its trigger and fresher first. Divergence deliberately not scored.
+    # Weekly swings are naturally ~3x wider, so distance counts a third.
+    per_pct = 3 if timeframe == 'daily' else 1
+    raw = 80 - d['to_trigger_pct'] * per_pct - d['age_bars'] * 2
+    return max(0, min(100, round(raw)))
+
+
 def build_cards(results, history, today):
     cards = []
     for r in results:
@@ -334,11 +399,14 @@ def build_cards(results, history, today):
             ("bear_daily", ("bear", "daily")),
             ("bull_weekly", ("bull", "weekly")),
             ("bear_weekly", ("bear", "weekly")),
+            ("hl_daily", ("bull", "daily")),
+            ("hl_weekly", ("bull", "weekly")),
         ):
             d = r.get(slot)
             if d is None:
                 continue
-            key = f"{r['ticker']}_{direction}_{timeframe}"
+            is_hl = slot.startswith("hl_")
+            key = f"{r['ticker']}_{direction}_{timeframe}" + ("_hl" if is_hl else "")
             first_seen = first_seen_for(history, key, today)
             first_seen_date = datetime.strptime(first_seen, '%Y-%m-%d').date()
             days_flagging = _weekdays_between(first_seen_date, today)
@@ -352,19 +420,26 @@ def build_cards(results, history, today):
                 'market_cap': r.get('market_cap', 0),
                 'price': r['price'],
                 'change_1d': r['change_1d'],
-                'score': score_for(d['rsi_gap'], d['age_bars']),
+                'score': hl_score_for(d, timeframe) if is_hl else score_for(d['rsi_gap'], d['age_bars']),
                 'first_seen_ts': first_seen_ts,
                 'direction': direction,
                 'timeframe': timeframe,
-                'stats': [
+                'signal': 'hl' if is_hl else 'div',
+                'stats': ([
+                    {'label': 'Setup', 'value': f"Higher low · {TIMEFRAME_LABEL[timeframe]}", 'cls': 'stat-good'},
+                    {'label': 'Trigger', 'value': f"{d['trigger']:g} ({d['to_trigger_pct']:.1f}% above)"},
+                    {'label': 'Stop', 'value': f"HL {d['p2_val']:g} ({d['stop_pct']:.1f}% below)"},
+                    {'label': 'Div into low', 'value': f"Yes +{d['rsi_gap']:.1f}" if d['div'] else 'No'},
+                    {'label': 'Since', 'value': since_label},
+                ] if is_hl else [
                     {
                         'label': 'Setup',
-                        'value': f"{DIRECTION_LABEL[direction]} · {TIMEFRAME_LABEL[timeframe]}",
+                        'value': f"{DIRECTION_LABEL[direction]} div · {TIMEFRAME_LABEL[timeframe]}",
                         'cls': 'stat-good' if direction == 'bull' else 'stat-bad',
                     },
                     {'label': 'RSI Gap', 'value': f"+{d['rsi_gap']:.1f}"},
                     {'label': 'Since', 'value': since_label},
-                ],
+                ]),
                 'dates': r['dates'], 'opens': r['opens'], 'highs': r['highs'],
                 'lows': r['lows'], 'closes': r['closes'], 'volumes': r['volumes'],
                 'rsi': r['rsi'],
@@ -414,8 +489,8 @@ def main():
     render_dashboard_html(
         cards=cards,
         total_scanned=len(tickers),
-        title='↕️ RSI Divergence',
-        subtitle="Price prints a new swing extreme that RSI doesn't confirm (daily &amp; weekly) · pivots &ge;5 bars apart · 2nd pivot within the last 8 bars · not yet invalidated by a close back past that level · no minimum RSI-gap filter.",
+        title='↕️ RSI Divergence &amp; Higher Lows',
+        subtitle="<b>Divergence</b>: price prints a new swing extreme that RSI doesn't confirm (daily &amp; weekly) · pivots &ge;5 bars apart · 2nd pivot within the last 8 bars · not yet invalidated. <b>Higher low</b>: a confirmed swing higher low after 2 lower lows + a lower high, still between the higher low (stop) and the bounce high (trigger) - a chart-review list, not a tested edge.",
         footer_note=(
             'RSI Divergence · Data via Yahoo Finance (yfinance), ticker universe via SeaBee/Market Index<br>'
             'One card per independent divergence - a ticker can carry a bullish and a bearish signal at once, '
@@ -426,6 +501,11 @@ def main():
         default_sort_key='score',
         default_mode='chart',
         extra_facets=[
+            {
+                'key': 'signal',
+                'label': 'Signal',
+                'options': [['div', 'Divergence'], ['hl', 'Higher low']],
+            },
             {
                 'key': 'direction',
                 'label': 'Direction',
