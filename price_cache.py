@@ -103,6 +103,15 @@ def _fetch_one(yahoo_sym, period, verbose=False):
 TV_BARS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tv_latest_bars.json")
 TV_BARS_MAX_AGE_HOURS = 36
 FORCE_TAIL_MARKER = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), ".price_cache_tail_forced")
+# Set after the first Yahoo refresh in a GitHub Actions job: the job's later
+# screeners skip the Yahoo tail fetch (a re-fetch minutes later returns the
+# same data) and only fetch what they genuinely lack (new tickers / not deep
+# enough). Before this (Dec 2026) each of the job's 3 refreshes re-fetched
+# the ~900 tickers with no bar for the day - about 18 of a 30-minute run.
+# RUNNER_TEMP is per-job, so this never carries into the next run; local
+# runs (no GITHUB_ACTIONS) are unaffected.
+JOB_REFRESHED_MARKER = (os.path.join(os.environ["RUNNER_TEMP"], ".price_cache_job_refreshed")
+                        if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_TEMP") else None)
 
 
 def merge_tv_bars(cache):
@@ -200,6 +209,8 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
         # screeners repeating it.
         if os.environ.get("PRICE_CACHE_FORCE_TAIL") == "1" and not os.path.exists(FORCE_TAIL_MARKER):
             return False
+        if JOB_REFRESHED_MARKER and os.path.exists(JOB_REFRESHED_MARKER):
+            return True
         return latest_by_ticker[t] >= cache_max_date
 
     to_fetch = [t for t in tickers if not already_fresh(t)]
@@ -262,6 +273,8 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
 
     if os.environ.get("PRICE_CACHE_FORCE_TAIL") == "1" and not os.path.exists(FORCE_TAIL_MARKER):
         open(FORCE_TAIL_MARKER, "w").close()
+    if JOB_REFRESHED_MARKER and not os.path.exists(JOB_REFRESHED_MARKER):
+        open(JOB_REFRESHED_MARKER, "w").close()
 
     cache, _ = merge_tv_bars(cache)
 
