@@ -731,6 +731,10 @@
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
+  "PRN_bull_daily_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "PTN_bull_weekly": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -740,6 +744,10 @@
     "last_seen": "2026-12-16"
   },
   "PXA_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "PYC_bull_daily": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
