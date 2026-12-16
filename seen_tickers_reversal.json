@@ -283,6 +283,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "DDR_bull_daily_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "DGR_bear_daily": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
@@ -905,6 +909,10 @@
   },
   "TUA_bull_weekly": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "TVN_bull_daily": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "VIT_bull_weekly": {
