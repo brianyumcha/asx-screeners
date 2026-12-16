@@ -227,21 +227,33 @@
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
+  "S32": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "SDF": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
+  },
+  "SGP": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
   },
   "SHV": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "SIQ": {
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-16"
   },
+  "SNX": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "SOL": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   },
   "SPK": {
     "first_seen": "2026-12-11",
@@ -267,12 +279,16 @@
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-11"
   },
+  "WHC": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "WQG": {
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-11"
   },
   "YAL": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-11"
+    "last_seen": "2026-12-16"
   }
 }
