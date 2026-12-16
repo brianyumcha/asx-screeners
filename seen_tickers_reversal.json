@@ -27,6 +27,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "AD8_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "ADH_bull_daily": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -64,6 +68,10 @@
     "last_seen": "2026-12-16"
   },
   "ALM_bull_daily": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "AMO_bull_weekly_hl": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
@@ -130,6 +138,10 @@
   "BCM_bull_daily": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-15"
+  },
+  "BDX_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
   },
   "BIO_bull_daily": {
     "first_seen": "2026-12-15",
@@ -203,6 +215,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "CHN_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "CHR_bull_daily": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -227,6 +243,10 @@
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
+  "CNI_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "CQE_bear_daily": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -245,6 +265,10 @@
   },
   "CXO_bull_daily": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "CXU_bull_daily_hl": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "DAI_bull_daily": {
@@ -355,6 +379,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "G11_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "GA8_bear_daily": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
@@ -439,6 +467,10 @@
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
+  "ILU_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "IPH_bull_weekly": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -449,6 +481,10 @@
   },
   "ITS_bull_weekly": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "IVR_bull_daily_hl": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "IVX_bull_weekly": {
@@ -487,6 +523,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "LAC_bull_daily_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "LAM_bull_weekly": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -521,6 +561,10 @@
   },
   "LTR_bull_daily": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "MA1_bull_daily_hl": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "MAD_bull_weekly": {
@@ -619,6 +663,14 @@
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
+  "OBL_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "OBM_bull_daily_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "OMA_bear_weekly": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -639,6 +691,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "OSL_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "OZM_bull_weekly": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -655,9 +711,21 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "PE1_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "PIQ_bull_daily": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "PLT_bull_weekly": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-15"
+  },
+  "PMT_bull_daily": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
   },
   "PTN_bull_weekly": {
     "first_seen": "2026-12-15",
@@ -665,6 +733,10 @@
   },
   "PTR_bull_weekly": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "PXA_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "QML_bull_daily": {
@@ -679,6 +751,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "RC1_bull_daily_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "REM_bull_weekly": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-15"
@@ -687,8 +763,20 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
   },
+  "RFG_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "RHC_bear_weekly": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "RHC_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
+  "RHI_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "RHT_bear_weekly": {
@@ -739,6 +827,10 @@
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-15"
   },
+  "SKG_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "SLC_bull_daily": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-16"
@@ -773,6 +865,10 @@
   },
   "SVM_bull_daily": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "TAL_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "TAM_bull_weekly": {
@@ -871,8 +967,16 @@
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
+  "WRK_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16"
+  },
   "WWI_bull_weekly": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-16"
+  },
+  "XRA_bull_weekly_hl": {
+    "first_seen": "2026-12-16",
     "last_seen": "2026-12-16"
   },
   "YAR_bull_weekly": {
