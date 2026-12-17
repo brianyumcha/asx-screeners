@@ -132,8 +132,52 @@ def _load_full_tried():
     return tried
 
 
-def merge_tv_bars(cache):
-    """Overlay the latest daily bar per ticker from TradingView.
+def _expected_session():
+    """The ASX session a full run should have: today after ~4:15pm Sydney
+    on a weekday, otherwise the previous weekday. A public holiday makes
+    this a day with no bars, so the TradingView file just looks behind and
+    Yahoo is used as before - safe, only slower."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("Australia/Sydney"))
+    d = now.date()
+    if not (d.weekday() < 5 and (now.hour, now.minute) >= (16, 15)):
+        d -= timedelta(days=1)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+    return pd.Timestamp(d)
+
+
+def load_tv_bars():
+    """{ticker: [bar, ...] oldest first} from tv_latest_bars.json, plus the
+    file's session, or ({}, None) if it's missing, unreadable or stale
+    (>36h). Format 3 files hold the last 3 daily bars per ticker (the
+    scanner's [0]/[1]/[2]); older files held just the latest one."""
+    import json
+    from datetime import datetime, timezone
+    if not os.path.isfile(TV_BARS_PATH):
+        return {}, None
+    try:
+        with open(TV_BARS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        made = datetime.fromisoformat(data["generated_at"].replace("Z", "+00:00"))
+        if (datetime.now(timezone.utc) - made).total_seconds() > TV_BARS_MAX_AGE_HOURS * 3600:
+            print(f"   TradingView bars file is stale ({data['generated_at']}) - using Yahoo only")
+            return {}, None
+        bars = {}
+        for t, b in data["bars"].items():
+            lst = b if isinstance(b, list) else [b]
+            lst = [x for x in lst if all(isinstance(x.get(k), (int, float)) for k in ("o", "h", "l", "c"))]
+            if lst:
+                bars[t] = lst
+        return bars, pd.Timestamp(data["session"])
+    except Exception as e:
+        print(f"   Could not read {os.path.basename(TV_BARS_PATH)} ({e}) - using Yahoo only")
+        return {}, None
+
+
+def merge_tv_bars(cache, tv=None):
+    """Overlay TradingView's last few daily bars per ticker.
 
     Added 2026-12-16: Yahoo's ASX daily bars arrive late - at 8pm only ~55%
     of tickers had the day's bar, and some it did have were early-session
@@ -143,43 +187,24 @@ def merge_tv_bars(cache):
     one call for the whole exchange) and commits them as tv_latest_bars.json
     before dispatching the full scan.
 
-    Only touches a ticker already in the cache (history stays Yahoo's), and
-    only when the TradingView bar's date is the same as or newer than the
-    ticker's latest cached date - TradingView wins on that day, everything
-    older is left alone. A missing, unreadable or stale (>36h) file is
-    ignored, so Yahoo is the fallback for everything.
+    Only touches a ticker already in the cache, and TradingView wins on the
+    dates it covers (the last 3 sessions); everything older is left alone.
+    A missing, unreadable or stale (>36h) file is ignored.
     """
-    import json
-    from datetime import datetime, timezone
-    if cache.empty or not os.path.isfile(TV_BARS_PATH):
+    bars = tv if tv is not None else load_tv_bars()[0]
+    if cache.empty or not bars:
         return cache, 0
-    try:
-        with open(TV_BARS_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        made = datetime.fromisoformat(data["generated_at"].replace("Z", "+00:00"))
-        if (datetime.now(timezone.utc) - made).total_seconds() > TV_BARS_MAX_AGE_HOURS * 3600:
-            print(f"   TradingView bars file is stale ({data['generated_at']}) - using Yahoo only")
-            return cache, 0
-        bars = data["bars"]
-    except Exception as e:
-        print(f"   Could not read {os.path.basename(TV_BARS_PATH)} ({e}) - using Yahoo only")
-        return cache, 0
-    latest = cache.groupby("ticker")["date"].max()
-    rows = []
-    for t, b in bars.items():
-        if t not in latest.index:
-            continue
-        d = pd.Timestamp(b["date"])
-        if d < latest[t] or not all(isinstance(b.get(k), (int, float)) for k in ("o", "h", "l", "c")):
-            continue
-        rows.append({"ticker": t, "date": d, "open": b["o"], "high": b["h"], "low": b["l"],
-                     "close": b["c"], "volume": b.get("v") or 0})
+    have = set(cache["ticker"].unique())
+    rows = [{"ticker": t, "date": pd.Timestamp(b["date"]), "open": b["o"], "high": b["h"], "low": b["l"],
+             "close": b["c"], "volume": b.get("v") or 0}
+            for t, lst in bars.items() if t in have for b in lst]
     if not rows:
         return cache, 0
     cache = pd.concat([cache, pd.DataFrame(rows)], ignore_index=True)
     cache = cache.sort_values(["ticker", "date"]).drop_duplicates(["ticker", "date"], keep="last")
-    print(f"   TradingView bars merged: {len(rows)} tickers (file {data['generated_at']})")
-    return cache, len(rows)
+    n = len({r["ticker"] for r in rows})
+    print(f"   TradingView bars merged: {n} tickers")
+    return cache, n
 
 
 def refresh_cache(tickers, workers=15, max_history="3y"):
@@ -234,15 +259,76 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
         return latest_by_ticker[t] >= cache_max_date
 
     full_tried = _load_full_tried()
+
+    # TradingView covers the tail (Dec 2026): on a full run whose TV file is
+    # for the current session, a ticker whose cached history reaches TV's
+    # oldest bar needs nothing from Yahoo - TV's bars are merged on top.
+    # Yahoo is still used for: gaps (2+ missed runs), tickers TV doesn't
+    # list, new tickers, and re-basing after a split. Shallow-history and
+    # dead codes get their full Yahoo re-pull once a week (Friday session)
+    # instead of every run. Intraday HH runs (no FORCE_TAIL) are unchanged.
+    tv, tv_session = load_tv_bars()
+    use_tv = (os.environ.get("PRICE_CACHE_FORCE_TAIL") == "1" and tv_session is not None
+              and tv_session >= _expected_session())
+    weekly = use_tv and tv_session.weekday() == 4
+    split_suspect = set()
+    tv_ok = set()
+    if use_tv and not cache.empty:
+        close_at = cache.drop_duplicates(["ticker", "date"], keep="last").set_index(["ticker", "date"])["close"]
+        for t in tickers:
+            lst = tv.get(t)
+            if not lst or t not in latest_by_ticker.index:
+                continue
+            if latest_by_ticker[t] < pd.Timestamp(lst[0]["date"]):
+                continue  # gap TV can't fill - Yahoo tail
+            # TV's history is split-adjusted; a cached close on the same day
+            # that's off by >15% means a split/consolidation (or a bad row)
+            # - re-pull full history from Yahoo to re-base, as the Yahoo
+            # tail's 'Stock Splits' check used to.
+            bad = False
+            for b in lst:
+                key = (t, pd.Timestamp(b["date"]))
+                # sub-cent stocks skipped: Yahoo's 0.0015 vs TV's 0.001 is tick
+                # rounding, not a split
+                if key in close_at.index and close_at[key] >= 0.01 and abs(b["c"] / close_at[key] - 1) > 0.15:
+                    bad = True
+            if bad:
+                split_suspect.add(t)
+            else:
+                tv_ok.add(t)
+    base_fresh = already_fresh
+
+    def already_fresh(t):
+        if use_tv:
+            if t in split_suspect:
+                return full_tried.get(t, 0) >= needed_days
+            if needs_full_fetch(t):
+                # shallow (young listing) or dead code: weekly re-pull only,
+                # and only if it's not already in the cache at all daily
+                if t not in latest_by_ticker.index and t in tv:
+                    return full_tried.get(t, 0) >= needed_days
+                return not weekly or full_tried.get(t, 0) >= needed_days
+            if t in tv_ok:
+                return True
+            # TV lists every live ASX stock/fund; one it doesn't list that
+            # hasn't traded in a week is a dead/deferred code - weekly only
+            if (t not in tv and t in latest_by_ticker.index
+                    and latest_by_ticker[t] < tv_session - pd.Timedelta(days=7)):
+                return not weekly or base_fresh(t)
+        return base_fresh(t)
+
     to_fetch = [t for t in tickers if not already_fresh(t)]
-    full_fetched = [t for t in to_fetch if needs_full_fetch(t)]
+    if use_tv:
+        print(f"   TradingView covers {len(tv_ok)} tickers - Yahoo for {len(to_fetch)}"
+              f" (split checks: {len(split_suspect)}{', weekly deep pass' if weekly else ''})")
+    full_fetched = [t for t in to_fetch if needs_full_fetch(t) or t in split_suspect]
 
     fetched_ok = 0
     new_frames = []
 
     def work(t):
         yahoo_sym = t if t.endswith(".AX") else t + ".AX"
-        period = max_history if needs_full_fetch(t) else f"{REFRESH_TAIL_DAYS}d"
+        period = max_history if needs_full_fetch(t) or t in split_suspect else f"{REFRESH_TAIL_DAYS}d"
         df = _fetch_one(yahoo_sym, period)
         # A stock split/consolidation inside the tail window (Yahoo flags it
         # via the 'Stock Splits' column .history() already returns for
@@ -301,7 +387,17 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
         with open(JOB_FULL_TRIED, "a") as f:
             f.writelines(f"{t} {needed_days}\n" for t in full_fetched)
 
-    cache, _ = merge_tv_bars(cache)
+    if split_suspect:
+        # the full re-pull replaces the old-scale rows outright
+        refetched = {f["ticker"].iat[0] for f in new_frames if f["ticker"].iat[0] in split_suspect}
+        if refetched:
+            keep = cache["ticker"].isin(refetched)
+            fresh = pd.concat([f for f in new_frames if f["ticker"].iat[0] in refetched], ignore_index=True)
+            cache = pd.concat([cache[~keep], fresh], ignore_index=True)
+    # a split suspect whose Yahoo re-pull failed keeps its old-scale rows -
+    # leave TV's bars off it so tomorrow's check flags it again
+    unbased = split_suspect - {f["ticker"].iat[0] for f in new_frames}
+    cache, _ = merge_tv_bars(cache, {t: l for t, l in tv.items() if t not in unbased} if use_tv else None)
 
     if not cache.empty:
         cutoff = pd.Timestamp.now().normalize() - pd.Timedelta(days=MAX_HISTORY_DAYS)
