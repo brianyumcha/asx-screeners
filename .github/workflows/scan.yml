@@ -16,7 +16,12 @@ on:
     - cron: '0 2 * * 1-5'     # 1:00pm AEDT — HH/LL only
     - cron: '30 4 * * 1-5'    # 3:30pm AEDT — HH/LL only
     - cron: '0 6 * * 1-5'     # 5:00pm AEDT, after close — full run
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full (default) or hh - HH/LL only (local hourly trigger)"
+        required: false
+        default: full
 
 permissions:
   contents: write
@@ -50,6 +55,7 @@ jobs:
         id: gate
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          DISPATCH_MODE: ${{ github.event.inputs.mode }}
         run: python3 .github/workflows/dst_gate.py
 
       - name: Full run - force one fresh price tail per job

@@ -148,32 +148,91 @@ def _expected_session():
     return pd.Timestamp(d)
 
 
+def fetch_tv_bars_public(tickers=()):
+    """Pull the same file the local trigger makes (format 3: last 3 daily
+    bars + the known-ticker list) straight from TradingView's public scanner
+    - no login, 20-minute-delayed data, which after the close is identical.
+    The fallback when the user's Mac/TradingView didn't supply a current
+    file. Writes TV_BARS_PATH; returns False on any failure (Yahoo then)."""
+    import json
+    import urllib.request
+    from datetime import datetime, timezone
+    from collections import Counter
+    from zoneinfo import ZoneInfo
+    url = "https://scanner.tradingview.com/australia/scan"
+    cols = ["name", "type"] + [f"{f}[{k}]" if k else f for k in (0, 1, 2)
+                               for f in ("time", "open", "high", "low", "close", "volume")]
+
+    def scan(body):
+        req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r).get("data") or []
+    try:
+        rows = scan({"filter": [{"left": "exchange", "operation": "equal", "right": "ASX"}],
+                     "markets": ["australia"], "symbols": {"query": {"types": []}, "tickers": []},
+                     "columns": cols, "range": [0, 8000]})
+        if not rows:
+            return False
+        names = {r["d"][0] for r in rows}
+        extra = [t for t in tickers if t not in names]
+        if extra:
+            rows += scan({"symbols": {"tickers": ["ASX:" + t for t in extra]}, "columns": cols})
+    except Exception as e:
+        print(f"   Public TradingView pull failed ({e}) - using Yahoo")
+        return False
+    syd = ZoneInfo("Australia/Sydney")
+    bars, known = {}, set()
+    for r in rows:
+        d = r["d"]
+        known.add(d[0])
+        if d[1] not in ("stock", "fund", "dr"):
+            continue
+        lst = []
+        for k in (2, 1, 0):
+            t, o, h, l, c, v = d[2 + k * 6: 8 + k * 6]
+            if t and all(isinstance(x, (int, float)) for x in (o, h, l, c)):
+                lst.append({"date": datetime.fromtimestamp(t, syd).strftime("%Y-%m-%d"),
+                            "o": o, "h": h, "l": l, "c": c, "v": v or 0})
+        if lst:
+            bars[d[0]] = lst
+    session = Counter(l[-1]["date"] for l in bars.values()).most_common(1)[0][0]
+    with open(TV_BARS_PATH, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                   "session": session, "source": "TradingView public scanner (20-min delayed)",
+                   "format": 3, "known": sorted(known), "bars": bars}, f)
+    global _TRADABLE
+    _TRADABLE = "unset"
+    print(f"   Public TradingView pull: {len(bars)} tickers, session {session}")
+    return True
+
+
 def load_tv_bars():
     """{ticker: [bar, ...] oldest first} from tv_latest_bars.json, plus the
-    file's session, or ({}, None) if it's missing, unreadable or stale
+    file's session and creation time, or ({}, None, None) if it's missing, unreadable or stale
     (>36h). Format 3 files hold the last 3 daily bars per ticker (the
     scanner's [0]/[1]/[2]); older files held just the latest one."""
     import json
     from datetime import datetime, timezone
     if not os.path.isfile(TV_BARS_PATH):
-        return {}, None
+        return {}, None, None
     try:
         with open(TV_BARS_PATH, "r", encoding="utf-8") as f:
             data = json.load(f)
         made = datetime.fromisoformat(data["generated_at"].replace("Z", "+00:00"))
         if (datetime.now(timezone.utc) - made).total_seconds() > TV_BARS_MAX_AGE_HOURS * 3600:
             print(f"   TradingView bars file is stale ({data['generated_at']}) - using Yahoo only")
-            return {}, None
+            return {}, None, None
         bars = {}
         for t, b in data["bars"].items():
             lst = b if isinstance(b, list) else [b]
             lst = [x for x in lst if all(isinstance(x.get(k), (int, float)) for k in ("o", "h", "l", "c"))]
             if lst:
                 bars[t] = lst
-        return bars, pd.Timestamp(data["session"])
+        return bars, pd.Timestamp(data["session"]), made
     except Exception as e:
         print(f"   Could not read {os.path.basename(TV_BARS_PATH)} ({e}) - using Yahoo only")
-        return {}, None
+        return {}, None, None
 
 
 _TRADABLE = "unset"
@@ -299,10 +358,31 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
     # list, new tickers, and re-basing after a split. Shallow-history and
     # dead codes get their full Yahoo re-pull once a week (Friday session)
     # instead of every run. Intraday HH runs (no FORCE_TAIL) are unchanged.
-    tv, tv_session = load_tv_bars()
-    use_tv = (os.environ.get("PRICE_CACHE_FORCE_TAIL") == "1" and tv_session is not None
-              and tv_session >= _expected_session())
-    weekly = use_tv and tv_session.weekday() == 4
+    # Intraday HH runs dispatched by the local hourly trigger (Dec 2026) carry
+    # a TV file pulled minutes earlier with today's live bar - same skip
+    # applies. An older file (or one for another day) leaves intraday runs on
+    # Yahoo as before.
+    full = os.environ.get("PRICE_CACHE_FORCE_TAIL") == "1"
+
+    def tv_current(session, made):
+        if session is None:
+            return False
+        if full:
+            return session >= _expected_session()
+        from datetime import datetime, timezone
+        from zoneinfo import ZoneInfo
+        return (session == pd.Timestamp(datetime.now(ZoneInfo("Australia/Sydney")).date())
+                and (datetime.now(timezone.utc) - made).total_seconds() < 70 * 60)
+
+    tv, tv_session, tv_made = load_tv_bars()
+    use_tv = tv_current(tv_session, tv_made)
+    # No current file from the user's TradingView (Mac asleep, app closed, or a
+    # cron slot): fetch the public delayed feed ourselves - GitHub runs only.
+    if not use_tv and os.environ.get("GITHUB_ACTIONS") == "true" and fetch_tv_bars_public(
+            sorted(cache["ticker"].unique()) if not cache.empty else ()):
+        tv, tv_session, tv_made = load_tv_bars()
+        use_tv = tv_current(tv_session, tv_made)
+    weekly = use_tv and full and tv_session.weekday() == 4
     split_suspect = set()
     tv_ok = set()
     if use_tv and not cache.empty:

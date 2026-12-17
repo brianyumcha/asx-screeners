@@ -37,7 +37,8 @@ is_dst = datetime.now(ZoneInfo("Australia/Sydney")).dst().total_seconds() > 0
 current_season = "AEDT" if is_dst else "AEST"
 
 if event_name == "workflow_dispatch":
-    should_run, full_run = True, True
+    # mode=hh: the local hourly HH trigger (ScanTrigger/hh_intraday.sh)
+    should_run, full_run = True, os.environ.get("DISPATCH_MODE", "full") != "hh"
 else:
     season, full = SLOTS.get(schedule, (None, False))
     should_run = season is None or season == current_season
@@ -51,6 +52,21 @@ else:
     if full_run and now.weekday() < 5 and 1000 <= now.hour * 100 + now.minute < 1640:
         full_run = False
         print(f"late full-run slot at {now:%a %H:%M} Sydney (market hours) - HH/LL only")
+
+    # The local hourly trigger dispatches HH runs from TradingView's live bars;
+    # when it ran within the last 70 min, a (usually late) cron HH slot adds
+    # nothing but Yahoo's partial bars - stand down.
+    if should_run and not full_run:
+        try:
+            import json
+            with open("tv_latest_bars.json") as f:
+                made = datetime.fromisoformat(json.load(f)["generated_at"].replace("Z", "+00:00"))
+            age = (datetime.now(ZoneInfo("UTC")) - made).total_seconds() / 60
+            if age < 70:
+                should_run = False
+                print(f"local hourly HH run {age:.0f} min ago - skipping this cron slot")
+        except Exception:
+            pass
 
 print(f"event={event_name} schedule={schedule!r} current_season={current_season} "
       f"should_run={should_run} full_run={full_run}")
