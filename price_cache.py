@@ -166,7 +166,7 @@ def fetch_tv_bars_public(tickers=()):
     def scan(body):
         req = urllib.request.Request(url, data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r).get("data") or []
     try:
         rows = scan({"filter": [{"left": "exchange", "operation": "equal", "right": "ASX"}],
@@ -378,10 +378,14 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
     use_tv = tv_current(tv_session, tv_made)
     # No current file from the user's TradingView (Mac asleep, app closed, or a
     # cron slot): fetch the public delayed feed ourselves - GitHub runs only.
-    if not use_tv and os.environ.get("GITHUB_ACTIONS") == "true" and fetch_tv_bars_public(
-            sorted(cache["ticker"].unique()) if not cache.empty else ()):
-        tv, tv_session, tv_made = load_tv_bars()
-        use_tv = tv_current(tv_session, tv_made)
+    # Tried once per job (marker): if TradingView blocks or hangs, the job's
+    # other screeners go straight to Yahoo instead of each waiting it out.
+    tried = JOB_REFRESHED_MARKER and os.path.join(os.path.dirname(JOB_REFRESHED_MARKER), ".tv_public_tried")
+    if not use_tv and tried and not os.path.exists(tried):
+        open(tried, "w").close()
+        if fetch_tv_bars_public(sorted(cache["ticker"].unique()) if not cache.empty else ()):
+            tv, tv_session, tv_made = load_tv_bars()
+            use_tv = tv_current(tv_session, tv_made)
     weekly = use_tv and full and tv_session.weekday() == 4
     split_suspect = set()
     tv_ok = set()
