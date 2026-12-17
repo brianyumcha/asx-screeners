@@ -112,6 +112,24 @@ FORCE_TAIL_MARKER = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), ".price_
 # runs (no GITHUB_ACTIONS) are unaffected.
 JOB_REFRESHED_MARKER = (os.path.join(os.environ["RUNNER_TEMP"], ".price_cache_job_refreshed")
                         if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_TEMP") else None)
+# Tickers already given a full-history fetch earlier in this job, with the
+# depth asked for ("TICKER days" per line). Without it the ~900 tickers that
+# never come back deep enough (recent listings, delisted/suspended codes)
+# were re-pulled in full by every screener - 282s of Pullback's 319s on
+# 17 Dec 2026. A later caller needing no deeper history skips them.
+JOB_FULL_TRIED = (os.path.join(os.environ["RUNNER_TEMP"], ".price_cache_full_tried")
+                  if JOB_REFRESHED_MARKER else None)
+
+
+def _load_full_tried():
+    tried = {}
+    if JOB_FULL_TRIED and os.path.exists(JOB_FULL_TRIED):
+        with open(JOB_FULL_TRIED) as f:
+            for line in f:
+                parts = line.split()
+                if len(parts) == 2:
+                    tried[parts[0]] = max(tried.get(parts[0], 0), int(parts[1]))
+    return tried
 
 
 def merge_tv_bars(cache):
@@ -199,7 +217,9 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
         # sent to Yahoo within the same job for zero benefit (and likely
         # makes the throttling worse, not better). Skip anything that's
         # already current AND already deep enough for this caller's needs.
-        if cache_max_date is None or needs_full_fetch(t) or t not in latest_by_ticker.index:
+        if needs_full_fetch(t):
+            return full_tried.get(t, 0) >= needed_days
+        if cache_max_date is None or t not in latest_by_ticker.index:
             return False
         # Full (after-close) runs set PRICE_CACHE_FORCE_TAIL: an intraday HH
         # run earlier that day cached PARTIAL bars for today, which made
@@ -213,7 +233,9 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
             return True
         return latest_by_ticker[t] >= cache_max_date
 
+    full_tried = _load_full_tried()
     to_fetch = [t for t in tickers if not already_fresh(t)]
+    full_fetched = [t for t in to_fetch if needs_full_fetch(t)]
 
     fetched_ok = 0
     new_frames = []
@@ -275,6 +297,9 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
         open(FORCE_TAIL_MARKER, "w").close()
     if JOB_REFRESHED_MARKER and not os.path.exists(JOB_REFRESHED_MARKER):
         open(JOB_REFRESHED_MARKER, "w").close()
+    if JOB_FULL_TRIED and full_fetched:
+        with open(JOB_FULL_TRIED, "a") as f:
+            f.writelines(f"{t} {needed_days}\n" for t in full_fetched)
 
     cache, _ = merge_tv_bars(cache)
 
