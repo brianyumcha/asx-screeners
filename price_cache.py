@@ -176,6 +176,38 @@ def load_tv_bars():
         return {}, None
 
 
+_TRADABLE = "unset"
+TRADABLE_MAX_AGE_DAYS = 5      # covers a weekend + Monday's intraday runs
+TRADABLE_STALE_DAYS = 14       # suspended this long = dropped too
+
+
+def tradable_tickers():
+    """Tickers the screeners should consider: ones TradingView knows (the
+    user can't chart anything else - hybrids, deferred-settlement codes and
+    delisted names are dropped), minus any whose last TradingView bar is
+    more than 2 weeks before the session (suspended). None = no usable list
+    (file missing, older than 5 days, or pre-'known' format), so nothing is
+    filtered."""
+    global _TRADABLE
+    if _TRADABLE != "unset":
+        return _TRADABLE
+    _TRADABLE = None
+    import json
+    from datetime import datetime, timezone
+    try:
+        with open(TV_BARS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        made = datetime.fromisoformat(data["generated_at"].replace("Z", "+00:00"))
+        if "known" in data and (datetime.now(timezone.utc) - made).days <= TRADABLE_MAX_AGE_DAYS:
+            cutoff = (pd.Timestamp(data["session"]) - pd.Timedelta(days=TRADABLE_STALE_DAYS)).strftime("%Y-%m-%d")
+            bars = data["bars"]
+            _TRADABLE = {t for t in data["known"]
+                         if t not in bars or (bars[t] if isinstance(bars[t], list) else [bars[t]])[-1]["date"] >= cutoff}
+    except Exception:
+        pass
+    return _TRADABLE
+
+
 def merge_tv_bars(cache, tv=None):
     """Overlay TradingView's last few daily bars per ticker.
 
@@ -298,7 +330,11 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
                 tv_ok.add(t)
     base_fresh = already_fresh
 
+    tradable = tradable_tickers()
+
     def already_fresh(t):
+        if tradable is not None and t not in tradable:
+            return True   # not chartable on TradingView - never fetched
         if use_tv:
             if t in split_suspect:
                 return full_tried.get(t, 0) >= needed_days
@@ -409,7 +445,10 @@ def refresh_cache(tickers, workers=15, max_history="3y"):
 
 def get_ticker_frame(cache, ticker, min_days=40):
     """Returns that ticker's cached rows, sorted oldest-first, or None if
-    there isn't enough history yet."""
+    there isn't enough history yet, or TradingView doesn't list it."""
+    tradable = tradable_tickers()
+    if tradable is not None and ticker not in tradable:
+        return None
     sub = cache[cache["ticker"] == ticker]
     if len(sub) < min_days:
         return None
