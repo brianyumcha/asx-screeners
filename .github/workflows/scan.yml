@@ -107,12 +107,12 @@ jobs:
       - name: Preserve existing OBV/Pullback/Momentum/Volume pages on HH-only intraday runs
         if: steps.gate.outputs.should_run == 'true' && steps.gate.outputs.full_run != 'true'
         run: |
-          curl -sf -o asx_breakout_results.html https://brianyumcha.github.io/asx-screeners/pre-breakout.html
+          curl -sf --retry 4 --retry-delay 15 --retry-all-errors -o asx_breakout_results.html https://brianyumcha.github.io/asx-screeners/pre-breakout.html
           # || true: doesn't exist live until OBV SCREENER.py's first full run after 2026-12-13
-          curl -sf -o jake_pre_breakout.html https://brianyumcha.github.io/asx-screeners/jake-pre-breakout.html || true
-          curl -sf -o asx_pullback_results.html https://brianyumcha.github.io/asx-screeners/pullback.html
-          curl -sf -o asx_momentum_results.html https://brianyumcha.github.io/asx-screeners/momentum.html
-          curl -sf -o asx_volume_anomaly_results.html https://brianyumcha.github.io/asx-screeners/volume-anomaly.html
+          curl -sf --retry 4 --retry-delay 15 --retry-all-errors -o jake_pre_breakout.html https://brianyumcha.github.io/asx-screeners/jake-pre-breakout.html || true
+          curl -sf --retry 4 --retry-delay 15 --retry-all-errors -o asx_pullback_results.html https://brianyumcha.github.io/asx-screeners/pullback.html
+          curl -sf --retry 4 --retry-delay 15 --retry-all-errors -o asx_momentum_results.html https://brianyumcha.github.io/asx-screeners/momentum.html
+          curl -sf --retry 4 --retry-delay 15 --retry-all-errors -o asx_volume_anomaly_results.html https://brianyumcha.github.io/asx-screeners/volume-anomaly.html
 
       - name: Build conviction stack (cross-references insider/FA-pick/HH/OBV/pullback)
         # Reads this run's fresh (or just-preserved) OBV/Pullback/HH result
