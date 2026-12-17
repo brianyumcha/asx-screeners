@@ -251,8 +251,20 @@
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-16"
   },
+  "MVA": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
+  "MVW": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
   "MYS": {
     "first_seen": "2026-12-11",
+    "last_seen": "2026-12-17"
+  },
+  "NDQ": {
+    "first_seen": "2026-12-17",
     "last_seen": "2026-12-17"
   },
   "NHF": {
@@ -270,6 +282,10 @@
   "PPC": {
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-11"
+  },
+  "RCAP": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
   },
   "RDX": {
     "first_seen": "2026-12-17",
@@ -341,6 +357,10 @@
   },
   "TWE": {
     "first_seen": "2026-12-15",
+    "last_seen": "2026-12-17"
+  },
+  "VEU": {
+    "first_seen": "2026-12-17",
     "last_seen": "2026-12-17"
   },
   "WDS": {

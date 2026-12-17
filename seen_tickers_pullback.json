@@ -625,8 +625,8 @@
     "last_seen": "2026-12-17"
   },
   "CBE": {
-    "first_seen": "2026-12-08",
-    "last_seen": "2026-12-09"
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
   },
   "CBL": {
     "first_seen": "2026-09-17",
@@ -1377,6 +1377,10 @@
     "first_seen": "2026-09-25",
     "last_seen": "2026-09-29"
   },
+  "IFRA": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
   "IFT": {
     "first_seen": "2026-11-05",
     "last_seen": "2026-12-17"
@@ -1637,6 +1641,10 @@
     "first_seen": "2026-11-06",
     "last_seen": "2026-11-18"
   },
+  "LNAS": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
   "LNQ": {
     "first_seen": "2026-11-20",
     "last_seen": "2026-12-16"
@@ -1778,6 +1786,10 @@
     "first_seen": "2026-12-03",
     "last_seen": "2026-12-16"
   },
+  "MNRS": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
   "MOT": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-17"
@@ -1831,6 +1843,10 @@
   "MVP": {
     "first_seen": "2026-09-22",
     "last_seen": "2026-09-30"
+  },
+  "MVW": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
   },
   "MX1": {
     "first_seen": "2026-10-05",
@@ -1909,6 +1925,10 @@
   },
   "NNL": {
     "first_seen": "2026-10-09",
+    "last_seen": "2026-12-17"
+  },
+  "NNUK": {
+    "first_seen": "2026-12-17",
     "last_seen": "2026-12-17"
   },
   "NOL": {
@@ -1999,6 +2019,10 @@
   "ONE": {
     "first_seen": "2026-09-17",
     "last_seen": "2026-09-23"
+  },
+  "OOO": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
   },
   "OPH": {
     "first_seen": "2026-11-16",
@@ -2246,8 +2270,20 @@
     "first_seen": "2026-11-04",
     "last_seen": "2026-11-10"
   },
+  "QOZ": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
+  "QRE": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
   "QRI": {
     "first_seen": "2026-12-16",
+    "last_seen": "2026-12-17"
+  },
+  "RCAP": {
+    "first_seen": "2026-12-17",
     "last_seen": "2026-12-17"
   },
   "RCE": {
@@ -2269,6 +2305,10 @@
   "REG": {
     "first_seen": "2026-11-09",
     "last_seen": "2026-11-13"
+  },
+  "REIT": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
   },
   "REP": {
     "first_seen": "2026-11-17",
@@ -2475,6 +2515,10 @@
   "SMI": {
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-09"
+  },
+  "SMLL": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
   },
   "SMR": {
     "first_seen": "2026-10-22",
@@ -2746,6 +2790,14 @@
     "last_seen": "2026-12-16"
   },
   "VHM": "2026-09-02",
+  "VHY": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
+  "VLUE": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-17"
+  },
   "VMM": {
     "first_seen": "2026-12-15",
     "last_seen": "2026-12-17"
