@@ -17,11 +17,11 @@
   },
   "AFI": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "AGL": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "AGX1": {
     "first_seen": "2026-12-17",
@@ -29,7 +29,7 @@
   },
   "AIA": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "AIM": {
     "first_seen": "2026-12-16",
@@ -49,7 +49,7 @@
   },
   "AMI": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "ANG": {
     "first_seen": "2026-12-11",
@@ -57,15 +57,15 @@
   },
   "APE": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "ARG": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "AS1": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "ASB": {
     "first_seen": "2026-12-22",
@@ -105,7 +105,7 @@
   },
   "BLX": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "BOE": {
     "first_seen": "2026-12-16",
@@ -125,7 +125,7 @@
   },
   "BWP": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "C79": {
     "first_seen": "2026-12-11",
@@ -133,7 +133,7 @@
   },
   "CAF": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "CAR": {
     "first_seen": "2026-12-11",
@@ -149,7 +149,7 @@
   },
   "CCP": {
     "first_seen": "2026-12-21",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "CDA": {
     "first_seen": "2026-12-11",
@@ -157,7 +157,7 @@
   },
   "CGS": {
     "first_seen": "2026-12-17",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "CIP": {
     "first_seen": "2026-12-22",
@@ -169,11 +169,11 @@
   },
   "CNU": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "COF": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "COH": {
     "first_seen": "2026-12-16",
@@ -181,11 +181,11 @@
   },
   "CQR": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "CU6": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "CUP": {
     "first_seen": "2026-12-11",
@@ -197,7 +197,7 @@
   },
   "DBI": {
     "first_seen": "2026-12-18",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "DDR": {
     "first_seen": "2026-12-17",
@@ -209,15 +209,15 @@
   },
   "DJW": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "DNL": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "DOW": {
     "first_seen": "2026-12-17",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "DWG": {
     "first_seen": "2026-12-11",
@@ -237,7 +237,7 @@
   },
   "ELD": {
     "first_seen": "2026-12-16",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "EPI": {
     "first_seen": "2026-12-16",
@@ -251,6 +251,10 @@
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-21"
   },
+  "EXP": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
+  },
   "EYE": {
     "first_seen": "2026-12-18",
     "last_seen": "2026-12-18"
@@ -258,6 +262,10 @@
   "FFM": {
     "first_seen": "2026-12-18",
     "last_seen": "2026-12-18"
+  },
+  "FGG": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
   },
   "FPH": {
     "first_seen": "2026-12-16",
@@ -281,7 +289,11 @@
   },
   "IGL": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
+  },
+  "IGO": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
   },
   "IMD": {
     "first_seen": "2026-12-11",
@@ -293,11 +305,11 @@
   },
   "JIN": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "JMS": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "KCN": {
     "first_seen": "2026-12-16",
@@ -305,11 +317,11 @@
   },
   "KGN": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "MAF": {
     "first_seen": "2026-12-21",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "MAH": {
     "first_seen": "2026-12-17",
@@ -329,7 +341,7 @@
   },
   "MND": {
     "first_seen": "2026-12-17",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "MPL": {
     "first_seen": "2026-12-11",
@@ -343,6 +355,10 @@
     "first_seen": "2026-12-17",
     "last_seen": "2026-12-21"
   },
+  "MVP": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
+  },
   "MVW": {
     "first_seen": "2026-12-17",
     "last_seen": "2026-12-21"
@@ -353,7 +369,7 @@
   },
   "NAN": {
     "first_seen": "2026-12-21",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "NDQ": {
     "first_seen": "2026-12-17",
@@ -367,13 +383,17 @@
     "first_seen": "2026-12-11",
     "last_seen": "2026-12-16"
   },
+  "OPH": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
+  },
   "ORI": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "PE1": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "PME": {
     "first_seen": "2026-12-16",
@@ -385,7 +405,7 @@
   },
   "PXA": {
     "first_seen": "2026-12-18",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "QSML": {
     "first_seen": "2026-12-21",
@@ -399,13 +419,17 @@
     "first_seen": "2026-12-17",
     "last_seen": "2026-12-21"
   },
+  "RCE": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
+  },
   "RDX": {
     "first_seen": "2026-12-17",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "REG": {
     "first_seen": "2026-12-16",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "REIT": {
     "first_seen": "2026-12-21",
@@ -417,11 +441,11 @@
   },
   "RGN": {
     "first_seen": "2026-12-16",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "RIO": {
     "first_seen": "2026-12-21",
-    "last_seen": "2026-12-21"
+    "last_seen": "2026-12-23"
   },
   "RMS": {
     "first_seen": "2026-12-17",
@@ -433,7 +457,7 @@
   },
   "S32": {
     "first_seen": "2026-12-16",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "SB2": {
     "first_seen": "2026-12-22",
@@ -449,7 +473,7 @@
   },
   "SGP": {
     "first_seen": "2026-12-16",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "SHA": {
     "first_seen": "2026-12-17",
@@ -465,7 +489,7 @@
   },
   "SKG": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "SMLL": {
     "first_seen": "2026-12-21",
@@ -489,11 +513,15 @@
   },
   "SRG": {
     "first_seen": "2026-12-18",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "SSM": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
+  },
+  "SUN": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
   },
   "TCL": {
     "first_seen": "2026-12-11",
@@ -521,7 +549,7 @@
   },
   "VBC": {
     "first_seen": "2026-12-21",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "VEU": {
     "first_seen": "2026-12-17",
@@ -533,19 +561,23 @@
   },
   "WDS": {
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "WHC": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-18"
   },
+  "WHF": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23"
+  },
   "WQG": {
     "first_seen": "2026-12-21",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "YAL": {
     "first_seen": "2026-12-11",
-    "last_seen": "2026-12-22"
+    "last_seen": "2026-12-23"
   },
   "ZIP": {
     "first_seen": "2026-12-18",
