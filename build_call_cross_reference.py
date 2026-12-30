@@ -9,8 +9,8 @@ this logic themselves.
 
   - FA bullish: no freshness cutoff - this is Craig's CURRENT stance, not
     a recent-mention check, so it stays shown until he actually changes
-    his mind. Reuses craig-bullish-map.html's own survivor logic
-    (build_craig_bullish_map.py's load_tracker_records/derive_survivors)
+    his mind. Reuses fa-bullish-map.html's own survivor logic
+    (build_fa_bullish_map.py's load_tracker_records/derive_survivors)
     verbatim, so this never drifts from what that page itself shows.
   - TA bullish: freshness-gated to TA_BULLISH_WINDOW_DAYS, since a TA call
     goes stale fast (unlike an FA thesis, a chart-based bullish read from
@@ -42,7 +42,7 @@ import json
 import os
 from datetime import date, timedelta
 
-import build_craig_bullish_map as bullmap
+import build_fa_bullish_map as bullmap
 from build_mtm_archive import FILENAME_RE, SRC_DIR, parse_file
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

@@ -73,7 +73,7 @@ jobs:
           python3 deploy_site.py --preserve-from-live
           # This workflow owns insider-index.html - fail loud rather than
           # silently deploying an incomplete site if it didn't get generated.
-          for f in index.html materials-index.html healthcare-index.html energy-index.html tech-index.html real-estate-index.html financials-index.html staples-index.html discretionary-index.html industrials-index.html utilities-index.html comms-index.html red-folder-news.html sector-rotation.html insider-index.html craig-bullish-map.html timing-the-carts.html; do
+          for f in index.html materials-index.html healthcare-index.html energy-index.html tech-index.html real-estate-index.html financials-index.html staples-index.html discretionary-index.html industrials-index.html utilities-index.html comms-index.html red-folder-news.html sector-rotation.html insider-index.html fa-bullish-map.html timing-the-carts.html; do
             [ -f "_site/$f" ] || { echo "::error::Expected _site/$f to exist after this run - aborting deploy"; exit 1; }
           done
 

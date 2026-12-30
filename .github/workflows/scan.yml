@@ -122,7 +122,7 @@ jobs:
 
       - name: Build conviction stack (cross-references insider/FA-pick/HH/OBV/pullback)
         # Reads this run's fresh (or just-preserved) OBV/Pullback/HH result
-        # files plus the git-tracked insider-index.html/craig-bullish-map.html
+        # files plus the git-tracked insider-index.html/fa-bullish-map.html
         # already restored by checkout - no extra network calls.
         if: steps.gate.outputs.should_run == 'true'
         run: python3 build_conviction_stack.py
@@ -212,7 +212,7 @@ jobs:
           # deploy workflows) a missing one of ITS OWN primary outputs here
           # means something upstream actually broke - fail loud rather than
           # silently deploying an incomplete site.
-          for f in pre-breakout.html pullback.html momentum.html volume-anomaly.html higher-high.html lower-low.html craig-bullish-map.html craig-bear-map.html timing-the-carts.html; do
+          for f in pre-breakout.html pullback.html momentum.html volume-anomaly.html higher-high.html lower-low.html fa-bullish-map.html fa-bearish-map.html timing-the-carts.html; do
             [ -f "_site/$f" ] || { echo "::error::Expected _site/$f to exist after this run - aborting deploy"; exit 1; }
           done
 

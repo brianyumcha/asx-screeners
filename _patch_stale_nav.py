@@ -17,7 +17,7 @@ FILES = [
     'real-estate-index.html', 'red-folder-news.html', 'sector-rotation.html',
     'staples-index.html', 'tech-index.html', 'utilities-index.html',
     'wave2-scanner.html',
-    # mtm-call-archive.html, craig-bullish-map.html, craig-bear-map.html are
+    # mtm-call-archive.html, fa-bullish-map.html, fa-bearish-map.html are
     # deliberately nav-less/unlisted, same category as timing-the-carts.html
     # - their build scripts never call render_nav() at all.
     # higher-high.html, lower-low.html, momentum.html, pre-breakout.html,

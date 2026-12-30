@@ -33,7 +33,7 @@ from dashboard_template import render_nav
 
 TEMPLATE = "insider_index_template.html"
 OUTPUT = "insider-index.html"
-BULL_MAP_PATH = "craig-bullish-map.html"
+BULL_MAP_PATH = "fa-bullish-map.html"
 
 LOOKBACK_DAYS = 180
 

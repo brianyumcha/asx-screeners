@@ -6,7 +6,7 @@ insider_index.yml, wave2_scanner.yml, options_screener.yml) calls this
 instead of each hand-listing its own `cp` commands into _site/.
 
 That hand-listing is what caused the live site to lose mtm-call-
-archive.html, craig-bear-map.html and lower-low.html on 2026-11-09:
+archive.html, fa-bearish-map.html and lower-low.html on 2026-11-09:
 3 of those 6 workflows' lists had drifted out of sync and were each
 missing those 3 pages, and since every workflow shares the same GitHub
 Pages deployment target with full-REPLACE semantics (not a merge), the
@@ -94,8 +94,8 @@ PAGES = {
     "conviction-stack.html": ["conviction-stack.html"],
     "nightly-shortlist.html": ["nightly-shortlist.html"],
     "wave2-scanner.html": ["wave2-scanner.html"],
-    "craig-bullish-map.html": ["craig-bullish-map.html"],
-    "craig-bear-map.html": ["craig-bear-map.html"],
+    "fa-bullish-map.html": ["fa-bullish-map.html"],
+    "fa-bearish-map.html": ["fa-bearish-map.html"],
     "mtm-call-archive.html": ["mtm-call-archive.html"],
     "timing-the-carts.html": ["timing-the-carts.html"],
     "reversal-rsi.html": ["reversal-rsi.html"],

@@ -244,7 +244,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 // to light (this site's current look) unless the viewer explicitly chose
 // dark on a previous visit - an unset choice still honours the OS-level
 // prefers-color-scheme via the media query below, same as every page's
-// light-default pattern already established in build_craig_bullish_map.py.
+// light-default pattern already established in build_fa_bullish_map.py.
 try {
   var savedTheme = localStorage.getItem('theme');
   if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.setAttribute('data-theme', savedTheme);

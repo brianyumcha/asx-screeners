@@ -5,7 +5,7 @@ currently have the most signals agreeing.
 
 Runs as the last step of scan.yml, after OBV/Pullback/HH have already
 written their local result files this run and insider-index.html/
-craig-bullish-map.html are already on disk (git-tracked, restored by
+fa-bullish-map.html are already on disk (git-tracked, restored by
 checkout) - reads local files only, no extra network calls, so it's
 always in sync with whatever this same run just produced.
 
@@ -40,7 +40,7 @@ HH_FILE = "asx_hh_results.html"
 OBV_FILE = "asx_breakout_results.html"
 PULLBACK_FILE = "asx_pullback_results.html"
 INSIDER_FILE = "insider-index.html"
-BULLMAP_FILE = "craig-bullish-map.html"
+BULLMAP_FILE = "fa-bullish-map.html"
 
 BULLMAP_ENTRY_RE = re.compile(
     r"\['([A-Z0-9]{1,5})',\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)',\s*'(\d{4}-\d{2}-\d{2})'\]"
