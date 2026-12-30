@@ -343,11 +343,11 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
     <button type="button" class="pb-btn" id="collapseAll">Collapse all</button>
   </div>
   <div class="pb-legend" aria-hidden="true">
-    <span><i class="pb-mk opens" style="position:static;transform:rotate(45deg)"></i>Opens window</span>
-    <span><i class="pb-mk" style="position:static;transform:none"></i>Check</span>
-    <span><i class="pb-mk gate" style="position:static;transform:none"></i>Gate</span>
-    <span><i class="pb-mk closes" style="position:static;transform:none"></i>Closes / take profit</span>
-    <span><i class="pb-mk risk" style="position:static;transform:none"></i>Risk date</span>
+    <span><i class="pb-mk opens" style="position:static;transform:rotate(45deg)"></i>Opens: entry window starts</span>
+    <span><i class="pb-mk" style="position:static;transform:none"></i>Check: progress test, moves the timing</span>
+    <span><i class="pb-mk gate" style="position:static;transform:none"></i>Gate: must happen first, blocks the window</span>
+    <span><i class="pb-mk closes" style="position:static;transform:none"></i>Exit: take profit / thesis done</span>
+    <span><i class="pb-mk risk" style="position:static;transform:none"></i>Risk: known date that could hurt</span>
     <span><i class="pb-mk est" style="position:static;transform:none"></i>Faded = date derived from a rule</span>
     <span><i class="pb-wait" style="position:static;display:inline-block;width:26px;transform:none"></i>Wait</span>
     <span><i class="pb-win" style="position:static;display:inline-block;width:26px;transform:none"></i>Entry window (ends at take-profit; fades = no set end, re-check)</span>
@@ -366,7 +366,7 @@ const DATA = <<<DATA>>>;
 const RULES = <<<RULES>>>;
 const LANES = {open:'Open now', upcoming:'Upcoming', wait:'Wait & watch', hold:'Hold / trim'};
 const LANE_ORDER = ['upcoming','open','wait','hold'];
-const ACTION = {opens:'Window opens', closes:'Take profit / exit', check:'Check', gate:'Must happen first', risk:'Risk'};
+const ACTION = {opens:'Opens: entry window starts', closes:'Exit: take profit / thesis done', check:'Check: progress test, moves the timing', gate:'Gate: must happen first, blocks the window', risk:'Risk: known date that could hurt'};
 const FADE_MS = 183*864e5;
 const SHORT = {opens:'Opens', closes:'Exit', check:'Check', gate:'Gate', risk:'Risk'};
 const START = new Date(Date.UTC(2026, 11, 1)), END = new Date(Date.UTC(2029, 0, 1));

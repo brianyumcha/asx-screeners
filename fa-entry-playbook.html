@@ -398,7 +398,7 @@ document.addEventListener('keydown', function(e){
       <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
     </div>
   </div>
-  <div class="session">Last updated 30 Dec 2026, 11:00PM Sydney time · General information, not advice.</div>
+  <div class="session">Last updated 30 Dec 2026, 11:06PM Sydney time · General information, not advice.</div>
 
   <div class="pb-lanes" id="laneChips" role="group" aria-label="Filter by lane"></div>
 
@@ -419,11 +419,11 @@ document.addEventListener('keydown', function(e){
     <button type="button" class="pb-btn" id="collapseAll">Collapse all</button>
   </div>
   <div class="pb-legend" aria-hidden="true">
-    <span><i class="pb-mk opens" style="position:static;transform:rotate(45deg)"></i>Opens window</span>
-    <span><i class="pb-mk" style="position:static;transform:none"></i>Check</span>
-    <span><i class="pb-mk gate" style="position:static;transform:none"></i>Gate</span>
-    <span><i class="pb-mk closes" style="position:static;transform:none"></i>Closes / take profit</span>
-    <span><i class="pb-mk risk" style="position:static;transform:none"></i>Risk date</span>
+    <span><i class="pb-mk opens" style="position:static;transform:rotate(45deg)"></i>Opens: entry window starts</span>
+    <span><i class="pb-mk" style="position:static;transform:none"></i>Check: progress test, moves the timing</span>
+    <span><i class="pb-mk gate" style="position:static;transform:none"></i>Gate: must happen first, blocks the window</span>
+    <span><i class="pb-mk closes" style="position:static;transform:none"></i>Exit: take profit / thesis done</span>
+    <span><i class="pb-mk risk" style="position:static;transform:none"></i>Risk: known date that could hurt</span>
     <span><i class="pb-mk est" style="position:static;transform:none"></i>Faded = date derived from a rule</span>
     <span><i class="pb-wait" style="position:static;display:inline-block;width:26px;transform:none"></i>Wait</span>
     <span><i class="pb-win" style="position:static;display:inline-block;width:26px;transform:none"></i>Entry window (ends at take-profit; fades = no set end, re-check)</span>
@@ -442,11 +442,11 @@ const DATA = [{"ticker": "RSG", "name": "Resolute Mining", "group": "Gold", "sta
 const RULES = {"RAMP": {"name": "No buying in ramp-up", "text": "Never open a position during production ramp-up: 85-90% hit problems. Take profit on the first-production pop, keep a small residual, and re-enter only on hard evidence: about two quarters near nameplate, grade and costs on plan, guidance met, no surprise raise."}, "PREPROD": {"name": "6-9 months before production", "text": "The market starts paying attention 6-9 months before first production, especially once funding is locked in. The window opens at funding/FID, ideally 9-12 months out, and you trim into first production."}, "VALUE3": {"name": "Cheap + dated catalyst + falling risk", "text": "High conviction needs all three: undervalued, a clear dated catalyst, and a risk profile that's coming down. Without a catalyst, cheap can stay cheap."}, "STUDY": {"name": "Market cap vs NPV", "text": "Compare market cap with the study's post-tax NPV and peers at the same stage. Well below NPV and funded is the setup; above NPV before a DFS is a warning."}, "RUNWAY": {"name": "Check the cash runway", "text": "Section 8 of the quarterly: under about one quarter of cash means a raise is coming, so wait for it. A properly sized raise ahead of a defined catalyst is a discounted entry."}, "EXPLORE": {"name": "Trade the explorer's catalyst", "text": "Early explorers with no resource: small size, enter just ahead of known news flow like assays rather than at the start of drilling, and be patient for a lower price."}, "SPIKE": {"name": "Let the spike settle", "text": "After a halt or announcement spike, wait for the price to consolidate and retrace before entering."}, "BIOSTAGE": {"name": "Biotech stages", "text": "Preclinical isn't a near-term thesis. Phase 1 rarely matters (except repurposed drugs). Trial-start approvals pump and fade, so don't chase. After a strong readout, wait for the regulator meeting and next trial design. Partnering interest is the signal."}, "GROWTH": {"name": "Growth must turn into profit", "text": "For non-resource growth names, revenue growth has to convert to profit: costs not outgrowing sales, guidance being upgraded. Turnarounds get watched for months before he's interested."}, "FATA": {"name": "FA picks what, TA picks when", "text": "Even with the window open, wait for the chart: support holding or a change in market structure."}, "SIZE": {"name": "Size to conviction", "text": "Full size only at real value with high conviction. Otherwise scale in, or stage entries across two catalysts."}, "AVOIDSTACK": {"name": "Stacked risk = stay out", "text": "Several multi-year operational risks at once (flooding, repeated downgrades, heavy debt, more raises) means staying out, whatever the theme."}};
 const LANES = {open:'Open now', upcoming:'Upcoming', wait:'Wait & watch', hold:'Hold / trim'};
 const LANE_ORDER = ['upcoming','open','wait','hold'];
-const ACTION = {opens:'Window opens', closes:'Take profit / exit', check:'Check', gate:'Must happen first', risk:'Risk'};
+const ACTION = {opens:'Opens: entry window starts', closes:'Exit: take profit / thesis done', check:'Check: progress test, moves the timing', gate:'Gate: must happen first, blocks the window', risk:'Risk: known date that could hurt'};
 const FADE_MS = 183*864e5;
 const SHORT = {opens:'Opens', closes:'Exit', check:'Check', gate:'Gate', risk:'Risk'};
 const START = new Date(Date.UTC(2026, 11, 1)), END = new Date(Date.UTC(2029, 0, 1));
-const TODAY = new Date(1798632026434);
+const TODAY = new Date(1798632368960);
 const SPAN = END - START;
 
 function parseD(s){
