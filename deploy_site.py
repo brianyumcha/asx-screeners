@@ -87,7 +87,7 @@ PAGES = {
     "sector-rotation.html": ["sector-rotation.html"],
     "earnings-calendar.html": ["earnings-calendar.html"],
     "fa-catalyst-calendar.html": ["fa-catalyst-calendar.html"],
-    "craig-playbook.html": ["craig-playbook.html"],
+    "fa-entry-playbook.html": ["fa-entry-playbook.html"],
     "insider-index.html": ["insider-index.html"],
     "options-us-csp.html": ["options-us-csp.html"],
     "options-us-etf.html": ["options-us-etf.html"],
