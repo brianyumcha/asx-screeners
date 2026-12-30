@@ -73,6 +73,7 @@ def clean(stocks, rules):
             "exit_or_trim": scrub(s.get("exit_or_trim")),
             "risks": [scrub(r) for r in s.get("risks") or []],
             "milestones": [],
+            "projects": [{"name": scrub(x.get("name")), "stage": x.get("stage"), "note": scrub(x.get("note") or "")} for x in s.get("projects") or [] if x.get("name")],
         }
         for m in s.get("milestones") or []:
             if not (m.get("date") and m.get("label")):

@@ -245,6 +245,15 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .sv-stocks{display:flex;flex-wrap:wrap;gap:.3rem;padding:.55rem .6rem;align-content:flex-start;min-height:3.2rem}
 .sv-chip{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;padding:.15rem .42rem;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.28rem}
 .sv-chip:hover{border-color:var(--accent)}
+.sv-chip.sec{opacity:.62;border-style:dashed;background:transparent}
+.sv-chip .mp{font-size:.6rem;color:var(--accent);font-weight:700;margin-left:-.1rem}
+.pb-tip .pj{margin-top:.35rem;padding-top:.3rem;border-top:1px dashed var(--border)}
+.pb-tip .pj div{margin:.12rem 0}
+.pb-tip .pj .here{color:var(--accent);font-weight:600}
+.pb-tip .pj .st{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--ink-faint)}
+.pb-detail .pjl{list-style:none;margin:0 0 .7rem;padding:0;font-size:.88rem}
+.pb-detail .pjl li{padding:.15rem 0}
+.pb-detail .pjl .st{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-faint);margin:0 .35rem}
 .sv-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .sv-chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .dot-open{background:var(--good)} .dot-upcoming{background:var(--accent)} .dot-wait{background:var(--warn)} .dot-hold{background:var(--ink-faint)}
@@ -380,7 +389,7 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
     <button type="button" class="pb-btn" id="collapseAll">Collapse all</button>
   </div>
   <div id="stageView" hidden>
-    <div class="sv-key" aria-hidden="true"><span><i class="dot-upcoming"></i>Upcoming</span><span><i class="dot-open"></i>Open now</span><span><i class="dot-wait"></i>Wait &amp; watch</span><span><i class="dot-hold"></i>Hold / trim</span><span>Click a stock to see its timeline row</span></div>
+    <div class="sv-key" aria-hidden="true"><span><i class="dot-upcoming"></i>Upcoming</span><span><i class="dot-open"></i>Open now</span><span><i class="dot-wait"></i>Wait &amp; watch</span><span><i class="dot-hold"></i>Hold / trim</span><span>Faded = a second project at that stage · +1 = more projects (hover for detail)</span><span>Click a stock to see its timeline row</span></div>
     <div id="svBody"></div>
   </div>
   <div id="timeView">
@@ -539,6 +548,12 @@ function detail(s){
   const cols = el('div','cols');
   const c1 = el('div');
   c1.append(el('h3', null, 'Thesis'), el('p', null, s.thesis || '—'));
+  if((s.projects||[]).length){
+    c1.append(el('h3', null, 'Projects'));
+    const ul = el('ul','pjl');
+    s.projects.forEach(p => { const li = el('li'); li.append(el('b', null, p.name), el('span','st', p.stage || 'stake'), document.createTextNode(p.note || '')); ul.append(li); });
+    c1.append(ul);
+  }
   c1.append(el('h3', null, 'What opens the window'), el('p', null, s.entry_trigger || '—'));
   if(s.window_basis){ c1.append(el('h3', null, 'Why that date'), el('p', null, s.window_basis)); }
   if(s.exit_or_trim){ c1.append(el('h3', null, 'Exit / trim'), el('p', null, s.exit_or_trim)); }
@@ -648,6 +663,24 @@ function drawControls(){
   const rb = document.getElementById('rules');
   Object.entries(RULES).forEach(([k, r]) => { const d = el('div'); d.append(el('b', null, k + ' · ' + r.name), document.createTextNode(r.text)); rb.append(d); });
 }
+function showChipTip(ev, s, st){
+  const kids = [el('b', null, s.ticker + (s.name ? ' · ' + s.name : '')), el('div','m', (LANES[s.lane]||'') + ' · ' + (s.stage||''))];
+  if(s.entry_trigger) kids.push(el('div', null, 'Play: ' + s.entry_trigger));
+  if((s.projects||[]).length){
+    const pj = el('div','pj');
+    s.projects.forEach(p => {
+      const row = el('div', (p.stage && st.from.includes(p.stage)) ? 'here' : '');
+      row.append(document.createTextNode(p.name + ' '), el('span','st', p.stage || 'stake'), document.createTextNode(p.note ? ' · ' + p.note : ''));
+      pj.append(row);
+    });
+    kids.push(pj);
+  }
+  tip.replaceChildren(...kids); tip.hidden = false;
+  const r = ev.target.getBoundingClientRect();
+  let x = r.left + window.scrollX, y = r.bottom + window.scrollY + 6;
+  if(x + 320 > window.scrollX + document.documentElement.clientWidth) x = window.scrollX + document.documentElement.clientWidth - 330;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = y + 'px';
+}
 function drawStages(){
   const body = document.getElementById('svBody'); body.replaceChildren();
   const rows = filtered();
@@ -660,12 +693,17 @@ function drawStages(){
       const col = el('div','sv-col');
       const head = el('div','sv-head'); head.append(el('div','nm', st.name), el('div','du', st.du), el('span','sv-move mv-' + st.mv, st.move));
       const box = el('div','sv-stocks');
-      const here = mine.filter(s => st.from.includes(s.stage)).sort((a,b) => LANE_ORDER.indexOf(a.lane) - LANE_ORDER.indexOf(b.lane) || a.ticker.localeCompare(b.ticker));
-      here.forEach(s => {
-        const c = el('button','sv-chip'); c.type = 'button'; c.append(el('i','dot-' + s.lane), document.createTextNode(s.ticker));
-        c.title = s.ticker + (s.name ? ' · ' + s.name : '') + ' · ' + (LANES[s.lane]||'') + (s.entry_trigger ? '\n' + s.entry_trigger : '');
-        c.setAttribute('aria-label', s.ticker + ', ' + (LANES[s.lane]||'') + ', open timeline row');
-        c.onclick = () => { setView('time'); jump(s.ticker); };
+      const prim = mine.filter(s => st.from.includes(s.stage));
+      const sec = mine.filter(s => !st.from.includes(s.stage) && (s.projects||[]).some(p => p.stage && st.from.includes(p.stage)));
+      const ord = (a,b) => LANE_ORDER.indexOf(a.lane) - LANE_ORDER.indexOf(b.lane) || a.ticker.localeCompare(b.ticker);
+      const here = prim.sort(ord).map(s => [s, false]).concat(sec.sort(ord).map(s => [s, true]));
+      here.forEach(([s, isSec]) => {
+        const c = el('button','sv-chip' + (isSec ? ' sec' : '')); c.type = 'button'; c.append(el('i','dot-' + s.lane), document.createTextNode(s.ticker));
+        if((s.projects||[]).length > 1) c.append(el('span','mp', '+' + (s.projects.length - 1)));
+        c.setAttribute('aria-label', s.ticker + ', ' + (LANES[s.lane]||'') + (isSec ? ', secondary project here' : '') + ', open timeline row');
+        const show = (ev) => showChipTip(ev, s, st);
+        c.onmouseenter = show; c.onfocus = show; c.onmouseleave = () => { tip.hidden = true; }; c.onblur = () => { tip.hidden = true; };
+        c.onclick = () => { tip.hidden = true; setView('time'); jump(s.ticker); };
         box.append(c);
       });
       if(!here.length) box.append(el('span','sv-none','None right now'));
