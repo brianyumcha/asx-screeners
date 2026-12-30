@@ -224,6 +224,38 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .lp-wait{background:var(--warn-bg);color:var(--warn)}
 .lp-hold{background:var(--surface2);color:var(--ink-soft)}
 .pb-tabs{margin-bottom:1.2rem}
+.pb-views{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:0 0 1rem}
+.pb-views button{font:inherit;font-size:.88rem;font-weight:600;padding:.5rem 1rem;border:0;background:var(--surface);color:var(--ink-faint);cursor:pointer}
+.pb-views button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.pb-views button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sv-life{margin:0 0 1.6rem}
+.sv-life h2{margin:0 0 .15rem}
+.sv-life .sv-note{font-size:.82rem;color:var(--ink-faint);margin:0 0 .6rem}
+.sv-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.sv-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);min-width:900px}
+.sv-col{border-left:1px solid color-mix(in srgb,var(--border) 55%,transparent);display:flex;flex-direction:column;min-width:0}
+.sv-col:first-child{border-left:0}
+.sv-head{padding:.6rem .65rem .5rem;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)}
+.sv-head .nm{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:.98rem;line-height:1.2}
+.sv-head .du{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--ink-faint)}
+.sv-move{display:block;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.28rem .3rem;margin:.45rem 0 0;border-radius:5px}
+.mv-buy{background:var(--good-bg);color:var(--good)} .mv-out{background:var(--bad-bg);color:var(--bad)}
+.mv-trade{background:var(--warn-bg);color:var(--warn)} .mv-trim{background:color-mix(in srgb,#d9822b 22%,transparent);color:color-mix(in srgb,#b86518 85%,var(--ink))}
+.mv-hold{background:var(--surface2);color:var(--ink-soft)} .mv-watch{background:transparent;color:var(--ink-soft);outline:1px dashed var(--border);outline-offset:-1px}
+.sv-stocks{display:flex;flex-wrap:wrap;gap:.3rem;padding:.55rem .6rem;align-content:flex-start;min-height:3.2rem}
+.sv-chip{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;padding:.15rem .42rem;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.28rem}
+.sv-chip:hover{border-color:var(--accent)}
+.sv-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sv-chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dot-open{background:var(--good)} .dot-upcoming{background:var(--accent)} .dot-wait{background:var(--warn)} .dot-hold{background:var(--ink-faint)}
+.sv-none{font-size:.74rem;color:var(--ink-faint);font-style:italic}
+.sv-rules{padding:.5rem .65rem .7rem;border-top:1px dashed color-mix(in srgb,var(--border) 60%,transparent);font-size:.74rem;line-height:1.38;color:var(--ink-soft);margin-top:auto}
+.sv-rules b{display:block;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-top:.3rem}
+.sv-rules b:first-child{margin-top:0}
+.sv-rules .br{color:var(--bad)}
+.sv-key{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.78rem;color:var(--ink-faint);margin:0 0 .8rem}
+.sv-key span{display:inline-flex;align-items:center;gap:.3rem}
+.sv-key i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .pb-list[hidden]{display:none}
 .pb-tabbar{display:flex;flex-wrap:wrap;gap:.3rem;margin:-.2rem 0 .5rem;border-bottom:1px solid var(--border)}
 .pb-tabbar button{font:inherit;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);padding:.35rem .5rem .45rem;cursor:pointer;margin-bottom:-1px}
@@ -317,7 +349,7 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
   <div class="topbar">
     <div>
       <h1>FA Entry Playbook</h1>
-      <div class="subtitle">When a rules-based fundamental process says a position becomes takeable, for <<<COUNT>>> stocks on the FA watchlist. Each row shows the wait (hatched), the entry window (green) and the milestones that open it, test it or close it, out to the end of 2028.</div>
+      <div class="subtitle">When a rules-based fundamental process says a position becomes takeable, for <<<COUNT>>> stocks on the FA watchlist. <b>By stage</b> shows where each stock sits in its lifecycle and what that stage calls for; <b>Timeline</b> shows each stock's wait, entry window and milestones out to the end of 2028.</div>
     </div>
     <div class="topbar-right">
       <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
@@ -325,6 +357,10 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
   </div>
   <div class="session">Last updated <<<BUILD_DATE>>> Sydney time · General information, not advice.</div>
 
+  <div class="pb-views" role="group" aria-label="View">
+    <button type="button" id="vStage" aria-pressed="true">By stage</button>
+    <button type="button" id="vTime" aria-pressed="false">Timeline</button>
+  </div>
   <div class="pb-lanes" id="laneChips" role="group" aria-label="Filter by lane"></div>
 
   <section class="pb-card pb-tabs">
@@ -343,6 +379,11 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
     <button type="button" class="pb-btn" id="expandAll">Expand all</button>
     <button type="button" class="pb-btn" id="collapseAll">Collapse all</button>
   </div>
+  <div id="stageView" hidden>
+    <div class="sv-key" aria-hidden="true"><span><i class="dot-upcoming"></i>Upcoming</span><span><i class="dot-open"></i>Open now</span><span><i class="dot-wait"></i>Wait &amp; watch</span><span><i class="dot-hold"></i>Hold / trim</span><span>Click a stock to see its timeline row</span></div>
+    <div id="svBody"></div>
+  </div>
+  <div id="timeView">
   <div class="pb-legend" aria-hidden="true">
     <span><i class="pb-mk opens" style="position:static;transform:rotate(45deg)"></i>Opens: entry window starts</span>
     <span><i class="pb-mk" style="position:static;transform:none"></i>Check: progress test, moves the timing</span>
@@ -355,6 +396,7 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
     <span><i class="pb-held" style="position:static;display:inline-block;width:26px;transform:none"></i>Held: position on, markers are add / trim points</span>
   </div>
   <div class="pb-scroll" id="tlScroll"><div class="pb-tl" id="tl"></div></div>
+  </div>
 
   <section style="margin-top:2rem">
     <h2>Timing rules</h2>
@@ -397,9 +439,40 @@ function fmtD(s){
 }
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
 
-const state = {lane:'', q:'', grp:'', rule:'', sel:null, open:new Set(), tab:'next'};
-try { const s = JSON.parse(localStorage.getItem('pb-filters') || '{}'); Object.assign(state, {lane:s.lane||'', grp:s.grp||'', rule:s.rule||'', tab:s.tab||'next'}); state.open = new Set(s.open || []); } catch(e) {}
-function save(){ try { localStorage.setItem('pb-filters', JSON.stringify({lane:state.lane, grp:state.grp, rule:state.rule, tab:state.tab, open:[...state.open]})); } catch(e) {} }
+const state = {lane:'', q:'', grp:'', rule:'', sel:null, open:new Set(), tab:'next', view:'stage'};
+try { const s = JSON.parse(localStorage.getItem('pb-filters') || '{}'); Object.assign(state, {lane:s.lane||'', grp:s.grp||'', rule:s.rule||'', tab:s.tab||'next', view:s.view||'stage'}); state.open = new Set(s.open || []); } catch(e) {}
+function save(){ try { localStorage.setItem('pb-filters', JSON.stringify({lane:state.lane, grp:state.grp, rule:state.rule, tab:state.tab, open:[...state.open], view:state.view})); } catch(e) {} }
+
+const LIFE = [
+ {key:'mining', title:'Mining: explorer to producer', note:'Two buy zones: cheap and well-backed from studies to funding, then again once a producer has proven its ramp-up.', stages:[
+  {id:'explore', name:'Grassroots exploration', du:'0-2 yrs', mv:'trade', move:'Trade small', from:['Explorer'], entry:'Just ahead of dated assays, not at drill start. Small size.', brk:'Follow-up holes miss; cash runs out first.'},
+  {id:'mre', name:'Discovery & maiden MRE', du:'1-3 yrs', mv:'buy', move:'Buy', from:['Resource'], entry:'Cheap vs same-stage peers with a dated MRE or study next.', brk:'Maiden MRE smaller than hoped; tonnes up, grade down.'},
+  {id:'studies', name:'Studies: scoping → DFS', du:'1-3 yrs', mv:'buy', move:'Buy', from:['Studies'], entry:'Market cap well below post-tax NPV, funded through the study.', brk:'Study disappoints on capex, scale or mine life after a run-up.'},
+  {id:'fid', name:'Funding & FID', du:'6-18 mths', mv:'buy', move:'Buy (sweet spot)', from:['Funding/FID'], entry:'Funded/FID 9-12 months before first production; buy the raise.', brk:'Funding deferred or undersized; a deal condition fails.'},
+  {id:'build', name:'Construction', du:'1-2 yrs', mv:'hold', move:'Hold', from:['Construction'], entry:'Add only on milestone delivery.', brk:'Budget blowout or schedule slip.'},
+  {id:'first', name:'First production', du:'the pop', mv:'trim', move:'Take profit', from:[], entry:'Trim into the pop; keep a small residual.', brk:'First production keeps slipping.'},
+  {id:'ramp', name:'Ramp-up', du:'6-18 mths', mv:'out', move:'Stay out', from:['Ramp-up'], entry:'Re-open after ~2 clean quarters near nameplate.', brk:'Throughput or recoveries short; guidance cut; surprise raise.'},
+  {id:'prod', name:'Steady-state producer', du:'ongoing', mv:'buy', move:'Buy', from:['Producer','Turnaround'], entry:'Value with consistent delivery and cash generation.', brk:'Guidance withdrawn; costs outrun output.'},
+ ]},
+ {key:'bio', title:'Biotech and medtech: lab to market', note:'The buy zone comes after the hype: once the next trial design is clear (or a partner arrives), and again on real sales.', stages:[
+  {id:'pre', name:'Preclinical', du:'years', mv:'watch', move:'Watch', from:[], entry:'Not an entry stage.', brk:'n/a'},
+  {id:'clear', name:'Trial-start clearance', du:'the pump', mv:'out', move:'Stay out', from:[], entry:'Never: pump-and-fade.', brk:'n/a'},
+  {id:'p1', name:'Phase 1', du:'1-2 yrs', mv:'watch', move:'Watch', from:['Clinical P1'], entry:'Only repurposed drugs with prior data, small.', brk:'Any safety signal.'},
+  {id:'p2', name:'Phase 2 readout', du:'1-3 yrs', mv:'hold', move:'Hold', from:['Clinical P2'], entry:"Don't pile in after a big readout; watch for partner interest.", brk:'Endpoint missed; cash runs out.'},
+  {id:'design', name:'Regulator meeting & next design', du:'3-12 mths', mv:'buy', move:'Buy', from:[], entry:'Clear pathway plus funding, or a partnering deal.', brk:'Regulator wants a trial they can\'t fund.'},
+  {id:'p3', name:'Phase 3 / pivotal', du:'2-4 yrs', mv:'hold', move:'Hold', from:['Clinical P3'], entry:'Size for the binary; trim into hype.', brk:'No significant benefit: sell.'},
+  {id:'appr', name:'Approval', du:'binary', mv:'trim', move:'Take profit', from:['Regulatory'], entry:'Take profit into the event if it ran.', brk:'Rejection or long delay.'},
+  {id:'comm', name:'Commercial launch', du:'slow', mv:'buy', move:'Buy', from:['Commercial','Turnaround'], entry:'Real sales traction converting to profit.', brk:'Adoption stalls.'},
+ ]},
+ {key:'growth', title:'Growth, turnaround and income companies', note:'Growth must turn into profit; turnarounds get months of evidence before money goes in.', stages:[
+  {id:'ipo', name:'Story / IPO hype', du:'0-2 yrs', mv:'out', move:'Stay out', from:[], entry:'Not until numbers exist.', brk:'n/a'},
+  {id:'grow', name:'Growth', du:'years', mv:'buy', move:'Buy', from:['Growth','Construction'], entry:'Profitable growth with a margin of safety.', brk:'Opex outgrows revenue; guidance not upgraded.'},
+  {id:'miss', name:'Guidance miss / stumble', du:'event', mv:'watch', move:'Watch', from:[], entry:"Don't buy the first dip.", brk:'A second downgrade or withdrawal.'},
+  {id:'turn', name:'Turnaround evidence', du:'6-9 mths', mv:'watch', move:'Watch → buy', from:['Turnaround'], entry:'One or two clean results confirming the turn.', brk:'Recovery missing by the date set.'},
+  {id:'rec', name:'Recovery', du:'1-2 yrs', mv:'buy', move:'Buy', from:[], entry:'Scale in across results.', brk:'Guidance missed again.'},
+  {id:'mat', name:'Mature / dividend', du:'ongoing', mv:'hold', move:'Hold', from:['Producer'], entry:'Dividend hold; payout ratio, not yield.', brk:'Payout uncovered; dividend cut.'},
+ ]},
+];
 
 const SECTION_OF = (g) => ['Biotech','Medtech'].includes(g) ? 1 : (['Tech','Industrials','Consumer','Financials','Other','Real Estate','Utilities','Communications'].includes(g) ? 2 : 0);
 const SECTION_NAMES = ['Resources','Healthcare','Everything else'];
@@ -429,11 +502,11 @@ function drawLists(){
   const next = DATA.filter(s => s.window_opens && parseD(s.window_opens) !== null && parseD(s.window_opens) >= TODAY - 31*864e5 && s.lane !== 'open')
     .sort((a,b) => parseD(a.window_opens) - parseD(b.window_opens)).slice(0, 12);
   const nl = document.getElementById('nextList'); nl.replaceChildren();
-  next.forEach(s => { const li = el('li'); li.append(el('span','d',fmtD(s.window_opens)), el('span','tk',s.ticker), el('span','w',s.entry_trigger)); li.onclick = () => jump(s.ticker); nl.append(li); });
+  next.forEach(s => { const li = el('li'); li.append(el('span','d',fmtD(s.window_opens)), el('span','tk',s.ticker), el('span','w',s.entry_trigger)); li.onclick = () => { setView('time'); jump(s.ticker); }; nl.append(li); });
   if(!next.length) nl.append(el('li','pb-empty','No dated windows.'));
   const open = DATA.filter(s => s.lane === 'open');
   const ol = document.getElementById('openList'); ol.replaceChildren();
-  open.forEach(s => { const li = el('li'); li.append(el('span','d',s.group), el('span','tk',s.ticker), el('span','w',s.entry_trigger)); li.onclick = () => jump(s.ticker); ol.append(li); });
+  open.forEach(s => { const li = el('li'); li.append(el('span','d',s.group), el('span','tk',s.ticker), el('span','w',s.entry_trigger)); li.onclick = () => { setView('time'); jump(s.ticker); }; ol.append(li); });
   if(!open.length) ol.append(el('li','pb-empty','Nothing open right now.'));
   document.getElementById('tabNext').append(el('span','cnt', String(next.length)));
   document.getElementById('tabOpen').append(el('span','cnt', String(open.length)));
@@ -563,7 +636,9 @@ function drawControls(){
   const rs = document.getElementById('rule');
   Object.keys(RULES).forEach(r => rs.append(new Option(r + ': ' + RULES[r].name, r)));
   rs.value = state.rule; rs.onchange = () => { state.rule = rs.value; save(); render(); };
-  const q = document.getElementById('q'); q.oninput = () => { state.q = q.value; drawTimeline(); };
+  const q = document.getElementById('q'); q.oninput = () => { state.q = q.value; drawTimeline(); drawStages(); };
+  document.getElementById('vStage').onclick = () => setView('stage');
+  document.getElementById('vTime').onclick = () => setView('time');
   document.getElementById('expandAll').onclick = () => { DATA.forEach(x => state.open.add(x.group)); save(); drawTimeline(); };
   document.getElementById('collapseAll').onclick = () => { state.open.clear(); state.sel = null; save(); drawTimeline(); };
   const tabs = {next:['tabNext','nextList'], open:['tabOpen','openList']};
@@ -573,9 +648,45 @@ function drawControls(){
   const rb = document.getElementById('rules');
   Object.entries(RULES).forEach(([k, r]) => { const d = el('div'); d.append(el('b', null, k + ' · ' + r.name), document.createTextNode(r.text)); rb.append(d); });
 }
-function render(){ drawLaneChips(); drawTimeline(); }
+function drawStages(){
+  const body = document.getElementById('svBody'); body.replaceChildren();
+  const rows = filtered();
+  LIFE.forEach((L, li) => {
+    const mine = rows.filter(s => SECTION_OF(s.group) === li);
+    const wrap = el('section','sv-life'); wrap.id = 'sv-' + L.key;
+    const h = el('h2', null, L.title); wrap.append(h, el('p','sv-note', L.note + '  ' + mine.length + ' stocks.'));
+    const sc = el('div','sv-scroll'); const grid = el('div','sv-grid');
+    L.stages.forEach(st => {
+      const col = el('div','sv-col');
+      const head = el('div','sv-head'); head.append(el('div','nm', st.name), el('div','du', st.du), el('span','sv-move mv-' + st.mv, st.move));
+      const box = el('div','sv-stocks');
+      const here = mine.filter(s => st.from.includes(s.stage)).sort((a,b) => LANE_ORDER.indexOf(a.lane) - LANE_ORDER.indexOf(b.lane) || a.ticker.localeCompare(b.ticker));
+      here.forEach(s => {
+        const c = el('button','sv-chip'); c.type = 'button'; c.append(el('i','dot-' + s.lane), document.createTextNode(s.ticker));
+        c.title = s.ticker + (s.name ? ' · ' + s.name : '') + ' · ' + (LANES[s.lane]||'') + (s.entry_trigger ? '\n' + s.entry_trigger : '');
+        c.setAttribute('aria-label', s.ticker + ', ' + (LANES[s.lane]||'') + ', open timeline row');
+        c.onclick = () => { setView('time'); jump(s.ticker); };
+        box.append(c);
+      });
+      if(!here.length) box.append(el('span','sv-none','None right now'));
+      const r = el('div','sv-rules'); r.append(el('b', null, 'Entry'), document.createTextNode(st.entry), el('b', null, 'Thesis breaks if'));
+      const br = el('span','br', st.brk); r.append(br);
+      col.append(head, box, r); grid.append(col);
+    });
+    sc.append(grid); wrap.append(sc); body.append(wrap);
+  });
+}
+function setView(v){
+  state.view = v; save();
+  document.getElementById('vStage').setAttribute('aria-pressed', v === 'stage');
+  document.getElementById('vTime').setAttribute('aria-pressed', v === 'time');
+  document.getElementById('stageView').hidden = v !== 'stage';
+  document.getElementById('timeView').hidden = v !== 'time';
+  document.querySelectorAll('#expandAll,#collapseAll').forEach(b => b.hidden = v !== 'time');
+}
+function render(){ drawLaneChips(); drawTimeline(); drawStages(); }
 document.addEventListener('click', () => { tip.hidden = true; });
-drawControls(); drawLists(); render();
+drawControls(); drawLists(); render(); setView(state.view);
 
 const themeBtn = document.getElementById('themeBtn');
 function applyTheme(t){
