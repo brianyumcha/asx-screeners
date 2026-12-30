@@ -274,6 +274,7 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .pb-cap{position:absolute;top:1.75rem;font-size:.62rem;line-height:1.2;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;padding-right:4px}
 .pb-cap b{display:block;font-weight:600;font-size:.58rem;text-transform:uppercase;letter-spacing:.04em}
 .pb-cap.c-opens b{color:var(--good)} .pb-cap.c-closes b,.pb-cap.c-risk b{color:var(--bad)} .pb-cap.c-gate b{color:var(--warn)} .pb-cap.c-check b{color:var(--ink-faint)}
+.pb-held{position:absolute;top:1.1rem;height:8px;transform:translateY(-50%);border-radius:4px;background:color-mix(in srgb,var(--ink-faint) 22%,transparent);border:1px dashed color-mix(in srgb,var(--ink-faint) 55%,transparent)}
 .pb-win.fade{border-right:0;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
 .pb-row .lab .tk{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem}
 .pb-row .lab .nm{font-size:.72rem;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -351,6 +352,7 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
     <span><i class="pb-mk est" style="position:static;transform:none"></i>Faded = date derived from a rule</span>
     <span><i class="pb-wait" style="position:static;display:inline-block;width:26px;transform:none"></i>Wait</span>
     <span><i class="pb-win" style="position:static;display:inline-block;width:26px;transform:none"></i>Entry window (ends at take-profit; fades = no set end, re-check)</span>
+    <span><i class="pb-held" style="position:static;display:inline-block;width:26px;transform:none"></i>Held: position on, markers are add / trim points</span>
   </div>
   <div class="pb-scroll" id="tlScroll"><div class="pb-tl" id="tl"></div></div>
 
@@ -451,7 +453,7 @@ function axisRow(){
 
 const tip = el('div','pb-tip'); tip.hidden = true; document.body.append(tip);
 function showTip(ev, s, m){
-  tip.replaceChildren(el('b', null, s.ticker + ' · ' + m.label), el('div', null, (ACTION[m.effect] || 'Check') + ' · ' + fmtD(m.date) + (m.confirmed ? '' : ' (derived)')), el('div', null, m.detail || ''), el('div','m', m.source || ''));
+  tip.replaceChildren(el('b', null, s.ticker + ' · ' + m.label), el('div', null, ((s.lane === 'hold' && m.effect === 'opens') ? 'Add: point to add to the position' : (ACTION[m.effect] || 'Check')) + ' · ' + fmtD(m.date) + (m.confirmed ? '' : ' (derived)')), el('div', null, m.detail || ''), el('div','m', m.source || ''));
   tip.hidden = false;
   const r = ev.target.getBoundingClientRect();
   let x = r.left + window.scrollX + 14, y = r.top + window.scrollY - 8;
@@ -471,7 +473,7 @@ function detail(s){
   c2.append(el('h3', null, 'Milestones'));
   const ul = el('ul','pb-ms');
   (s.milestones||[]).slice().sort((a,b) => (parseD(a.date)||0) - (parseD(b.date)||0)).forEach(m => {
-    const li = el('li'); const right = el('span'); right.append(el('span','e e-' + m.effect, m.effect), document.createTextNode(m.label + (m.detail ? ' — ' + m.detail : '') + (m.confirmed ? '' : ' (derived)')));
+    const li = el('li'); const right = el('span'); right.append(el('span','e e-' + m.effect, (s.lane === 'hold' && m.effect === 'opens') ? 'add' : m.effect), document.createTextNode(m.label + (m.detail ? ' — ' + m.detail : '') + (m.confirmed ? '' : ' (derived)')));
     li.append(el('span','d', fmtD(m.date)), right); ul.append(li);
   });
   c2.append(ul);
@@ -522,6 +524,10 @@ function drawTimeline(){
       if(winStart !== null){
         if(winStart > TODAY){ const wt = el('div','pb-wait'); wt.style.left = todayP + '%'; wt.style.width = (pct(winStart) - todayP) + '%'; tr.append(wt); }
         addWin(winStart);
+      } else if(s.lane === 'hold'){
+        const close = ms.find(x => x.m.effect === 'closes' && x.t > TODAY);
+        const h = el('div','pb-held'); h.style.left = todayP + '%'; h.style.width = (pct(close ? close.t : END - 1) - todayP) + '%';
+        h.title = 'Position held: markers are reasons to add or trim'; tr.append(h);
       } else if(s.lane === 'wait'){
         const wt = el('div','pb-wait'); wt.style.left = todayP + '%'; wt.style.right = '0'; tr.append(wt);
       }
@@ -538,7 +544,7 @@ function drawTimeline(){
         const cap = el('div','pb-cap c-' + (m.effect || 'check'));
         cap.style.left = 'calc(' + pct(t) + '% - 5px)';
         cap.style.maxWidth = 'calc(' + ((next ? pct(next.t) : 100) - pct(t)) + '% - 2px)';
-        cap.append(el('b', null, SHORT[m.effect] || 'Check'), document.createTextNode(m.label));
+        cap.append(el('b', null, (s.lane === 'hold' && m.effect === 'opens') ? 'Add' : (SHORT[m.effect] || 'Check')), document.createTextNode(m.label));
         tr.append(cap);
       });
       row.append(lab, tr);
