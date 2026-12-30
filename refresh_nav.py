@@ -59,8 +59,18 @@ def refresh_file(path):
     # "refresh_nav.py _site/*.html" (CI's preserve-from-live step) and
     # still highlights the right link as .active, not just "no page in
     # _site/ ever matches its own canonical href".
-    new_nav = render_nav(os.path.basename(path)) + "\n"
+    # render_nav() returns the <nav> block AND its toggle <script>; the page
+    # already carries that script from its first build, so swap in only the
+    # <nav> part - re-inserting the script stacked a duplicate listener on
+    # every run, which toggles each dropdown open-then-shut on click.
+    new_nav = NAV_RE.search(render_nav(os.path.basename(path))).group(0)
     new_content = NAV_RE.sub(lambda m: new_nav, content, count=1)
+    # Clean up pages the old behaviour already stacked: keep the first copy
+    # of the nav toggle script, drop exact repeats.
+    nav_script = render_nav("")[len(NAV_RE.search(render_nav("")).group(0)):]
+    if nav_script.strip() and new_content.count(nav_script) > 1:
+        first = new_content.index(nav_script) + len(nav_script)
+        new_content = new_content[:first] + new_content[first:].replace(nav_script, "")
     if new_content == content:
         return False  # already current
 
