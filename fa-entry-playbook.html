@@ -237,12 +237,13 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .pb-filters input{min-width:12rem}
 .pb-legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.78rem;color:var(--ink-faint);margin:0 0 .8rem}
 .pb-legend span{display:inline-flex;align-items:center;gap:.35rem}
-.pb-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.pb-scroll{overflow:auto;max-height:calc(100vh - 110px);border:1px solid var(--border);border-radius:12px;background:var(--surface)}
 .pb-tl{min-width:980px}
 .pb-axis,.pb-row,.pb-ghead{display:grid;grid-template-columns:240px 1fr}
 .pb-axis{position:sticky;top:0;background:var(--surface2);border-bottom:1px solid var(--border);z-index:3}
 .pb-axis .lab{padding:.45rem .7rem;font-size:.72rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em}
 .pb-track{position:relative;min-height:2.3rem}
+.pb-row .pb-track{min-height:3.6rem}
 .pb-axis .pb-track{min-height:2rem}
 .pb-tick{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--border) 45%,transparent)}
 .pb-tick.yr{border-left-color:var(--border)}
@@ -254,14 +255,19 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .pb-row{border-top:1px solid color-mix(in srgb,var(--border) 40%,transparent);cursor:pointer}
 .pb-row:hover{background:color-mix(in srgb,var(--surface2) 45%,transparent)}
 .pb-row.sel{background:color-mix(in srgb,var(--accent) 8%,transparent)}
-.pb-row .lab{display:flex;align-items:center;gap:.45rem;padding:.35rem .7rem;min-width:0}
+.pb-row .lab{display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:.45rem;row-gap:.15rem;padding:.4rem .7rem;min-width:0;align-content:center}
+.pb-row .lab .play{grid-column:1 / -1;font-size:.68rem;line-height:1.3;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb-cap{position:absolute;top:1.75rem;font-size:.62rem;line-height:1.2;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;padding-right:4px}
+.pb-cap b{display:block;font-weight:600;font-size:.58rem;text-transform:uppercase;letter-spacing:.04em}
+.pb-cap.c-opens b{color:var(--good)} .pb-cap.c-closes b,.pb-cap.c-risk b{color:var(--bad)} .pb-cap.c-gate b{color:var(--warn)} .pb-cap.c-check b{color:var(--ink-faint)}
+.pb-win.fade{border-right:0;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
 .pb-row .lab .tk{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem}
 .pb-row .lab .nm{font-size:.72rem;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.pb-wait{position:absolute;top:50%;height:6px;transform:translateY(-50%);border-radius:3px;
+.pb-wait{position:absolute;top:1.1rem;height:6px;transform:translateY(-50%);border-radius:3px;
   background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 45%,transparent) 0 4px,transparent 4px 8px)}
-.pb-win{position:absolute;top:50%;height:10px;transform:translateY(-50%);border-radius:5px;background:color-mix(in srgb,var(--good) 30%,transparent);border:1px solid color-mix(in srgb,var(--good) 60%,transparent)}
+.pb-win{position:absolute;top:1.1rem;height:10px;transform:translateY(-50%);border-radius:5px;background:color-mix(in srgb,var(--good) 30%,transparent);border:1px solid color-mix(in srgb,var(--good) 60%,transparent)}
 .pb-today{position:absolute;top:0;bottom:0;border-left:2px solid var(--accent);z-index:2;pointer-events:none}
-.pb-mk{position:absolute;top:50%;width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid var(--surface);background:var(--ink-soft);border-radius:50%;z-index:2;cursor:pointer;padding:0}
+.pb-mk{position:absolute;top:1.1rem;width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid var(--surface);background:var(--ink-soft);border-radius:50%;z-index:2;cursor:pointer;padding:0}
 .pb-mk.opens{background:var(--good);border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}
 .pb-mk.closes{background:var(--bad);border-radius:2px}
 .pb-mk.gate{background:var(--warn);border-radius:2px}
@@ -286,7 +292,7 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .pb-rules div{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.7rem .9rem;font-size:.86rem;color:var(--ink-soft)}
 .pb-rules b{font-family:"IBM Plex Mono",monospace;color:var(--ink);display:block;margin-bottom:.2rem}
 .pb-empty{padding:1.2rem;color:var(--ink-faint);font-size:.9rem}
-@media (max-width:640px){.pb-axis,.pb-row,.pb-ghead{grid-template-columns:120px 1fr}.pb-row .lab .nm{display:none}.pb-tl{min-width:820px}}
+@media (max-width:640px){.pb-axis,.pb-row,.pb-ghead{grid-template-columns:150px 1fr}.pb-row .lab .nm{display:none}.pb-tl{min-width:820px}}
 @media (prefers-reduced-motion:no-preference){.pb-row{transition:background .15s}}
 </style>
 
@@ -378,7 +384,7 @@ document.addEventListener('keydown', function(e){
       <button class="themebtn" id="themeBtn" title="Toggle light/dark">🌙</button>
     </div>
   </div>
-  <div class="session">Last updated 30 Dec 2026, 10:48PM Sydney time · General information, not advice.</div>
+  <div class="session">Last updated 30 Dec 2026, 10:51PM Sydney time · General information, not advice.</div>
 
   <div class="pb-lanes" id="laneChips" role="group" aria-label="Filter by lane"></div>
 
@@ -400,7 +406,7 @@ document.addEventListener('keydown', function(e){
     <span><i class="pb-mk risk" style="position:static;transform:none"></i>Risk date</span>
     <span><i class="pb-mk est" style="position:static;transform:none"></i>Faded = date derived from a rule</span>
     <span><i class="pb-wait" style="position:static;display:inline-block;width:26px;transform:none"></i>Wait</span>
-    <span><i class="pb-win" style="position:static;display:inline-block;width:26px;transform:none"></i>Entry window</span>
+    <span><i class="pb-win" style="position:static;display:inline-block;width:26px;transform:none"></i>Entry window (ends at take-profit; fades = no set end, re-check)</span>
   </div>
   <div class="pb-scroll" id="tlScroll"><div class="pb-tl" id="tl"></div></div>
 
@@ -416,8 +422,11 @@ const DATA = [{"ticker": "RSG", "name": "Resolute Mining", "group": "Gold", "sta
 const RULES = {"RAMP": {"name": "No buying in ramp-up", "text": "Never open a position during production ramp-up: 85-90% hit problems. Take profit on the first-production pop, keep a small residual, and re-enter only on hard evidence: about two quarters near nameplate, grade and costs on plan, guidance met, no surprise raise."}, "PREPROD": {"name": "6-9 months before production", "text": "The market starts paying attention 6-9 months before first production, especially once funding is locked in. The window opens at funding/FID, ideally 9-12 months out, and you trim into first production."}, "VALUE3": {"name": "Cheap + dated catalyst + falling risk", "text": "High conviction needs all three: undervalued, a clear dated catalyst, and a risk profile that's coming down. Without a catalyst, cheap can stay cheap."}, "STUDY": {"name": "Market cap vs NPV", "text": "Compare market cap with the study's post-tax NPV and peers at the same stage. Well below NPV and funded is the setup; above NPV before a DFS is a warning."}, "RUNWAY": {"name": "Check the cash runway", "text": "Section 8 of the quarterly: under about one quarter of cash means a raise is coming, so wait for it. A properly sized raise ahead of a defined catalyst is a discounted entry."}, "EXPLORE": {"name": "Trade the explorer's catalyst", "text": "Early explorers with no resource: small size, enter just ahead of known news flow like assays rather than at the start of drilling, and be patient for a lower price."}, "SPIKE": {"name": "Let the spike settle", "text": "After a halt or announcement spike, wait for the price to consolidate and retrace before entering."}, "BIOSTAGE": {"name": "Biotech stages", "text": "Preclinical isn't a near-term thesis. Phase 1 rarely matters (except repurposed drugs). Trial-start approvals pump and fade, so don't chase. After a strong readout, wait for the regulator meeting and next trial design. Partnering interest is the signal."}, "GROWTH": {"name": "Growth must turn into profit", "text": "For non-resource growth names, revenue growth has to convert to profit: costs not outgrowing sales, guidance being upgraded. Turnarounds get watched for months before he's interested."}, "FATA": {"name": "FA picks what, TA picks when", "text": "Even with the window open, wait for the chart: support holding or a change in market structure."}, "SIZE": {"name": "Size to conviction", "text": "Full size only at real value with high conviction. Otherwise scale in, or stage entries across two catalysts."}, "AVOIDSTACK": {"name": "Stacked risk = stay out", "text": "Several multi-year operational risks at once (flooding, repeated downgrades, heavy debt, more raises) means staying out, whatever the theme."}};
 const LANES = {open:'Open now', upcoming:'Upcoming', wait:'Wait & watch', hold:'Hold / trim'};
 const LANE_ORDER = ['upcoming','open','wait','hold'];
+const ACTION = {opens:'Window opens', closes:'Take profit / exit', check:'Check', gate:'Must happen first', risk:'Risk'};
+const FADE_MS = 183*864e5;
+const SHORT = {opens:'Opens', closes:'Exit', check:'Check', gate:'Gate', risk:'Risk'};
 const START = new Date(Date.UTC(2026, 11, 1)), END = new Date(Date.UTC(2029, 0, 1));
-const TODAY = new Date(1798631295552);
+const TODAY = new Date(1798631519140);
 const SPAN = END - START;
 
 function parseD(s){
@@ -496,7 +505,7 @@ function axisRow(){
 
 const tip = el('div','pb-tip'); tip.hidden = true; document.body.append(tip);
 function showTip(ev, s, m){
-  tip.replaceChildren(el('b', null, s.ticker + ' · ' + m.label), el('div', null, fmtD(m.date) + (m.confirmed ? '' : ' (derived)')), el('div', null, m.detail || ''), el('div','m', m.source || ''));
+  tip.replaceChildren(el('b', null, s.ticker + ' · ' + m.label), el('div', null, (ACTION[m.effect] || 'Check') + ' · ' + fmtD(m.date) + (m.confirmed ? '' : ' (derived)')), el('div', null, m.detail || ''), el('div','m', m.source || ''));
   tip.hidden = false;
   const r = ev.target.getBoundingClientRect();
   let x = r.left + window.scrollX + 14, y = r.top + window.scrollY - 8;
@@ -542,25 +551,39 @@ function drawTimeline(){
     groups[g].forEach(s => {
       const row = el('div','pb-row' + (state.sel === s.ticker ? ' sel' : '')); row.dataset.t = s.ticker; row.tabIndex = 0; row.setAttribute('aria-expanded', state.sel === s.ticker);
       const lab = el('div','lab'); lab.append(el('span','tk', s.ticker), el('span','lp lp-' + s.lane, LANES[s.lane] || s.lane), el('span','nm', s.name || ''));
+      if(s.entry_trigger){ const pl = el('span','play', 'Play: ' + s.entry_trigger); pl.title = s.entry_trigger; lab.append(pl); }
       const tr = el('div','pb-track');
       const wo = parseD(s.window_opens);
-      if(s.lane === 'open' || (wo !== null && wo <= TODAY)){
-        const w = el('div','pb-win'); w.style.left = todayP + '%'; w.style.right = '0'; tr.append(w);
-      } else if(wo !== null){
-        const wt = el('div','pb-wait'); wt.style.left = todayP + '%'; wt.style.width = (pct(wo) - todayP) + '%'; tr.append(wt);
-        const w = el('div','pb-win'); w.style.left = pct(wo) + '%'; w.style.right = '0'; tr.append(w);
+      const ms = (s.milestones||[]).map(m => ({m, t: parseD(m.date)})).filter(x => x.t !== null && x.t >= START && x.t < END).sort((a,b) => a.t - b.t);
+      const winStart = (s.lane === 'open' || (wo !== null && wo <= TODAY)) ? TODAY : wo;
+      const addWin = (from) => {
+        const close = ms.find(x => x.m.effect === 'closes' && x.t > from);
+        const w = el('div','pb-win' + (close ? '' : ' fade')); w.style.left = pct(from) + '%';
+        w.style.width = (pct(close ? close.t : Math.min(END - 1, from + FADE_MS)) - pct(from)) + '%';
+        w.title = close ? 'Entry window, until ' + close.m.label : 'Entry window: no defined end, re-check within ~6 months';
+        tr.append(w);
+      };
+      if(winStart !== null){
+        if(winStart > TODAY){ const wt = el('div','pb-wait'); wt.style.left = todayP + '%'; wt.style.width = (pct(winStart) - todayP) + '%'; tr.append(wt); }
+        addWin(winStart);
       } else if(s.lane === 'wait'){
         const wt = el('div','pb-wait'); wt.style.left = todayP + '%'; wt.style.right = '0'; tr.append(wt);
       }
       const td = el('div','pb-today'); td.style.left = todayP + '%'; tr.append(td);
-      (s.milestones||[]).forEach(m => {
-        const t = parseD(m.date); if(t === null || t < START || t >= END) return;
+      ms.forEach((x, i) => {
+        const m = x.m, t = x.t;
         const b = el('button','pb-mk ' + (m.effect || 'check') + (m.confirmed ? '' : ' est') + (t < TODAY - 15*864e5 ? ' past' : ''));
         b.style.left = pct(t) + '%'; b.setAttribute('aria-label', s.ticker + ' ' + m.label + ' ' + fmtD(m.date));
         b.onmouseenter = (ev) => showTip(ev, s, m); b.onfocus = (ev) => showTip(ev, s, m);
         b.onmouseleave = () => { tip.hidden = true; }; b.onblur = () => { tip.hidden = true; };
         b.onclick = (ev) => { ev.stopPropagation(); showTip(ev, s, m); };
         tr.append(b);
+        const next = ms[i + 1];
+        const cap = el('div','pb-cap c-' + (m.effect || 'check'));
+        cap.style.left = 'calc(' + pct(t) + '% - 5px)';
+        cap.style.maxWidth = 'calc(' + ((next ? pct(next.t) : 100) - pct(t)) + '% - 2px)';
+        cap.append(el('b', null, SHORT[m.effect] || 'Check'), document.createTextNode(m.label));
+        tr.append(cap);
       });
       row.append(lab, tr);
       const toggle = () => { state.sel = state.sel === s.ticker ? null : s.ticker; tip.hidden = true; drawTimeline(); };
