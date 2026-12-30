@@ -223,10 +223,16 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .lp-upcoming{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
 .lp-wait{background:var(--warn-bg);color:var(--warn)}
 .lp-hold{background:var(--surface2);color:var(--ink-soft)}
-.pb-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin-bottom:1.6rem}
+.pb-tabs{margin-bottom:1.2rem}
+.pb-list[hidden]{display:none}
+.pb-tabbar{display:flex;flex-wrap:wrap;gap:.3rem;margin:-.2rem 0 .5rem;border-bottom:1px solid var(--border)}
+.pb-tabbar button{font:inherit;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);padding:.35rem .5rem .45rem;cursor:pointer;margin-bottom:-1px}
+.pb-tabbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.pb-tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pb-tabbar .cnt{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-faint);margin-left:.3rem}
 .pb-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;min-width:0}
 .pb-card h2{margin-bottom:.6rem}
-.pb-list{list-style:none;margin:0;padding:0 .3rem 0 0;display:flex;flex-direction:column;max-height:24rem;overflow-y:auto}
+.pb-list{list-style:none;margin:0;padding:0 .3rem 0 0;display:flex;flex-direction:column;max-height:15rem;overflow-y:auto}
 .pb-list li{display:grid;grid-template-columns:5.6rem 3.4rem 1fr;gap:.6rem;align-items:baseline;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--border) 50%,transparent);cursor:pointer}
 .pb-list li:first-child{border-top:0}
 .pb-list .d{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--ink-faint)}
@@ -235,6 +241,8 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .pb-filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1rem}
 .pb-filters input,.pb-filters select{font:inherit;font-size:.88rem;padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink)}
 .pb-filters input{min-width:12rem}
+.pb-btn{font:inherit;font-size:.82rem;padding:.4rem .7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--ink);cursor:pointer}
+.pb-btn:hover{border-color:var(--accent)}
 .pb-legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.78rem;color:var(--ink-faint);margin:0 0 .8rem}
 .pb-legend span{display:inline-flex;align-items:center;gap:.35rem}
 .pb-scroll{overflow:auto;max-height:calc(100vh - 110px);border:1px solid var(--border);border-radius:12px;background:var(--surface)}
@@ -250,7 +258,13 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 .pb-tick span{position:absolute;top:.5rem;left:.3rem;font-size:.7rem;font-family:"IBM Plex Mono",monospace;color:var(--ink-faint);white-space:nowrap}
 .pb-tick.yr span{color:var(--ink);font-weight:600}
 .pb-ghead{background:color-mix(in srgb,var(--surface2) 60%,var(--surface));border-top:1px solid var(--border)}
-.pb-ghead .lab{padding:.5rem .7rem;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem}
+.pb-ghead{cursor:pointer}
+.pb-ghead:hover{background:var(--surface2)}
+.pb-ghead .lab{padding:.5rem .7rem;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;display:flex;align-items:center;gap:.4rem}
+.pb-ghead .car{font-size:.7rem;color:var(--ink-faint);display:inline-block;width:.8rem;transition:transform .15s}
+.pb-ghead.open .car{transform:rotate(90deg)}
+.pb-ghead .gsum{display:flex;align-items:center;gap:.35rem;padding:0 .7rem;flex-wrap:wrap}
+.pb-ghead:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .pb-ghead .lab small{font-family:"IBM Plex Sans",sans-serif;font-weight:400;color:var(--ink-faint);font-size:.75rem;margin-left:.35rem}
 .pb-row{border-top:1px solid color-mix(in srgb,var(--border) 40%,transparent);cursor:pointer}
 .pb-row:hover{background:color-mix(in srgb,var(--surface2) 45%,transparent)}
@@ -312,15 +326,21 @@ footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border);f
 
   <div class="pb-lanes" id="laneChips" role="group" aria-label="Filter by lane"></div>
 
-  <div class="pb-next">
-    <section class="pb-card"><h2>Windows opening next</h2><ul class="pb-list" id="nextList"></ul></section>
-    <section class="pb-card"><h2>Open now: waiting on the chart</h2><ul class="pb-list" id="openList"></ul></section>
-  </div>
+  <section class="pb-card pb-tabs">
+    <div class="pb-tabbar" role="tablist">
+      <button role="tab" id="tabNext" aria-selected="true" aria-controls="nextList">Windows opening next</button>
+      <button role="tab" id="tabOpen" aria-selected="false" aria-controls="openList">Open now: waiting on the chart</button>
+    </div>
+    <ul class="pb-list" id="nextList" role="tabpanel" aria-labelledby="tabNext"></ul>
+    <ul class="pb-list" id="openList" role="tabpanel" aria-labelledby="tabOpen" hidden></ul>
+  </section>
 
   <div class="pb-filters">
     <input id="q" type="search" placeholder="Search ticker or name" aria-label="Search">
     <select id="grp" aria-label="Group"><option value="">All groups</option></select>
     <select id="rule" aria-label="Rule"><option value="">All rules</option></select>
+    <button type="button" class="pb-btn" id="expandAll">Expand all</button>
+    <button type="button" class="pb-btn" id="collapseAll">Collapse all</button>
   </div>
   <div class="pb-legend" aria-hidden="true">
     <span><i class="pb-mk opens" style="position:static;transform:rotate(45deg)"></i>Opens window</span>
@@ -375,9 +395,9 @@ function fmtD(s){
 }
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
 
-const state = {lane:'', q:'', grp:'', rule:'', sel:null};
-try { const s = JSON.parse(localStorage.getItem('pb-filters') || '{}'); Object.assign(state, {lane:s.lane||'', grp:s.grp||'', rule:s.rule||''}); } catch(e) {}
-function save(){ try { localStorage.setItem('pb-filters', JSON.stringify({lane:state.lane, grp:state.grp, rule:state.rule})); } catch(e) {} }
+const state = {lane:'', q:'', grp:'', rule:'', sel:null, open:new Set(), tab:'next'};
+try { const s = JSON.parse(localStorage.getItem('pb-filters') || '{}'); Object.assign(state, {lane:s.lane||'', grp:s.grp||'', rule:s.rule||'', tab:s.tab||'next'}); state.open = new Set(s.open || []); } catch(e) {}
+function save(){ try { localStorage.setItem('pb-filters', JSON.stringify({lane:state.lane, grp:state.grp, rule:state.rule, tab:state.tab, open:[...state.open]})); } catch(e) {} }
 
 const SECTION_OF = (g) => ['Biotech','Medtech'].includes(g) ? 1 : (['Tech','Industrials','Consumer','Financials','Other','Real Estate','Utilities','Communications'].includes(g) ? 2 : 0);
 const SECTION_NAMES = ['Resources','Healthcare','Everything else'];
@@ -400,7 +420,7 @@ function drawLaneChips(){
   });
 }
 
-function jump(t){ state.sel = t; state.lane = ''; state.grp = ''; state.rule = ''; state.q = ''; document.getElementById('q').value = ''; render();
+function jump(t){ const st = DATA.find(x => x.ticker === t); if(st) state.open.add(st.group); state.sel = t; state.lane = ''; state.grp = ''; state.rule = ''; state.q = ''; document.getElementById('q').value = ''; render();
   const r = document.querySelector('.pb-row[data-t="' + t + '"]'); if(r) r.scrollIntoView({block:'center', behavior:'smooth'}); }
 
 function drawLists(){
@@ -413,6 +433,8 @@ function drawLists(){
   const ol = document.getElementById('openList'); ol.replaceChildren();
   open.forEach(s => { const li = el('li'); li.append(el('span','d',s.group), el('span','tk',s.ticker), el('span','w',s.entry_trigger)); li.onclick = () => jump(s.ticker); ol.append(li); });
   if(!open.length) ol.append(el('li','pb-empty','Nothing open right now.'));
+  document.getElementById('tabNext').append(el('span','cnt', String(next.length)));
+  document.getElementById('tabOpen').append(el('span','cnt', String(open.length)));
 }
 
 function axisRow(){
@@ -469,8 +491,18 @@ function drawTimeline(){
   const order = Object.keys(groups).sort((a,b) => SECTION_OF(a) - SECTION_OF(b) || groups[b].length - groups[a].length || a.localeCompare(b));
   const todayP = pct(TODAY);
   order.forEach(g => {
-    const gh = el('div','pb-ghead'); const lab = el('div','lab', g); lab.append(el('small', null, groups[g].length + ' · ' + SECTION_NAMES[SECTION_OF(g)]));
-    gh.append(lab, el('div','pb-track')); tl.append(gh);
+    const narrow = rows.length <= 30 && (state.q || state.lane || state.grp || state.rule);
+    const isOpen = narrow || state.open.has(g);
+    const gh = el('div','pb-ghead' + (isOpen ? ' open' : '')); gh.tabIndex = 0; gh.setAttribute('role','button'); gh.setAttribute('aria-expanded', isOpen);
+    const lab = el('div','lab'); lab.append(el('span','car','▶'), document.createTextNode(g), el('small', null, groups[g].length + ' · ' + SECTION_NAMES[SECTION_OF(g)]));
+    const sum = el('div','gsum');
+    LANE_ORDER.forEach(l => { const n = groups[g].filter(x => x.lane === l).length; if(n) sum.append(el('span','lp lp-' + l, n + ' ' + LANES[l])); });
+    if(!isOpen){ const tks = el('span','nm'); tks.style.cssText = 'font-size:.72rem;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1'; tks.textContent = groups[g].map(x => x.ticker).join(' · '); sum.append(tks); }
+    gh.append(lab, sum);
+    const tog = () => { if(state.open.has(g)) state.open.delete(g); else state.open.add(g); save(); drawTimeline(); };
+    gh.onclick = tog; gh.onkeydown = (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tog(); } };
+    tl.append(gh);
+    if(!isOpen) return;
     groups[g].sort((a,b) => LANE_ORDER.indexOf(a.lane) - LANE_ORDER.indexOf(b.lane) || (parseD(a.window_opens)||9e15) - (parseD(b.window_opens)||9e15) || a.ticker.localeCompare(b.ticker));
     groups[g].forEach(s => {
       const row = el('div','pb-row' + (state.sel === s.ticker ? ' sel' : '')); row.dataset.t = s.ticker; row.tabIndex = 0; row.setAttribute('aria-expanded', state.sel === s.ticker);
@@ -526,6 +558,12 @@ function drawControls(){
   Object.keys(RULES).forEach(r => rs.append(new Option(r + ': ' + RULES[r].name, r)));
   rs.value = state.rule; rs.onchange = () => { state.rule = rs.value; save(); render(); };
   const q = document.getElementById('q'); q.oninput = () => { state.q = q.value; drawTimeline(); };
+  document.getElementById('expandAll').onclick = () => { DATA.forEach(x => state.open.add(x.group)); save(); drawTimeline(); };
+  document.getElementById('collapseAll').onclick = () => { state.open.clear(); state.sel = null; save(); drawTimeline(); };
+  const tabs = {next:['tabNext','nextList'], open:['tabOpen','openList']};
+  const setTab = (k) => { state.tab = k; save(); Object.entries(tabs).forEach(([kk,[b,l]]) => { document.getElementById(b).setAttribute('aria-selected', kk === k); document.getElementById(l).hidden = kk !== k; }); };
+  Object.entries(tabs).forEach(([k,[b]]) => { document.getElementById(b).onclick = () => setTab(k); });
+  setTab(state.tab);
   const rb = document.getElementById('rules');
   Object.entries(RULES).forEach(([k, r]) => { const d = el('div'); d.append(el('b', null, k + ' · ' + r.name), document.createTextNode(r.text)); rb.append(d); });
 }
